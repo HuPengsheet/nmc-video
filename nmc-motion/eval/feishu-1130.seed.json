@@ -1,0 +1,14 @@
+{
+  "title": "用 AI 剪辑视频",
+  "shots": [
+    {"id":"intro_tunnel","description":"3D隧道片头","query":{"carrier":"C5_device","relation":"R0_device","availableData":["text"]}},
+    {"id":"sec1_row2_handover","description":"录完半小时素材，交给AI","query":{"carrier":"C1_fullscreen","relation":"R11_state","arity":3,"availableData":["text"]}},
+    {"id":"sec1_row3_overview","description":"4大能力总览","query":{"carrier":"C1_fullscreen","relation":"R3_parallel","arity":4,"availableData":["text"]}},
+    {"id":"sec2_row2_manual_pain","description":"卡壳、停顿、重录都要手动切","query":{"carrier":["C4_footage","C1_fullscreen"],"relation":"R14_mapping","availableData":["text","video_clip"]}},
+    {"id":"sec2_row3_ai_cut","description":"语音转文字一一对应，删停顿，多遍择优","secondary":"R15_filter","query":{"carrier":"C1_fullscreen","relation":"R14_mapping","availableData":["text","pairs"]}},
+    {"id":"sec3_row3_overlay_fx","description":"口播高亮字卡、跳动大数、侧边清单","query":{"carrier":"C2_overlay","relation":["R2_define","R3_parallel"],"availableData":["text","numbers"],"requireAlpha":true}},
+    {"id":"sec4_row2_maze","description":"复杂流程只听声音，像在迷宫绕晕","query":{"carrier":"C1_fullscreen","relation":"R16_metaphor","availableData":["text"]}},
+    {"id":"sec4_row3_three_anim","description":"流程图与左右分屏对比","query":{"carrier":"C1_fullscreen","relation":["R4_sequence","R5_compare"],"availableData":["text"]}},
+    {"id":"sec5_6_chapter_cta","description":"章节切换、吸睛片头、评论区CTA","query":{"carrier":"C5_device","relation":"R0_device","availableData":["text"],"requireAlpha":true}}
+  ]
+}

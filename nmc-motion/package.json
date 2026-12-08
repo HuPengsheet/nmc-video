@@ -1,0 +1,32 @@
+{
+  "name": "nmc-motion",
+  "version": "0.1.0",
+  "description": "多风格 Remotion 动效模板库与口播成片编排系统",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "still": "remotion still",
+    "typecheck": "tsc --noEmit",
+    "lint:design": "node scripts/lint-design.mjs",
+    "test:core": "esbuild scripts/test-core.ts --bundle --platform=node --packages=external --outfile=node_modules/.cache/nmc-test-core.cjs && node node_modules/.cache/nmc-test-core.cjs",
+    "eval:router": "esbuild scripts/eval-router.ts --bundle --platform=node --packages=external --outfile=node_modules/.cache/nmc-eval-router.cjs && node node_modules/.cache/nmc-eval-router.cjs",
+    "export:catalog": "esbuild scripts/export-catalog.ts --bundle --platform=node --packages=external --outfile=node_modules/.cache/nmc-export-catalog.cjs && node node_modules/.cache/nmc-export-catalog.cjs",
+    "build:preview": "node scripts/build-preview.cjs",
+    "check": "npm run typecheck && npm run lint:design && npm run test:core && npm run eval:router"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@remotion/cli": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

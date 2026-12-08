@@ -1,0 +1,12 @@
+# Dependencies & caches
+node_modules/
+.agents/
+.claude/
+
+# Rendered videos, previews & intermediate build artifacts
+out/
+*.mp4
+*.mov
+*.webm
+*.log
+.DS_Store
