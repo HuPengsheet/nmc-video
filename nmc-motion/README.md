@@ -5,6 +5,7 @@
 仓库采用 **「公共能力层 + 私有风格包（Style Packs）」** 双层架构（完整目录结构与边界说明见 [docs/COMMON_SPEC.md](./docs/COMMON_SPEC.md)）：
 - **跨风格公共规范**：[docs/COMMON_SPEC.md](./docs/COMMON_SPEC.md)（信息传递原则、四维 `(R, C, D, T)` + 风格归属契约、安全区约束、Remotion 确定性红线与验收闸门）
 - **风格规范总索引**：[DESIGN_SPEC.md](./DESIGN_SPEC.md)
+- **成片制作层经验**：[docs/PRODUCTION_NOTES.md](./docs/PRODUCTION_NOTES.md)（视觉心法、转场 Morphing、踩坑清单、音效与抽帧验收）
 - **当前默认风格包**：`tactile-canvas`（冷灰 `#EBECEF` / 深蓝 `#1A1F2E` / 橙红 `#F14627` / 纯白 `#FFFFFF` 实体贴纸风，详见 [src/styles/tactile-canvas/STYLE.md](./src/styles/tactile-canvas/STYLE.md)）
 
 ---

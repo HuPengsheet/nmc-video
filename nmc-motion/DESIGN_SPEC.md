@@ -5,6 +5,8 @@
 ## 1. 公共通用规范（所有风格必须遵守）
 - **[docs/COMMON_SPEC.md](./docs/COMMON_SPEC.md)**  
   涵盖跨风格信息传递底线、公共层与风格层边界（含运行时主题化真实边界）、四维正交 `(R, C, D, T)` + 风格归属契约、透明叠加与安全区硬约束、Remotion 确定性工程红线、新增风格包完整流程与统一 QA 验收闸门。
+- **[docs/PRODUCTION_NOTES.md](./docs/PRODUCTION_NOTES.md)**  
+  成片制作层经验：视觉心法（做视频不做网页）、Match-Cut 与单一主角 Morphing、Remotion 踩坑清单、程序化音效与抽帧验收。
 
 ## 2. 已注册的私有风格规范（配色、材质、排版、手感各自独立）
 

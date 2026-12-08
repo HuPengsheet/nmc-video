@@ -101,7 +101,9 @@ src/
 3. **禁止 CSS `transform:` 拼接**：一律使用独立 CSS 属性 `translate` / `scale` / `rotate`。
 4. **纯确定性渲染**：所有动画严格由 `useCurrentFrame()` 推导，严禁 `Math.random()`、CSS `transition` 或 `@keyframes`。
 5. **画幅约束**：当前 `VIDEO` 固定为 `1920×1080 @ 30fps`（`src/lib/video.ts`），风格包不改变输出画幅。
-6. **跨平台渲染兼容**：在 glibc < 2.35 环境下通过 `@remotion/renderer` `renderFrames` + 系统 `ffmpeg` 稳定输出 H.264 / ProRes 4444。
+6. **跨平台渲染兼容**：在 glibc < 2.35 环境下通过 `@remotion/renderer` `renderFrames` + 系统 `ffmpeg` 稳定输出 H.264 / ProRes 4444；新版 Chrome 需在 `remotion.config.ts` 同时配置 `setBrowserExecutable('/usr/bin/google-chrome')` 与 `setChromeMode('chrome-for-testing')`，否则报 `Old Headless mode has been removed`。
+7. **时间换算与子序列**：时序一律用 `useVideoConfig().fps` 换算（如 `2.25 * fps`），不写死帧数；`<Sequence from={N}>` 内部 `useCurrentFrame()` 从 `0` 起算，子场景按局部帧写时序，**不要再减 `N`**（否则整段空白）。
+8. **插值与缓动**：`interpolate()` 的 `inputRange` 必须严格递增，倒序映射写在 `outputRange`（如 `[1, 0]`）；出镜缩放用 `Easing.bezier(0.16, 1, 0.3, 1)`，并加 `output: 'perceptual-scale'` 消除线性缩放迟滞。
 
 ---
 
@@ -132,6 +134,14 @@ src/
 - [ ] `npm run check` 全绿（`typecheck` + `lint:design` + `test:core` + `eval:router`）
 - [ ] 全 `src/` 满足色值隔离（仅 `src/styles/*/theme.ts` 允许 `#hex`，仅 `src/lib/color.ts` 允许 `rgba()`）与确定性红线（0 `transform:` / `Math.random` / `@keyframes` / `transition:`）
 - [ ] 所有 `manifest.id` 全局唯一，所有显式 `manifest.style` 已注册
+
+### 成片红线
+- [ ] 画面任何角落都没有 HUD 装饰字（`SCENE 01 //`、英文状态条、录机红点、时间戳等）
+- [ ] 每个镜头有饱满的前 / 中 / 后多层纵深，不是「大黑底 + 两个空心圈 + 一根干瘪进度条」
+- [ ] 保留安全边距（左右 ≥ 80px、上下 ≥ 100px），核心中文清晰、不堆无意义英文标签
+- [ ] 渲染后抽关键帧肉眼验收，中间文件全部收在 `out/<视频项目名>/`
+
+> 配色方案、转场 Morphing、程序化音效、完整踩坑清单等**成片制作层经验**见 [PRODUCTION_NOTES.md](./PRODUCTION_NOTES.md)。
 
 ### 新风格包专属验收清单（落地 Style #2 及以后必查）
 - [ ] `STYLE.md` 含配色表、材质公式、字体层级、运动词汇与禁用红线
