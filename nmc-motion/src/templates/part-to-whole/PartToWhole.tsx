@@ -13,7 +13,7 @@ import type { PartToWholeProps } from './schema';
 import { buildTimeline } from './timeline';
 import { assembly, scatter, tray } from './layout';
 
-export function PartToWhole(props: PartToWholeProps) {
+export function PartToWhole(props: PartToWholeProps & { trayVariant?: 'paper' | 'ink' }) {
   const frame = useCurrentFrame(),
     { fps } = useVideoConfig();
   const { shots, cues } = buildTimeline(props),
@@ -27,6 +27,7 @@ export function PartToWhole(props: PartToWholeProps) {
   return (
     <Stage camera={sampleCamera(frame, shots)} grid={34} gridAlpha={0.1}>
       <TactileCard
+        variant={props.trayVariant}
         scaleValue={pop(at - 6)}
         radius={40}
         style={{
@@ -35,6 +36,7 @@ export function PartToWhole(props: PartToWholeProps) {
           top: tray.y,
           width: tray.w,
           height: tray.h,
+          outline: props.trayVariant === 'ink' ? `7px solid ${COLORS.paper}` : undefined,
         }}
       >
         <span />

@@ -21,7 +21,7 @@ const Glyph = ({index, lit}: {index: number; lit: boolean}) => {
   return <svg width="94" height="94" viewBox="0 0 100 100" fill="none" stroke={COLORS.paper} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">{paths[index]}</svg>;
 };
 
-export const StepFlow = (props: StepFlowProps & { handoffAge?: number }) => {
+export const StepFlow = (props: StepFlowProps & { handoffAge?: number; cleanLabels?: boolean }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {shots, progress, ignite} = buildTimeline(props);
@@ -34,9 +34,9 @@ export const StepFlow = (props: StepFlowProps & { handoffAge?: number }) => {
   };
   return <Stage camera={sampleCamera(frame, shots)} grid={42} gridAlpha={0.1}>
       <header style={{position: 'absolute', left: 118, top: 86, width: 860, fontFamily: FONT_STACK, color: COLORS.ink}}>
-        <div style={{font: '700 19px monospace', letterSpacing: 2, display: 'flex', alignItems: 'center', gap: 14}}>
+        {!props.cleanLabels && <div style={{font: '700 19px monospace', letterSpacing: 2, display: 'flex', alignItems: 'center', gap: 14}}>
           <i style={{width: 14, height: 14, backgroundColor: COLORS.accent}} />步骤流程　/　WORKFLOW
-        </div>
+        </div>}
         <h1 style={{margin: '18px 0 0', fontSize: 52, lineHeight: 1.13, letterSpacing: -2, whiteSpace: 'pre-line', fontWeight: 900}}>{props.headline}</h1>
       </header>
       <SharedElement id="step-flow-hero" style={{

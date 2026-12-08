@@ -116,11 +116,13 @@ function Panel({
   height,
   width,
   audio,
+  cleanLabels,
 }: {
   top: number;
   height: number;
   width: number;
   audio?: boolean;
+  cleanLabels?: boolean;
 }) {
   return (
     <SharedElement id={audio ? "mapped-timeline-bar" : undefined} style={{...box(0, top, width, height), ...shell}}>
@@ -135,7 +137,7 @@ function Panel({
       >
         <Glyph type={audio ? 'film' : 'text'} size={34} />
         <b style={{fontSize: 29}}>{audio ? '时间轴' : '语音文稿'}</b>
-        <span
+        {!cleanLabels && <span
           style={{
             fontSize: 13,
             letterSpacing: 2,
@@ -144,7 +146,7 @@ function Panel({
           }}
         >
           {audio ? 'TIMELINE' : 'TRANSCRIPT'}
-        </span>
+        </span>}
       </div>
       <div
         style={{
@@ -158,7 +160,7 @@ function Panel({
   );
 }
 
-function Console({pairs, handoff}: Pick<MappedCutDemoProps, 'pairs'> & {handoff?: boolean}) {
+function Console({pairs, handoff, cleanLabels}: Pick<MappedCutDemoProps, 'pairs'> & {handoff?: boolean; cleanLabels?: boolean}) {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ripple = smooth(progress(frame, beats.cut, 21));
@@ -186,8 +188,8 @@ function Console({pairs, handoff}: Pick<MappedCutDemoProps, 'pairs'> & {handoff?
         opacity: Math.min(1, entrance * 3),
       }}
     >
-      <div style={{opacity: transcriptOpacity}}><Panel width={panelWidth} top={0} height={topH} /></div>
-      <Panel width={panelWidth} top={trackY} height={clipH + 64} audio />
+      <div style={{opacity: transcriptOpacity}}><Panel width={panelWidth} top={0} height={topH} cleanLabels={cleanLabels} /></div>
+      <Panel width={panelWidth} top={trackY} height={clipH + 64} audio cleanLabels={cleanLabels} />
       {pairs.map((pair, index) => {
         const kept = pair.kind === 'keep';
         const width = originalWidth * (kept ? 1 : 1 - ripple);
@@ -359,12 +361,13 @@ export function MappedCutDemo({
   takes,
   outroBadge,
   handoff,
-}: MappedCutDemoProps & {handoff?: boolean}) {
+  showMappingFirst,
+}: MappedCutDemoProps & {handoff?: boolean; showMappingFirst?: boolean}) {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const tray = popSpring(frame, beats.compact, fps);
   const selected = popSpring(frame, beats.select, fps);
-  const done = handoff ? 1 : popSpring(frame, 127, fps);
+  const done = handoff && !showMappingFirst ? 1 : popSpring(frame, 127, fps);
   const cardWidth = (1608 - 18 * (takes.length - 1)) / takes.length;
   return (
     <Stage camera={{x: 960, y: 540, zoom: 1}} grid={46} gridAlpha={0.085}>
@@ -422,7 +425,7 @@ export function MappedCutDemo({
             已删除 {pairs.filter((p) => p.kind !== 'keep').length} 处冗余
           </StickerTag>
         </SharedElement>
-        <Console pairs={pairs} handoff={handoff} />
+        <Console pairs={pairs} handoff={handoff} cleanLabels={showMappingFirst} />
         <div
           style={{
             ...box(120, 712 + 42 * (1 - tray), 1680, 264),

@@ -1,5 +1,5 @@
-import type {CSSProperties} from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import type {CSSProperties, ReactNode} from 'react';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COLORS, alpha, FONT_STACK} from '../../theme';
 import {StudioCamera} from '../../lib/StudioCamera';
 import {TactileCard, StickerTag, SHADOW_TILE, popSpring, SPRING_SNAP} from '../../lib/tactile';
@@ -19,8 +19,9 @@ function Check({done}: {done: boolean}) {
     color: paper, background: done ? accent : alpha(ink, 0.09), fontSize: 24}}>{done ? '✓' : ''}</span>;
 }
 
-function Console({f}: {f: number}) {
-  const status = f < 141 ? '读稿分析中…' : f < 179 ? '检测到 0 个动效' : f < 582 ? '正在自动配齐' : '已配齐 3 类动效';
+function Console({f, real}: {f: number; real?: boolean}) {
+  const checks = real ? [267, 422, 649] : [211, 420, 585];
+  const status = f < 141 ? '读稿分析中…' : f < 179 ? '检测到 0 个动效' : f < checks[2] ? '正在自动配齐' : '已配齐 3 类动效';
   const active = f < 264 ? -1 : f < 419 ? 0 : f < 582 ? 1 : 2;
   return <TactileCard style={{...place(CONSOLE_RECT), padding: 38}}>
     <div style={{...row, gap: 18}}>
@@ -36,13 +37,13 @@ function Console({f}: {f: number}) {
       borderRadius: 18, background: active === i ? ink : canvas, color: active === i ? paper : ink}}>
       <span style={{opacity: 0.56, fontSize: 20}}>0{i + 1}</span>
       <b style={{fontSize: 32, flex: 1}}>{label}</b>
-      <Check done={f >= [211, 420, 585][i]} />
+      <Check done={f >= checks[i]} />
     </div>)}
     <div style={{...pill, marginTop: 12}}>12 段口播 · 自动生成</div>
   </TactileCard>;
 }
 
-function Timeline({f}: {f: number}) {
+function Timeline({f, waveforms}: {f: number; waveforms?: readonly (readonly number[])[]}) {
   const scan = ramp(f, 188, 260);
   const open = popSpring(f, 179, 30, SPRING_SNAP);
   const warning = f >= 141 && f < 179;
@@ -59,14 +60,18 @@ function Timeline({f}: {f: number}) {
     <b style={{position: 'absolute', left: 30, top: 159, fontSize: 23, opacity: open}}>动效轨</b>
     <div style={{position: 'absolute', left: 155, top: trackTop}}>
       {Array.from({length: 12}, (_, i) => {
-        const spawned = f >= 188 && i <= scan * 11;
         const type = i === 2 ? 0 : i === 6 ? 1 : i === 9 ? 2 : i % 3;
+        const clipPeaks = waveforms?.[i];
+        const spawned = waveforms ? f >= [267, 422, 649][type] : f >= 188 && i <= scan * 11;
         return <div key={i} style={{position: 'absolute', left: step * i, width: step - 9}}>
           <div style={{position: 'relative', height: 64, borderRadius: 10, background: ink,
             opacity: warning ? 0.72 : 0.28 + 0.72 * ramp(f, 72 + i * 5, 78 + i * 5), overflow: 'hidden'}}>
-            <svg viewBox="0 0 60 64" height="60" style={{position:'absolute', right:18,bottom:0}} fill={alpha(paper,0.55)}>
+            {clipPeaks ? <svg viewBox="0 0 112 42" width="100%" height="42" style={{position:'absolute', left:0,bottom:2}} fill={alpha(paper,0.74)}>
+              {clipPeaks.map((peak, bin) => <rect key={bin} x={5 + 102 * bin / clipPeaks.length} y={21 - 17 * peak}
+                width={Math.max(1, 102 / clipPeaks.length - 1)} height={Math.max(1, 34 * peak)} rx="1"/>)}
+            </svg> : <svg viewBox="0 0 60 64" height="60" style={{position:'absolute', right:18,bottom:0}} fill={alpha(paper,0.55)}>
               <circle cx="30" cy="22" r="13"/><path d="M4 64Q4 39 30 38Q56 39 56 64Z"/>
-            </svg>
+            </svg>}
             <b style={{position: 'absolute', left: 8, top: 4, color: paper, fontSize: 15}}>{String(i+1).padStart(2,'0')}</b>
           </div>
           <div style={{marginTop: 13, height: 47, ...row, justifyContent: 'center', scale: `1 ${open}`, transformOrigin: 'top',
@@ -83,15 +88,31 @@ function Timeline({f}: {f: number}) {
   </TactileCard>;
 }
 
-export function MotionDeskBackdrop(props: MotionDeskProps) {
-  const f = deskFrame(useCurrentFrame(), props);
+type RecordingDesk = {
+  frame: number;
+  footage: ReactNode;
+  overlay: ReactNode;
+  waveforms: readonly (readonly number[])[];
+};
+
+export function MotionDeskBackdrop(props: MotionDeskProps & { recording?: Pick<RecordingDesk, 'frame' | 'waveforms'>; entranceFrame?: number }) {
+  const nativeFrame = deskFrame(useCurrentFrame(), props);
+  const {fps} = useVideoConfig();
+  const f = props.recording?.frame ?? nativeFrame;
+  const consoleIn = props.entranceFrame === undefined ? 1 : popSpring(props.entranceFrame, 1, fps, SPRING_SNAP);
+  const timelineIn = props.entranceFrame === undefined ? 1 : popSpring(props.entranceFrame, 4, fps, SPRING_SNAP);
   return <AbsoluteFill style={{backgroundColor: canvas, backgroundImage: `radial-gradient(${alpha(ink,0.09)} 1px, transparent 1px)`, backgroundSize:'42px 42px', fontFamily: FONT_STACK,color:ink}}>
     <div style={{...place(MONITOR_RECT),background:ink,border:`6px solid ${paper}`,boxShadow:SHADOW_TILE}}>
-      <div style={{...row, justifyContent:'space-between',padding:'0 26px',fontSize:10,lineHeight:'12px',fontWeight:800,letterSpacing:1.4,color:paper}}>
+      {!props.recording && <div style={{...row, justifyContent:'space-between',padding:'0 26px',fontSize:10,lineHeight:'12px',fontWeight:800,letterSpacing:1.4,color:paper}}>
         <span>▮▮ 1080p</span><span>AI ●</span>
-      </div>
+      </div>}
     </div>
-    <Console f={f}/><Timeline f={f}/>
+    <AbsoluteFill style={{opacity: Math.min(1, consoleIn), translate: `${106 * (1 - consoleIn)}px 0`}}>
+      <Console f={f} real={Boolean(props.recording)}/>
+    </AbsoluteFill>
+    <AbsoluteFill style={{opacity: Math.min(1, timelineIn), translate: `0 ${75 * (1 - timelineIn)}px`}}>
+      <Timeline f={f} waveforms={props.recording?.waveforms}/>
+    </AbsoluteFill>
   </AbsoluteFill>;
 }
 
@@ -147,14 +168,15 @@ export function MotionDeskMonitorOverlay(props:MotionDeskProps) {
   </div>;
 }
 
-export function MotionDesk(props:MotionDeskProps) {
+export function MotionDesk(props: MotionDeskProps & { recording?: RecordingDesk }) {
   const f = deskFrame(useCurrentFrame(),props);
   const framing = speakerFraming(f);
   return <AbsoluteFill>
     <MotionDeskBackdrop {...props}/>
     <div style={{...place(MONITOR_INNER_RECT),overflow:'hidden',background:ink}}>
-      <AbsoluteFill style={{scale: framing.scale, translate: `${framing.x}px 0`}}><StudioCamera docked={0} monitor={1}/></AbsoluteFill>
+      {props.recording ? props.recording.footage : <AbsoluteFill style={{scale: framing.scale, translate: `${framing.x}px 0`}}><StudioCamera docked={0} monitor={1}/></AbsoluteFill>}
     </div>
-    <MotionDeskMonitorOverlay {...props}/>
+    {props.recording ? <div style={{...place(MONITOR_INNER_RECT),overflow:'hidden',fontFamily:FONT_STACK,color:ink}}>{props.recording.overlay}</div>
+      : <MotionDeskMonitorOverlay {...props}/>}
   </AbsoluteFill>;
 }

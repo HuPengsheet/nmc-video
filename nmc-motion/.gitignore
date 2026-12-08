@@ -10,3 +10,4 @@ out/
 *.webm
 *.log
 .DS_Store
+/public/ai-editing-v3/

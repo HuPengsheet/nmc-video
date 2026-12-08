@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Stage } from '../../lib/Stage';
 import { sampleCamera } from '../../lib/camera';
@@ -8,7 +9,7 @@ import type { ComparisonProps } from './schema';
 import { buildTimeline } from './timeline';
 import { rowY } from './layout';
 
-export function Comparison(props: ComparisonProps) {
+export function Comparison(props: ComparisonProps & { illustration?: (right: boolean, frame: number) => ReactNode }) {
   const frame = useCurrentFrame(),
     { fps } = useVideoConfig();
   const { shots, cues } = buildTimeline(props);
@@ -120,6 +121,9 @@ export function Comparison(props: ComparisonProps) {
                 </div>
               );
             })}
+            {props.illustration && <div style={{ position: 'absolute', left: 38, right: 38, bottom: 27, opacity: pop(44) }}>
+              {props.illustration(right, frame)}
+            </div>}
           </TactileCard>
         );
       })}

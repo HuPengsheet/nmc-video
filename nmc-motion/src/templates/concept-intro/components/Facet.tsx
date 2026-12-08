@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { TactileCard, popSpring } from '../../../lib/tactile';
 import { COLORS, alpha } from '../../../theme';
 import { stations } from '../layout';
@@ -58,12 +59,16 @@ export const Facet = ({
   frame,
   start,
   leave,
+  cleanLabels,
+  emblem,
 }: {
   index: number;
   title: string;
   frame: number;
   start: number;
   leave: number;
+  cleanLabels?: boolean;
+  emblem?: ReactNode;
 }) => {
   const p = popSpring(frame, start);
   const light =
@@ -98,10 +103,10 @@ export const Facet = ({
           placeItems: 'center',
         }}
       >
-        <Emblem index={index} frame={frame} />
+        {emblem ?? <Emblem index={index} frame={frame} />}
       </div>
       <div>
-        <div
+        {!cleanLabels && <div
           style={{
             fontSize: 17,
             fontWeight: 750,
@@ -110,7 +115,7 @@ export const Facet = ({
           }}
         >
           0{index + 1} / FACET
-        </div>
+        </div>}
         <div style={{ fontSize: 34, fontWeight: 850, marginTop: 6 }}>
           {title}
         </div>

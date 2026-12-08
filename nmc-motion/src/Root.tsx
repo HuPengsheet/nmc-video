@@ -3,6 +3,8 @@ import { Composition, Folder } from 'remotion';
 import { Ch3BriefShowcase } from './productions/ch3-brief-showcase/Ch3BriefShowcase';
 import { AiEditingFullVideo } from './productions/ai-editing-full/AiEditingFullVideo';
 import { FULL_VIDEO_FRAMES } from './productions/ai-editing-full/timeline';
+import { AiEditingV3 } from './productions/ai-editing-v3/AiEditingV3';
+import { RECORDING_FRAMES } from './productions/ai-editing-v3/timeline';
 import {
   FeishuAiEditingVideo,
   feishuAiEditingDefaults,
@@ -67,6 +69,7 @@ const sharedTemplates = styledTemplates.filter(({ styleId }) => styleId === '*')
 export const RemotionRoot = () => (
   <>
     <Folder name="00-完整成片">
+      <Composition id="AiEditingV3" component={AiEditingV3} {...VIDEO} durationInFrames={RECORDING_FRAMES} />
       <Composition id="Ch3BriefShowcase" component={Ch3BriefShowcase} {...VIDEO} durationInFrames={810} />
       <Composition id="AiEditingFullVideo" component={AiEditingFullVideo} {...VIDEO} durationInFrames={FULL_VIDEO_FRAMES} />
       <Composition

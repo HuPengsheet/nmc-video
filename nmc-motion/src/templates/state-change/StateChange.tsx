@@ -24,7 +24,7 @@ const DeviceSwitch = ({position, pulse, engaged}: {position: number; pulse: numb
   </div>;
 };
 
-export const StateChange = (props: StateChangeProps) => {
+export const StateChange = (props: StateChangeProps & { liveLabel?: string }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const timeline = buildTimeline(props);
@@ -62,7 +62,7 @@ export const StateChange = (props: StateChangeProps) => {
         <div style={{fontWeight:800,fontSize:23,letterSpacing:2,opacity:0.55}}>0{i+1} / 0{count}</div>
         <div style={{alignSelf:'center'}}><DeviceSwitch position={signal*i/(count-1)} pulse={pulse} engaged={last}/></div>
         <div style={{fontWeight:900,fontSize:40,letterSpacing:-1}}>{title}</div>
-        {live && <StickerTag rotateDeg={8} scaleValue={signal} style={{position:'absolute',top:-23,right:-19}}>LIVE</StickerTag>}
+        {live && <StickerTag rotateDeg={8} scaleValue={signal} style={{position:'absolute',top:-23,right:-19}}>{props.liveLabel ?? 'LIVE'}</StickerTag>}
       </TactileCard>;
     })}
   </Stage>;

@@ -4,7 +4,7 @@ import { useEmphasis } from '../../lib/emphasis';
 import { OverlayStage } from '../../lib/OverlayStage';
 import { SAFE_ZONES } from '../../lib/safeZones';
 import { SPRING_SNAP } from '../../lib/tactile';
-import { COLORS, FONT_STACK, alpha } from '../../theme';
+import { COLORS, FONT_STACK, MONO_FONT_STACK, alpha } from '../../theme';
 import type { ChapterTitleBandProps } from './schema';
 import { buildTimeline } from './timeline';
 
@@ -29,6 +29,7 @@ function Corner({ props, sweep, pulse }: { props: ChapterTitleBandProps; sweep: 
       {String(props.chapterIndex).padStart(2, '0')}
     </div>
     <div style={{ minWidth: 0 }}>
+      {props.showCornerKicker && <div style={{ ...line, fontFamily: MONO_FONT_STACK, fontSize: 13, fontWeight: 700, letterSpacing: 1.5 }}>{props.kicker}</div>}
       <div style={{ ...line, fontSize: 32, fontWeight: 850, lineHeight: 1.3 }}>{props.title}</div>
       <div style={{ display: 'flex', gap: 5, marginTop: 6 }}>
         {Array.from({ length: props.totalChapters }, (_, index) => <div key={index} style={{
@@ -46,7 +47,7 @@ function Lower({ props, sweep }: { props: ChapterTitleBandProps; sweep: number }
     background: ink, color: paper, padding: '11px 20px 16px 27px', border: `5px solid ${paper}`,
     boxShadow: `inset 0 2px 0 ${alpha(paper, 0.16)}, 0 4px 0 ${canvas}, 0 8px 0 ${alpha(ink, 0.18)}` }}>
     <div style={{ position: 'absolute', inset: '0 auto 0 0', width: 9, background: accent }} />
-    <div style={{ ...line, fontFamily: 'monospace', fontSize: 17, letterSpacing: 2.2, fontWeight: 700 }}>{props.kicker}</div>
+    <div style={{ ...line, fontFamily: MONO_FONT_STACK, fontSize: 17, letterSpacing: 2.2, fontWeight: 700 }}>{props.kicker}</div>
     <div style={{ ...line, fontSize: 37, lineHeight: 1.32, fontWeight: 850 }}>{props.title}</div>
     <div style={{ ...line, color: alpha(paper, 0.76), fontSize: 21 }}>{props.subtitle}</div>
     <div style={{ position: 'absolute', bottom: 0, left: 9, right: 0, height: 5, background: alpha(paper, 0.19) }}>

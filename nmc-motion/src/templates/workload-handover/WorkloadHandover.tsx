@@ -70,7 +70,7 @@ const screw = (left: number, top: number) => (
   </span>
 );
 
-export const WorkloadHandover = (props: WorkloadHandoverProps) => {
+export const WorkloadHandover = (props: WorkloadHandoverProps & { cleanLabels?: boolean }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {tasks} = props;
@@ -162,7 +162,7 @@ export const WorkloadHandover = (props: WorkloadHandoverProps) => {
             boxShadow: panelShadow,
           }}
         >
-          <div
+          {!props.cleanLabels && <div
             style={{
               ...box(31, 24, 440, 34),
               display: 'flex',
@@ -195,7 +195,7 @@ export const WorkloadHandover = (props: WorkloadHandoverProps) => {
                 />
               ))}
             </span>
-          </div>
+          </div>}
           <div
             style={{
               ...box(31, 58, 440, 97),

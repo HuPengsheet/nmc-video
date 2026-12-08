@@ -5,13 +5,14 @@ import captions from './captions.json';
 
 export const CAPTION_HEIGHT = 94;
 
-const cues = (captions satisfies Caption[]).map(({ startMs, endMs, text }) => ({
+const cues = (captions satisfies Caption[]).map(({ startMs, endMs, text }, index) => ({
   from: Math.round(startMs * VIDEO.fps / 1000),
   until: Math.round(endMs * VIDEO.fps / 1000),
   text,
+  index,
 }));
 
-export function CaptionBand() {
+export function CaptionBand({ wording }: { wording?: Readonly<Record<number, string>> } = {}) {
   const frame = useCurrentFrame();
   const cue = cues.find(({ from, until }) => frame >= from && frame < until);
   return (
@@ -22,7 +23,7 @@ export function CaptionBand() {
       color: COLORS.paper, fontFamily: FONT_STACK, fontSize: 34, fontWeight: 750,
       whiteSpace: 'nowrap', lineHeight: 1.25,
     }}>
-      {cue?.text}
+      {cue && (wording?.[cue.index] ?? cue.text)}
     </div>
   );
 }

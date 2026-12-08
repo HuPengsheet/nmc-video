@@ -24,7 +24,7 @@ const fit = (text: string, width: number, max: number) =>
 const cutSpan = 94;
 const cutDuration = 20;
 
-export function TimelineCutPain(props: TimelineCutPainProps) {
+export function TimelineCutPain(props: TimelineCutPainProps & { thumbnail?: string }) {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {issues, title, kicker, totalCostLabel} = props;
@@ -159,7 +159,7 @@ export function TimelineCutPain(props: TimelineCutPainProps) {
             </b>
           ))}
           <SharedElement id="manual-timeline-bar" style={{...place(152, 194)}}>
-            <Tracks issues={issues} />
+            <Tracks issues={issues} thumbnail={props.thumbnail} />
           </SharedElement>
           {issues.map((issue, i) => {
             const t = stops[i];

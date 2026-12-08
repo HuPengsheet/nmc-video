@@ -35,7 +35,7 @@ function waveform(x: number, issues: TimelineCutPainProps['issues']) {
   );
 }
 
-export function Tracks({issues}: Pick<TimelineCutPainProps, 'issues'>) {
+export function Tracks({issues, thumbnail}: Pick<TimelineCutPainProps, 'issues'> & { thumbnail?: string }) {
   return (
     <svg width={trackWidth} height={176} viewBox={`0 0 ${trackWidth} 176`}>
       <defs>
@@ -63,11 +63,13 @@ export function Tracks({issues}: Pick<TimelineCutPainProps, 'issues'>) {
             viewBox="0 0 76 58"
             preserveAspectRatio="none"
           >
-            <rect width="76" height="58" rx="3" fill={alpha(paper, 0.72)} />
-            <path d="M4 0h12v44H4zm18 0h5v44h-5z" fill={alpha(ink, 0.18)} />
-            <path d={`M10 60q2-19 19-21l4-3h11l5 3q16 3 18 21z`} fill={ink} />
-            <ellipse cx={38 + lean} cy="24" rx="9" ry="12" fill={ink} />
-            <path d="m56 46 4-9 3 1-2 10" fill={alpha(paper, 0.74)} />
+            {thumbnail ? <image href={thumbnail} width="76" height="58" preserveAspectRatio="xMidYMid slice" /> : <>
+              <rect width="76" height="58" rx="3" fill={alpha(paper, 0.72)} />
+              <path d="M4 0h12v44H4zm18 0h5v44h-5z" fill={alpha(ink, 0.18)} />
+              <path d="M10 60q2-19 19-21l4-3h11l5 3q16 3 18 21z" fill={ink} />
+              <ellipse cx={38 + lean} cy="24" rx="9" ry="12" fill={ink} />
+              <path d="m56 46 4-9 3 1-2 10" fill={alpha(paper, 0.74)} />
+            </>}
           </svg>
         );
       })}

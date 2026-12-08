@@ -5,6 +5,7 @@ export const chapterTitleBandSchema = z.object({
   chapterIndex: z.number().int().min(1).max(9).default(2),
   totalChapters: z.number().int().min(1).max(6).default(4),
   kicker: z.string().default('CHAPTER 02'),
+  showCornerKicker: z.boolean().optional(),
   title: z.string().default('自动剪掉停顿和重复'),
   subtitle: z.string().default('语音转文字 · 一键智能粗剪'),
   ctaPrompt: z.string().default('评论区聊聊'),
