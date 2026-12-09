@@ -93,6 +93,10 @@ import { ProductShowcase } from './templates/product-showcase/ProductShowcase';
 import { manifest as productShowcaseManifest } from './templates/product-showcase/manifest';
 import { productShowcaseSchema, productShowcaseDefaults } from './templates/product-showcase/schema';
 import { totalFrames as productShowcaseFrames } from './templates/product-showcase/timeline';
+import { MosaicMilestoneFan } from './templates/mosaic-milestone-fan/MosaicMilestoneFan';
+import { manifest as mosaicMilestoneFanManifest } from './templates/mosaic-milestone-fan/manifest';
+import { mosaicMilestoneFanSchema, mosaicMilestoneFanDefaults } from './templates/mosaic-milestone-fan/schema';
+import { totalFrames as mosaicMilestoneFanFrames } from './templates/mosaic-milestone-fan/timeline';
 import { SpatialRelation } from './templates/spatial-relation/SpatialRelation';
 import { manifest as spatialRelationManifest } from './templates/spatial-relation/manifest';
 import { spatialRelationSchema, spatialRelationDefaults } from './templates/spatial-relation/schema';
@@ -278,6 +282,13 @@ export const TEMPLATE_REGISTRY: readonly RegistryEntry<any>[] = [
     defaultProps: productShowcaseDefaults,
     durationInFrames: productShowcaseFrames,
   } satisfies RegistryEntry<typeof productShowcaseDefaults>,
+  {
+    manifest: mosaicMilestoneFanManifest,
+    component: MosaicMilestoneFan,
+    schema: mosaicMilestoneFanSchema,
+    defaultProps: mosaicMilestoneFanDefaults,
+    durationInFrames: mosaicMilestoneFanFrames,
+  } satisfies RegistryEntry<typeof mosaicMilestoneFanDefaults>,
   {
     manifest: spatialRelationManifest,
     component: SpatialRelation,
