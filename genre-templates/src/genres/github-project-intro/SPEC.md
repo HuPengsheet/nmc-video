@@ -1,204 +1,162 @@
-# github-project-intro · 片种规范 v1
+# github-project-intro · 片种规范 v2（竖屏）
 
-> 当前进度：v1 已跑通 · 可出片
+> 当前进度：v2 竖屏八段式已跑通 · 可出片
 
 ## 一、这个片种是什么
 
-一条 66 秒、1920×1080 / 30fps 的 **GitHub 项目介绍片**。结构、风格、镜头数量、每镜时长全部写死，只允许替换文案与数据。
+一条 37 秒、1080×1920 / 30fps 的**竖屏 GitHub 项目介绍片**。结构、风格、镜头数量、每镜时长全部写死，只允许替换文案与数据。
 
-它回答的是「一条介绍 GitHub 项目的片子长什么样」，不回答「这个镜头怎么画」。因此：
+- 换项目 = 改 `content.json`，不改组件。
+- 加一条能力 / 少一步安装 = 不支持，需要升片种版本。
+- 换配色 / 换字体 = 不支持，风格已锁定。
 
-- 换项目 = 改 `content.json`，不改任何组件。
-- 加一个能力 / 少一条命令 = 不支持，需要改片种版本。
-- 换配色 / 换字体 = 不支持，风格已锁定（见第六节）。
-
-**适用**：开源项目发布、项目 README 视频化、仓库月报里的项目卡片。
-**不适用**：产品发布会、教程长视频、需要真人出镜或素材混剪的片子。
+**适用**：开源项目发布、README 视频化、GitHub 项目合集里的单条。
+**不适用**：横屏长视频、教程、需要真人出镜的片子。
 
 ## 二、固定输出
 
 | 项 | 值 |
 | --- | --- |
-| 画幅 | 1920 × 1080（16:9） |
+| 画幅 | 1080 × 1920（9:16 竖屏） |
 | 帧率 | 30fps |
-| 总时长 | 1980 帧 = 66.0 秒 |
-| 分镜数 | 6，顺序固定 |
+| 总时长 | 1110 帧 = 37.0 秒 |
+| 分镜数 | 8，顺序固定 |
 | 外部素材 | 无，全部程序化绘制 |
-| 音频 | 无（由成片管线另行配口播与音效） |
+| 音频 | 无（成片管线另行配口播与音效） |
+
+**安全区**：顶部 200px、底部 380px 不放正文，留给平台 UI 与字幕。
 
 ## 三、固定分镜表
 
-| # | 分镜 | 时间 | 帧数 | 画面 | 内容槽位 |
+| # | 分镜 | 时间 | 帧 | 画面形态 | 内容槽位 |
 | --- | --- | --- | --- | --- | --- |
-| 01 | 开场 | 00:00–00:05.5 | 165 | 仓库身份卡从左入场，右侧主标题与副标题先后落位，星数贴纸贴在卡片右下角并计数 | `repo` `hook` `stats.stars` |
-| 02 | 定位 | 00:05.5–00:14.5 | 270 | 上一行标题，下方「现在的做法」深色卡 → 橙红箭头 → 「用它之后」白卡，四条文案逐条进入 | `positioning` |
-| 03 | 能力 | 00:14.5–00:32.5 | 540 | 三张能力卡以 20 帧间隔依次落位，微倾角回正，底部橙色短线伸出 | `capabilities[3]` |
-| 04 | 数据 | 00:32.5–00:42.5 | 300 | 四格数据依次弹入，Stars / Forks 数字滚动到目标值，星数格用橙红强调 | `stats` |
-| 05 | 上手 | 00:42.5–00:56.5 | 420 | 深色终端窗口，三条命令逐字敲出并打勾；右侧三条注解与命令同步出现 | `install` |
-| 06 | 结尾 | 00:56.5–01:06 | 285 | 居中标题 + 仓库卡 + 橙红地址贴纸，星数贴纸停在卡片右上角 | `repo` `stats.stars` `cta` |
+| 01 | 开场 | 00:00–00:03.5 | 105 | 冲突大标题 + 显存条 vs 模型条 + 项目名贴纸 | `hook` `repo` |
+| 02 | 定位 | 00:03.5–00:08.5 | 150 | 判断句 + 三层塔自下而上搭起 + 以前/现在两行 | `positioning` |
+| 03 | 整机 | 00:08.5–00:13 | 135 | 三层塔 + 向上预取的循环动点 | `capabilities[0]` |
+| 04 | 编译 | 00:13–00:17.5 | 135 | 芯片扫描 + 三步清单逐条打勾 | `capabilities[1]` |
+| 05 | 接入 | 00:17.5–00:22 | 135 | Agent 贴纸飞入并连上中心节点 | `capabilities[2]` |
+| 06 | 数据 | 00:22–00:26 | 120 | 全屏大数字计数 + 三行指标 | `stats` |
+| 07 | 上手 | 00:26–00:32 | 180 | 终端逐字敲命令 + 三步注解 | `install` |
+| 08 | 结尾 | 00:32–00:37 | 150 | 仓库卡 + 地址贴纸 + 平台胶囊 | `repo` `cta` |
 
-全片外围固定元素（第 01 镜结束后淡入）：
+外围固定元素（开场后淡入）：左上仓库名与星数、右上章节序号、右侧竖向进度线。
 
-- 左上：`owner/name` + 星数，等宽小字。
-- 右下：`02 / 06` + 分镜名。
-- 底部：6px 总进度线，橙红填充。
+## 四、反单调约束
 
-## 四、文案规范
+1. 八镜八形态，**相邻分镜不得使用同一种构图**（大字段 / 结构图 / 芯片 / 连接图 / 数字 / 终端 / 卡片）。
+2. 单镜不超过 6 秒，全片 7 个切点。
+3. 画面静止不超过 0.8 秒：相机在推、元素在动、数字在跳，至少一个成立。
+4. 每 8 秒一个视觉爆点（大数字、贴纸砸落、结构图长成、连接线扫过）。
+5. 开场 3.5 秒内必须出现项目名。
 
-一条片子只填 32 个内容槽位，文字槽位全部有字数上限，超限会被 schema 直接拒绝（Remotion 启动时报错）。
+## 五、文案规范
 
-所有标题、副标题字段都支持用 `\n` 手动断行，画面按断行位置渲染；不做断行时由 CSS 自动换行。
+一条片子 30 个文字槽位 + 2 个数字槽位，超限会被 zod 直接拒绝。所有标题支持 `\n` 手动断行。
 
-### 1. 开场
-
-| 字段 | 上限 | 写法 | 例 |
-| --- | --- | --- | --- |
-| `hook.kicker` | 16 | 身份标签，固定用「GitHub 项目」即可 | GitHub 项目 |
-| `hook.headline` | 14 | **一句话说清它是什么**，动词或名词短语，不超过 10 字最好 | 用 React 写视频 |
-| `hook.subline` | 22 | 补一句「怎么用 / 给谁用」，不要重复标题 | 一条命令，把组件渲染成 MP4 |
-
-禁止在标题里用「震惊」「必看」「神器」这类词；也不要把项目全名塞进标题（仓库卡已经有名字了）。
-
-### 2. 定位
+### 开场
 
 | 字段 | 上限 | 写法 |
 | --- | --- | --- |
-| `positioning.headline` | 24 | 「它不是 X，是 Y」或「以前 A，现在 B」，一句话给判断 |
-| `positioning.before[2]` | 每条 16 | 不用它时**具体**的麻烦：动作 + 后果 |
-| `positioning.after[2]` | 每条 16 | 用它之后的**具体**变化：动作 + 结果 |
+| `hook.kicker` | 16 | 身份标签 |
+| `hook.headline` | 16 | **冲突句**：把项目要解决的问题写成一句话，两行以内 |
+| `hook.subline` | 22 | 一句怎么用，不重复标题 |
 
-四条必须一一对应：before 第 1 条和 after 第 1 条讲同一件事。禁止写成「效率更高」「体验更好」这种没有主语的形容词。
-
-### 3. 能力
+### 定位
 
 | 字段 | 上限 | 写法 |
 | --- | --- | --- |
-| `capabilities[i].title` | 6 | 2–5 字的能力名词，三条之间不重复、不包含 |
-| `capabilities[i].desc` | 20 | 一句一个能力，说清「做什么」而不是「很强大」 |
+| `positioning.headline` | 24 | 「不是 X，是 Y」，给判断 |
+| `before[2]` | 每条 16 | 旧做法的具体麻烦 |
+| `after[2]` | 每条 16 | 新做法的具体变化 |
 
-能力顺序 = 观众理解顺序，不是重要性排序。建议：最直观的放第一张。
+### 能力（固定 3 条，顺序对应三种可视化）
 
-### 4. 数据
+| 字段 | 上限 | 写法 |
+| --- | --- | --- |
+| `capabilities[i].title` | 6 | 2–5 字能力名；三条不重复 |
+| `capabilities[i].desc` | 24 | 一句说清「做什么」 |
+| `capabilities[i].lines[3]` | 每条 18 | 第 1 条=三层塔三层标签；第 2 条=编译三步；第 3 条=三个 Agent 名 |
+
+### 数据
 
 | 字段 | 规则 |
 | --- | --- |
-| `stats.stars` / `forks` | 真实整数，不要写 approx；画面自动格式化为 `21.3k` |
-| `stats.language` | 仓库主语言，按 GitHub 显示填写 |
-| `stats.license` | 协议简称（MIT / Apache-2.0 / GPL-3.0） |
-| `stats.asOf` | **必填**，`YYYY-MM`，画面左下角会明示「数据截至」 |
+| `stars` / `forks` | 真实整数，画面自动格式化为 `15.5k` |
+| `license` | 协议简称 |
+| `local` | 本地运行承诺，如 `100%` |
+| `asOf` | **必填** `YYYY-MM`，画面左下角明示 |
 
-数据过期比没有数据更伤可信度。发布前必须重新核对一次。
-
-### 5. 上手
+### 上手
 
 | 字段 | 上限 | 写法 |
 | --- | --- | --- |
-| `install.headline` | 12 | 固定句式「N 条命令跑起来」，N 由实际步骤数决定 |
-| `install.steps[i].command` | 44 | 真能复制执行的一行命令，不要放 `<占位符>` |
-| `install.steps[i].note` | 12 | 动宾结构：建一个项目 / 打开预览 / 渲染成片 |
+| `install.headline` | 12 | 「一行命令装上」这类固定句式 |
+| `install.command` | 60 | 真能复制执行的一行命令，必须单行显示 |
+| `install.steps[3]` | 每条 16 | 安装后的三步动作，动宾结构 |
 
-三条命令必须构成最短闭环：**安装 → 预览 → 产出**。不要把 `git clone`、`cd` 这类准备动作算进三条。
-
-### 6. 结尾
+### 结尾
 
 | 字段 | 上限 | 写法 |
 | --- | --- | --- |
-| `cta.headline` | 12 | 动作句：去仓库看看 / 现在就能试 |
-| `cta.subline` | 20 | 一句低压力邀请，不喊口号 |
+| `cta.headline` | 12 | 动作句 |
+| `cta.subline` | 24 | 一句低压力邀请 |
 
-## 五、内容槽位（`content.json`）
-
-画面只读一个文件：`src/genres/github-project-intro/content.json`。字段与 `schema.ts` 一一对应，启动时用 zod 校验。
+## 六、内容槽位（`content.json`）
 
 ```jsonc
 {
   "repo":    { "owner": "", "name": "", "url": "", "description": "" },
   "hook":    { "kicker": "", "headline": "", "subline": "" },
   "positioning": { "headline": "", "before": ["", ""], "after": ["", ""] },
-  "capabilities": [{ "title": "", "desc": "" }],   // 固定 3 条
-  "stats":   { "stars": 0, "forks": 0, "language": "", "license": "", "asOf": "YYYY-MM" },
-  "install": { "headline": "", "steps": [{ "command": "", "note": "" }] }, // 固定 3 条
+  "capabilities": [{ "title": "", "desc": "", "lines": ["", "", ""] }],  // 固定 3 条
+  "stats":   { "stars": 0, "forks": 0, "license": "", "local": "", "asOf": "YYYY-MM" },
+  "install": { "headline": "", "command": "", "steps": ["", "", ""] },
   "cta":     { "headline": "", "subline": "" }
 }
 ```
 
-注意：
+`repo.name` 首字母会作为头像块文字；`repo.url` 不带 `https://`。
 
-- `repo.name` 首字母会作为头像块文字，全大写显示。
-- `repo.url` 不带 `https://`，画面按 `github.com/owner/name` 展示。
-- 数组长度固定，schema 用 `.length(n)` 卡死。
+## 七、风格锁定
 
-## 六、风格锁定
-
-风格 ID：`tactile-canvas`（无限画布 · 实体贴纸风），**不可切换**。风格按「一个风格一个文件夹」组织，本片种只有 `styles/tactile-canvas/` 这一个风格目录。
+风格 ID：`tactile-canvas`（无限画布 · 实体贴纸风），**不可切换**。一个风格一个文件夹：`styles/tactile-canvas/`。
 
 | 资产 | 位置 | 是否允许改 |
 | --- | --- | --- |
 | 风格规范（人读） | `styles/tactile-canvas/STYLE.md` | 否 |
-| 色值 / 字体 / 阴影 / 圆角 | `styles/tactile-canvas/tokens.ts` | 仅片种升版时改 |
+| 色值 / 字体 / 阴影 / 圆角 | `styles/tactile-canvas/tokens.ts` | 仅升版时改 |
 | 贴纸、卡片、Kicker、Chip 原语 | `styles/tactile-canvas/primitives.tsx` | 否 |
 | 图标与数字格式化 | `styles/tactile-canvas/icons.tsx` | 否 |
 | 分镜顺序与时长 | `timeline.ts` | 否 |
 
-组件内不允许出现内联 hex 色值，所有颜色从 `tokens.ts` 读取。这条和 nmc-motion 的 `lint:design` 是同一条纪律，只是本片种用目录自包含的方式落地。
-
-## 七、素材
-
-本片种不读外部图片或视频。需要品牌视觉时，只允许两种做法：
-
-1. 用 `repo.name` 首字母方块代替 logo（当前实现）。
-2. 片种升版时增加 `repo.logo` 槽位，并在 `RepoCard` 内做等比裁切。
-
-不要在 `content.json` 里塞 base64 或远程图片地址。
+组件内不允许出现内联 hex 色值。
 
 ## 八、验收
 
-出片前必须全过：
-
 1. `npm run typecheck` 通过。
-2. 抽帧检查以下 6 帧，确认无溢出、无错位、无遮挡：
-
-   ```bash
-   npx remotion still GithubProjectIntro out/stills/f0090.png  --frame=90    # 开场
-   npx remotion still GithubProjectIntro out/stills/f0315.png  --frame=315   # 定位
-   npx remotion still GithubProjectIntro out/stills/f0630.png  --frame=630   # 能力
-   npx remotion still GithubProjectIntro out/stills/f1120.png  --frame=1120  # 数据
-   npx remotion still GithubProjectIntro out/stills/f1520.png  --frame=1520  # 上手
-   npx remotion still GithubProjectIntro out/stills/f1850.png  --frame=1850  # 结尾
-   ```
-
-3. 逐项核对：
-   - 三条命令能真的复制执行；
-   - Stars / Forks / 语言 / 协议与仓库一致，`asOf` 是本月；
-   - 地址贴纸与 `repo.url` 完全一致；
-   - 四条 before/after 一一对应；
-   - 能力卡三张高度一致、没有一条换行到第三行。
-4. 全片渲染：
-
-   ```bash
-   npm run render -- GithubProjectIntro out/github-project-intro.mp4
-   ```
-
-## 九、出一支新片
+2. 抽 8 帧（每镜一帧）确认无溢出、无遮挡、无空屏：
 
 ```bash
-# 1. 改内容
-vim src/genres/github-project-intro/content.json
-
-# 2. 预览（改 JSON 会热更新）
-npm run studio
-
-# 3. 抽帧验收
-npx remotion still GithubProjectIntro out/stills/f0090.png --frame=90
-
-# 4. 出片
-npm run render -- GithubProjectIntro out/github-project-intro.mp4
+npx remotion still GithubProjectIntro out/stills/f0090.png  --frame=90
+npx remotion still GithubProjectIntro out/stills/f0195.png  --frame=195
+npx remotion still GithubProjectIntro out/stills/f0345.png  --frame=345
+npx remotion still GithubProjectIntro out/stills/f0480.png  --frame=480
+npx remotion still GithubProjectIntro out/stills/f0615.png  --frame=615
+npx remotion still GithubProjectIntro out/stills/f0740.png  --frame=740
+npx remotion still GithubProjectIntro out/stills/f0900.png  --frame=900
+npx remotion still GithubProjectIntro out/stills/f1050.png  --frame=1050
 ```
 
-不要为了适配某个项目去改 `timeline.ts` 或组件结构。放不下就是文案超了，按第四节的字数重写。
+3. 数据、命令、地址逐项核对；`asOf` 为本月。
+4. 全片渲染：
 
-## 十、版本记录
+```bash
+npm run render -- GithubProjectIntro out/final.mp4
+```
+
+## 九、版本记录
 
 | 版本 | 日期 | 变更 |
 | --- | --- | --- |
-| v1 | 2026-12-10 | 六段式结构定型：开场 / 定位 / 能力 / 数据 / 上手 / 结尾 |
+| v1 | 2026-12-10 | 横屏六段式：开场 / 定位 / 能力 / 数据 / 上手 / 结尾 |
+| v2 | 2026-12-10 | 改竖屏 1080×1920；八段八形态；新增芯片、Agent 连接、冲突条 |

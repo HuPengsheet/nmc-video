@@ -10,20 +10,20 @@ type SceneStageProps = {
   children: ReactNode;
 };
 
-/** 分镜统一舞台：中心坐标系 + 全片连续的缓慢推近。 */
+/** 竖屏分镜舞台：1080×1920 中心坐标系 + 全片连续的缓慢推近。 */
 export const SceneStage = ({ start, children }: SceneStageProps) => {
   const frame = useCurrentFrame();
   const zoom = 1 + 0.02 * Math.min(1, (start + frame) / TOTAL_FRAMES);
 
   return (
-    <Stage camera={{ x: 0, y: 0, zoom }} palette={STAGE_PALETTE} grid={96} gridAlpha={0.13}>
+    <Stage camera={{ x: 0, y: 0, zoom }} palette={STAGE_PALETTE} grid={84} gridAlpha={0.13}>
       <div
         style={{
           position: 'absolute',
-          left: -960,
-          top: -540,
-          width: 1920,
-          height: 1080,
+          left: -540,
+          top: -960,
+          width: 1080,
+          height: 1920,
         }}
       >
         {children}

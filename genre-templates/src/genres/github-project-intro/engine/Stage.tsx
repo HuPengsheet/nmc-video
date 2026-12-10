@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import type { Camera } from './camera';
 import { alpha } from './color';
+import { VIDEO } from './video';
 
 const PAD = 240;
-const RIG_W = 1920 + PAD * 2;
-const RIG_H = 1080 + PAD * 2;
+const RIG_W = VIDEO.width + PAD * 2;
+const RIG_H = VIDEO.height + PAD * 2;
 const CX = RIG_W / 2;
 const CY = RIG_H / 2;
 

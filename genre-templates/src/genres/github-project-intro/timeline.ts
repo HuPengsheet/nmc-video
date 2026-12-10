@@ -1,11 +1,13 @@
 /**
  * 片种时间轴：分镜顺序与时长全部写死。
- * 内容只影响文案，不影响镜头数量、顺序和时长。
+ * 竖屏节奏：8 个切点，单镜不超过 6 秒，前 3.5 秒完成钩子。
  */
 export const SCENE_ORDER = [
   'hook',
   'positioning',
-  'capabilities',
+  'tiers',
+  'kernel',
+  'agents',
   'stats',
   'install',
   'cta',
@@ -13,29 +15,32 @@ export const SCENE_ORDER = [
 
 export type SceneId = (typeof SCENE_ORDER)[number];
 
-/** 每个分镜的固定帧数（30fps）。合计 1980 帧 = 66 秒。 */
+/** 每个分镜的固定帧数（30fps）。合计 1110 帧 = 37 秒。 */
 export const SCENE_FRAMES: Readonly<Record<SceneId, number>> = {
-  hook: 165,
-  positioning: 270,
-  capabilities: 540,
-  stats: 300,
-  install: 420,
-  cta: 285,
+  hook: 105,
+  positioning: 150,
+  tiers: 135,
+  kernel: 135,
+  agents: 135,
+  stats: 120,
+  install: 180,
+  cta: 150,
 };
 
 export const SCENE_LABELS: Readonly<Record<SceneId, string>> = {
   hook: '开场',
   positioning: '定位',
-  capabilities: '能力',
+  tiers: '整机',
+  kernel: '编译',
+  agents: '接入',
   stats: '数据',
   install: '上手',
   cta: '结尾',
 };
 
 export const SCENE_START: Readonly<Record<SceneId, number>> = SCENE_ORDER.reduce(
-  (acc, id) => {
-    const prev = SCENE_ORDER[SCENE_ORDER.indexOf(id) - 1];
-    acc[id] = prev ? acc[prev] + SCENE_FRAMES[prev] : 0;
+  (acc, id, i) => {
+    acc[id] = i === 0 ? 0 : acc[SCENE_ORDER[i - 1]] + SCENE_FRAMES[SCENE_ORDER[i - 1]];
     return acc;
   },
   {} as Record<SceneId, number>,

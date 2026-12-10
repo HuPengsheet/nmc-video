@@ -2,7 +2,12 @@ import type { CSSProperties, ReactNode } from 'react';
 import { alpha } from '../engine/color';
 import { Chip, Panel } from '../styles/tactile-canvas/primitives';
 import { ForkIcon, StarIcon, formatCount } from '../styles/tactile-canvas/icons';
-import { COLORS, FONT_STACK, MONO_FONT_STACK, RADII } from '../styles/tactile-canvas/tokens';
+import {
+  COLORS,
+  FONT_STACK,
+  MONO_FONT_STACK,
+  RADII,
+} from '../styles/tactile-canvas/tokens';
 
 type RepoCardProps = {
   owner: string;
@@ -10,7 +15,6 @@ type RepoCardProps = {
   description: string;
   stars: number;
   forks: number;
-  language: string;
   license: string;
   width?: number;
   style?: CSSProperties;
@@ -21,10 +25,10 @@ const MetaItem = ({ children }: { children: ReactNode }) => (
     style={{
       display: 'inline-flex',
       alignItems: 'center',
-      gap: 10,
-      color: alpha(COLORS.ink, 0.66),
+      gap: 9,
+      color: alpha(COLORS.ink, 0.64),
       fontFamily: MONO_FONT_STACK,
-      fontSize: 22,
+      fontSize: 21,
       fontWeight: 600,
       whiteSpace: 'nowrap',
     }}
@@ -34,27 +38,26 @@ const MetaItem = ({ children }: { children: ReactNode }) => (
 );
 
 const Divider = () => (
-  <span style={{ width: 2, height: 20, backgroundColor: alpha(COLORS.ink, 0.14) }} />
+  <span style={{ width: 2, height: 18, backgroundColor: alpha(COLORS.ink, 0.14) }} />
 );
 
-/** GitHub 仓库身份卡：全片复用同一个视觉锚点。 */
+/** 仓库身份卡：竖屏版，宽度 840 时字号最稳。 */
 export const RepoCard = ({
   owner,
   name,
   description,
   stars,
   forks,
-  language,
   license,
-  width = 900,
+  width = 840,
   style,
 }: RepoCardProps) => (
-  <Panel style={{ width, padding: '44px 48px 40px', ...style }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+  <Panel style={{ width, padding: '38px 40px 34px', ...style }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       <div
         style={{
-          width: 104,
-          height: 104,
+          width: 92,
+          height: 92,
           borderRadius: RADII.tile,
           backgroundColor: COLORS.ink,
           color: COLORS.paper,
@@ -62,21 +65,21 @@ export const RepoCard = ({
           alignItems: 'center',
           justifyContent: 'center',
           fontFamily: FONT_STACK,
-          fontSize: 54,
+          fontSize: 48,
           fontWeight: 800,
           letterSpacing: '-0.04em',
+          flexShrink: 0,
         }}
       >
         {name.charAt(0).toUpperCase()}
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, minWidth: 0 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1, minWidth: 0 }}>
         <div
           style={{
             fontFamily: MONO_FONT_STACK,
-            fontSize: 24,
+            fontSize: 21,
             fontWeight: 500,
             color: alpha(COLORS.ink, 0.5),
-            letterSpacing: '0.02em',
           }}
         >
           {owner}
@@ -84,7 +87,7 @@ export const RepoCard = ({
         <div
           style={{
             fontFamily: FONT_STACK,
-            fontSize: 58,
+            fontSize: 50,
             fontWeight: 800,
             letterSpacing: '-0.04em',
             lineHeight: 1,
@@ -102,12 +105,12 @@ export const RepoCard = ({
 
     <div
       style={{
-        marginTop: 28,
+        marginTop: 24,
         fontFamily: FONT_STACK,
-        fontSize: 30,
+        fontSize: 27,
         fontWeight: 500,
         lineHeight: 1.5,
-        color: alpha(COLORS.ink, 0.7),
+        color: alpha(COLORS.ink, 0.68),
       }}
     >
       {description}
@@ -115,34 +118,21 @@ export const RepoCard = ({
 
     <div
       style={{
-        marginTop: 30,
-        paddingTop: 24,
+        marginTop: 26,
+        paddingTop: 22,
         borderTop: `1px solid ${alpha(COLORS.ink, 0.1)}`,
         display: 'flex',
         alignItems: 'center',
-        gap: 26,
+        gap: 22,
       }}
     >
       <MetaItem>
-        <StarIcon size={24} color={COLORS.star} />
+        <StarIcon size={22} color={COLORS.star} />
         {formatCount(stars)}
       </MetaItem>
       <MetaItem>
-        <ForkIcon size={24} color={alpha(COLORS.ink, 0.55)} />
+        <ForkIcon size={22} color={alpha(COLORS.ink, 0.55)} />
         {formatCount(forks)}
-      </MetaItem>
-      <Divider />
-      <MetaItem>
-        <span
-          style={{
-            width: 14,
-            height: 14,
-            borderRadius: 999,
-            backgroundColor: COLORS.accent,
-            display: 'inline-block',
-          }}
-        />
-        {language}
       </MetaItem>
       <Divider />
       <MetaItem>{license}</MetaItem>

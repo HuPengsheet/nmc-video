@@ -9,7 +9,7 @@ import { SCENE_FRAMES, SCENE_LABELS, SCENE_ORDER, TOTAL_FRAMES } from './timelin
 export const manifest = {
   id: 'github-project-intro',
   zhName: 'GitHub 项目介绍',
-  desc: '固定六段式：开场仓库卡 → 定位对比 → 三项能力 → 四项数据 → 三条命令 → 仓库地址。',
+  desc: '竖屏八段式：冲突开场 → 三层塔定位 → 整机 / 编译 / 接入三能力 → 全屏数据 → 终端上手 → 仓库地址。',
   compositionId: 'GithubProjectIntro',
   video: VIDEO,
   durationInFrames: TOTAL_FRAMES,
@@ -31,6 +31,7 @@ export const manifest = {
     after: 2,
     installSteps: 3,
     stats: 4,
+    capabilityLines: 3,
   },
 } as const;
 

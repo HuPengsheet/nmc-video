@@ -1,2 +1,2 @@
-/** 片种统一输出规格：1920×1080 / 30fps。 */
-export const VIDEO = { width: 1920, height: 1080, fps: 30 } as const;
+/** 片种输出规格：竖屏 1080×1920 / 30fps。 */
+export const VIDEO = { width: 1080, height: 1920, fps: 30 } as const;

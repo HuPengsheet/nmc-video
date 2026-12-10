@@ -1,6 +1,6 @@
 import { interpolate, useCurrentFrame } from 'remotion';
 import { alpha } from '../engine/color';
-import { SCENE_LABELS, SCENE_ORDER, SCENE_START, TOTAL_FRAMES, sceneAt } from '../timeline';
+import { SCENE_LABELS, SCENE_ORDER, TOTAL_FRAMES, sceneAt } from '../timeline';
 import { COLORS, MONO_FONT_STACK } from '../styles/tactile-canvas/tokens';
 import { StarIcon, formatCount } from '../styles/tactile-canvas/icons';
 
@@ -10,10 +10,10 @@ type ChromeProps = {
   stars: number;
 };
 
-/** 全片固定的外围信息：仓库身份、章节序号、总进度线。开场结束后淡入。 */
+/** 竖屏固定外围：仓库身份、章节序号、右侧竖向进度线。开场后淡入。 */
 export const Chrome = ({ owner, name, stars }: ChromeProps) => {
   const frame = useCurrentFrame();
-  const visible = interpolate(frame, [SCENE_START.hook + 120, SCENE_START.hook + 150], [0, 1], {
+  const visible = interpolate(frame, [60, 84], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -28,22 +28,23 @@ export const Chrome = ({ owner, name, stars }: ChromeProps) => {
       <div
         style={{
           position: 'absolute',
-          left: 120,
-          top: 56,
+          left: 72,
+          top: 104,
           display: 'flex',
           alignItems: 'center',
-          gap: 18,
+          gap: 14,
           fontFamily: MONO_FONT_STACK,
-          fontSize: 22,
+          fontSize: 21,
           fontWeight: 600,
-          letterSpacing: '0.02em',
-          color: alpha(COLORS.ink, 0.45),
+          color: alpha(COLORS.ink, 0.42),
         }}
       >
-        <span>{owner}/{name}</span>
-        <span style={{ width: 2, height: 18, backgroundColor: alpha(COLORS.ink, 0.16) }} />
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-          <StarIcon size={20} color={COLORS.star} />
+        <span>
+          {owner}/{name}
+        </span>
+        <span style={{ width: 2, height: 16, backgroundColor: alpha(COLORS.ink, 0.16) }} />
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+          <StarIcon size={19} color={COLORS.star} />
           {formatCount(stars)}
         </span>
       </div>
@@ -51,37 +52,48 @@ export const Chrome = ({ owner, name, stars }: ChromeProps) => {
       <div
         style={{
           position: 'absolute',
-          right: 120,
-          bottom: 52,
+          right: 72,
+          top: 102,
           display: 'flex',
-          alignItems: 'center',
-          gap: 14,
+          alignItems: 'baseline',
+          gap: 8,
           fontFamily: MONO_FONT_STACK,
-          fontSize: 22,
-          fontWeight: 600,
-          letterSpacing: '0.14em',
-          color: alpha(COLORS.ink, 0.4),
+          fontSize: 21,
+          fontWeight: 700,
+          letterSpacing: '0.1em',
         }}
       >
         <span style={{ color: COLORS.accent }}>{String(index).padStart(2, '0')}</span>
-        <span>/ {String(SCENE_ORDER.length).padStart(2, '0')}</span>
-        <span style={{ marginLeft: 6, letterSpacing: '0.08em' }}>{SCENE_LABELS[scene]}</span>
+        <span style={{ color: alpha(COLORS.ink, 0.32) }}>/ {String(SCENE_ORDER.length).padStart(2, '0')}</span>
+        <span
+          style={{
+            marginLeft: 4,
+            fontSize: 18,
+            fontWeight: 600,
+            letterSpacing: '0.06em',
+            color: alpha(COLORS.ink, 0.38),
+          }}
+        >
+          {SCENE_LABELS[scene]}
+        </span>
       </div>
 
       <div
         style={{
           position: 'absolute',
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: 6,
+          right: 40,
+          top: 300,
+          width: 6,
+          height: 1320,
+          borderRadius: 999,
           backgroundColor: alpha(COLORS.ink, 0.08),
         }}
       >
         <div
           style={{
-            width: `${progress * 100}%`,
-            height: '100%',
+            width: '100%',
+            height: `${progress * 100}%`,
+            borderRadius: 999,
             backgroundColor: COLORS.accent,
           }}
         />

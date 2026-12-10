@@ -1,6 +1,6 @@
 # 片种模板
 
-与特定内容类型**强绑定**的整片模板。一个片种 = 一个固定结构、固定风格、固定时长的成片，只留内容槽位。
+与特定内容类型**强绑定**的整片模板。一个片种 = 一个固定结构、固定风格、固定时长的成片，只留内容槽位。当前默认输出竖屏 1080×1920 / 30fps。
 
 和 `nmc-motion` 的分工：
 
@@ -17,7 +17,19 @@
 
 | 片种 | Composition ID | 时长 | 规范 |
 | --- | --- | --- | --- |
-| GitHub 项目介绍 | `GithubProjectIntro` | 66s | [SPEC.md](src/genres/github-project-intro/SPEC.md) |
+| GitHub 项目介绍（竖屏） | `GithubProjectIntro` | 37s | [SPEC.md](src/genres/github-project-intro/SPEC.md) |
+
+## 出片流程（固定五步）
+
+完整流程与闸门见 [PIPELINE.md](PIPELINE.md)：
+
+1. 定项目 → `projects/<owner>-<name>/01-brief.md`
+2. 生成文案 → `02-script.md` + `content.json`
+3. 搜材料 + 造材料 → `03-materials/sources.md`
+4. 制作 + review → 抽 8 帧，写 `05-review.md`
+5. 产出 → `06-out/final.mp4`
+
+每条片子的过程文件放在 `projects/`，模板目录不随项目改。
 
 ## 命令
 
@@ -26,7 +38,7 @@ npm install
 
 npm run studio          # 打开 Studio 预览
 npm run typecheck       # 类型检查
-npm run render -- GithubProjectIntro out/github-project-intro.mp4
+npm run render -- GithubProjectIntro out/final.mp4
 npx remotion still GithubProjectIntro out/stills/f0090.png --frame=90
 ```
 
@@ -34,6 +46,8 @@ npx remotion still GithubProjectIntro out/stills/f0090.png --frame=90
 
 ```
 genre-templates/
+├── PIPELINE.md                     # 固定五步流程
+├── projects/                       # 每条片子的 brief / 文案 / 材料 / review
 ├── src/
 │   ├── index.ts                    # registerRoot + 字体
 │   ├── Root.tsx                    # Composition 注册表
@@ -48,7 +62,7 @@ genre-templates/
 │           ├── styles/
 │           │   └── tactile-canvas/ # 风格包：STYLE.md / tokens / primitives / icons
 │           ├── components/         # 片种专用组件
-│           └── scenes/             # 六个固定分镜
+│           └── scenes/             # 八个固定分镜
 ```
 
 ## 新增一个片种

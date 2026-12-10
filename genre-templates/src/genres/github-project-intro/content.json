@@ -1,42 +1,51 @@
 {
   "repo": {
-    "owner": "remotion-dev",
-    "name": "remotion",
-    "url": "github.com/remotion-dev/remotion",
-    "description": "用 React 代码生成视频的框架"
+    "owner": "magnitudedev",
+    "name": "magnitude",
+    "url": "github.com/magnitudedev/magnitude",
+    "description": "把大模型摊到 GPU、内存和 SSD 上跑"
   },
   "hook": {
-    "kicker": "GitHub 项目",
-    "headline": "用 React 写视频",
-    "subline": "一条命令，把组件渲染成 MP4"
+    "kicker": "开源推理引擎",
+    "headline": "大模型\n塞进小机器",
+    "subline": "GPU、内存、SSD 一起用"
   },
   "positioning": {
-    "headline": "它不是剪辑软件，是视频的构建系统",
-    "before": ["时间轴里手动摆每一帧", "改一句话，重剪一遍"],
-    "after": ["组件复用，改数据就改片", "同一份代码，渲染出同一结果"]
+    "headline": "不是把模型压小\n是把它摊开",
+    "before": ["只靠显存，大模型装不下", "显存不够，只能换卡"],
+    "after": ["显存、内存、SSD 一起装", "热点专家预取到显存"]
   },
   "capabilities": [
-    { "title": "组件化", "desc": "用 React 和 CSS 写每一帧" },
-    { "title": "参数化", "desc": "一份模板，批量出不同片子" },
-    { "title": "程序化", "desc": "交给脚本和 AI 自动渲染" }
+    {
+      "title": "整机当显存",
+      "desc": "专家摊到三层，按需往上传",
+      "lines": ["VRAM 热点专家", "RAM 下一层", "SSD 冷专家"]
+    },
+    {
+      "title": "按芯片编译",
+      "desc": "下载时就为你的硬件调好",
+      "lines": ["识别芯片", "编译内核", "缓存结果"]
+    },
+    {
+      "title": "一键接入",
+      "desc": "Claude Code、Codex 也能连",
+      "lines": ["Claude Code", "Codex", "Cline"]
+    }
   ],
   "stats": {
-    "stars": 21300,
-    "forks": 1100,
-    "language": "TypeScript",
-    "license": "MIT",
+    "stars": 15500,
+    "forks": 1300,
+    "license": "Apache-2.0",
+    "local": "100%",
     "asOf": "2026-12"
   },
   "install": {
-    "headline": "三条命令跑起来",
-    "steps": [
-      { "command": "npx create-video@latest", "note": "建一个项目" },
-      { "command": "npm run dev", "note": "打开 Studio 预览" },
-      { "command": "npx remotion render", "note": "渲染成 MP4" }
-    ]
+    "headline": "一行命令装上",
+    "command": "curl -fsSL https://magnitude.dev/install.sh | sh",
+    "steps": ["装好 CLI 或桌面版", "挑一个 GGUF 模型", "连上你的 Agent"]
   },
   "cta": {
     "headline": "去仓库看看",
-    "subline": "觉得有用，点个 Star"
+    "subline": "本地跑，不花 token 钱"
   }
 }

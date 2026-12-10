@@ -27,4 +27,4 @@ export const easeOutCubic = (t: number) => 1 - Math.pow(1 - clamp01(t), 3);
  * 分镜预滚帧数：除开场外，所有分镜的入场都提前这么多帧。
  * 这样硬切点落在动效中段，不会出现"切过来先空一帧"的闪烁。
  */
-export const SCENE_PREROLL = 18;
+export const SCENE_PREROLL = 12;

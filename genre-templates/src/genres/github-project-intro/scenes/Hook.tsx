@@ -1,137 +1,210 @@
-import { Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { RepoCard } from '../components/RepoCard';
+import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { alpha } from '../engine/color';
-import { enter, SPRING_GENTLE } from '../engine/springs';
+import { enter } from '../engine/springs';
 import { Kicker, StickerTag } from '../styles/tactile-canvas/primitives';
 import { COLORS, FONT_STACK, MONO_FONT_STACK } from '../styles/tactile-canvas/tokens';
-import { StarIcon, formatCount } from '../styles/tactile-canvas/icons';
 import type { GithubProjectIntroProps } from '../schema';
 
-type HookProps = Pick<GithubProjectIntroProps, 'repo' | 'hook' | 'stats'>;
+type HookProps = Pick<GithubProjectIntroProps, 'hook' | 'repo'>;
 
-/** 01 开场：仓库身份卡 + 一句话定位 + 星数贴纸。 */
-export const HookScene = ({ repo, hook, stats }: HookProps) => {
+const SAFE_X = 96;
+
+/** 01 开场：冲突句 + 两条容量条，模型条直接冲出画面。 */
+export const HookScene = ({ hook, repo }: HookProps) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const cardIn = enter(frame + 8, 0, fps, SPRING_GENTLE);
-  const titleIn = enter(frame + 8, 10, fps);
-  const subIn = enter(frame + 8, 18, fps);
-  const stickerIn = enter(frame + 8, 40, fps);
-
-  const stars = interpolate(frame, [12, 64], [0, stats.stars], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
+  const titleIn = enter(frame + 8, 0, fps);
+  const subIn = enter(frame + 8, 12, fps);
+  const gpuBar = enter(frame + 8, 26, fps);
+  const modelBar = enter(frame + 8, 38, fps);
+  const stickerIn = enter(frame + 8, 62, fps);
+  const nameIn = enter(frame + 8, 40, fps);
 
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
-      <div style={{ position: 'absolute', left: 120, top: 104 }}>
+      <div style={{ position: 'absolute', left: SAFE_X, top: 210 }}>
         <Kicker>{hook.kicker}</Kicker>
+      </div>
+
+      <h1
+        style={{
+          position: 'absolute',
+          left: SAFE_X,
+          top: 340,
+          margin: 0,
+          width: 900,
+          fontFamily: FONT_STACK,
+          fontSize: 128,
+          fontWeight: 800,
+          lineHeight: 1.06,
+          letterSpacing: '-0.055em',
+          color: COLORS.ink,
+          whiteSpace: 'pre-line',
+          opacity: titleIn,
+          translate: `0 ${(1 - titleIn) * 40}px`,
+        }}
+      >
+        {hook.headline}
+      </h1>
+
+      <p
+        style={{
+          position: 'absolute',
+          left: SAFE_X,
+          top: 690,
+          margin: 0,
+          fontFamily: FONT_STACK,
+          fontSize: 34,
+          fontWeight: 500,
+          color: alpha(COLORS.ink, 0.6),
+          opacity: subIn,
+          translate: `0 ${(1 - subIn) * 20}px`,
+        }}
+      >
+        {hook.subline}
+      </p>
+
+      {/* 容量对比：显存条 vs 模型条 */}
+      <div style={{ position: 'absolute', left: SAFE_X, top: 900, width: 888 }}>
+        <div
+          style={{
+            fontFamily: MONO_FONT_STACK,
+            fontSize: 19,
+            fontWeight: 600,
+            letterSpacing: '0.16em',
+            color: alpha(COLORS.ink, 0.42),
+            marginBottom: 14,
+          }}
+        >
+          显存
+        </div>
+        <div
+          style={{
+            width: 420 * gpuBar,
+            height: 92,
+            borderRadius: 22,
+            backgroundColor: COLORS.ink,
+            display: 'flex',
+            alignItems: 'center',
+            paddingLeft: 28,
+            boxSizing: 'border-box',
+            overflow: 'hidden',
+            opacity: gpuBar,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONT_STACK,
+              fontSize: 30,
+              fontWeight: 700,
+              color: COLORS.paper,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            GPU 能装的
+          </span>
+        </div>
+
+        <div
+          style={{
+            marginTop: 40,
+            fontFamily: MONO_FONT_STACK,
+            fontSize: 19,
+            fontWeight: 600,
+            letterSpacing: '0.16em',
+            color: alpha(COLORS.ink, 0.42),
+            marginBottom: 14,
+          }}
+        >
+          一个完整的大模型
+        </div>
+        <div
+          style={{
+            width: 1120 * modelBar,
+            height: 92,
+            borderRadius: 22,
+            backgroundColor: COLORS.paper,
+            border: `4px solid ${COLORS.accent}`,
+            display: 'flex',
+            alignItems: 'center',
+            paddingLeft: 28,
+            boxSizing: 'border-box',
+            overflow: 'hidden',
+            opacity: modelBar,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: FONT_STACK,
+              fontSize: 30,
+              fontWeight: 700,
+              color: COLORS.ink,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            放不下
+          </span>
+        </div>
       </div>
 
       <div
         style={{
           position: 'absolute',
-          left: 120,
-          right: 120,
-          top: 0,
-          bottom: 0,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 84,
+          left: 720,
+          top: 1060,
+          opacity: stickerIn,
+          scale: String(0.6 + stickerIn * 0.4),
+          rotate: `${(1 - stickerIn) * -14 - 5}deg`,
+        }}
+      >
+        <StickerTag fontSize={30} variant="accent">
+          装不下
+        </StickerTag>
+      </div>
+
+      <div
+        style={{
+          position: 'absolute',
+          left: SAFE_X,
+          top: 1330,
+          opacity: nameIn,
+          translate: `0 ${(1 - nameIn) * 30}px`,
         }}
       >
         <div
           style={{
-            position: 'relative',
-            opacity: cardIn,
-            translate: `0 ${(1 - cardIn) * 44}px`,
-            rotate: `${(1 - cardIn) * -1.4}deg`,
+            fontFamily: MONO_FONT_STACK,
+            fontSize: 18,
+            fontWeight: 600,
+            letterSpacing: '0.12em',
+            color: alpha(COLORS.ink, 0.42),
+            marginBottom: 12,
           }}
         >
-          <RepoCard
-            owner={repo.owner}
-            name={repo.name}
-            description={repo.description}
-            stars={stars}
-            forks={stats.forks}
-            language={stats.language}
-            license={stats.license}
-          />
-
-          <div
-            style={{
-              position: 'absolute',
-              right: -30,
-              bottom: -30,
-              opacity: stickerIn,
-              scale: String(0.7 + stickerIn * 0.3),
-              rotate: `${(1 - stickerIn) * 8 - 4}deg`,
-            }}
-          >
-            <StickerTag fontSize={28} variant="accent">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-                <StarIcon size={26} color={COLORS.paper} />
-                <span style={{ fontFamily: MONO_FONT_STACK, fontSize: 28 }}>
-                  {formatCount(stars)} stars
-                </span>
-              </span>
-            </StickerTag>
-          </div>
+          {repo.owner}/{repo.name}
         </div>
+        <StickerTag fontSize={48} variant="ink" rotateDeg={-1.2}>
+          <span style={{ fontFamily: MONO_FONT_STACK, fontSize: 48, letterSpacing: '-0.02em' }}>
+            {repo.name}
+          </span>
+        </StickerTag>
+      </div>
 
-        <div style={{ width: 660 }}>
-          <div
-            style={{
-              opacity: titleIn,
-              translate: `0 ${(1 - titleIn) * 32}px`,
-            }}
-          >
-            <h1
-              style={{
-                margin: 0,
-                fontFamily: FONT_STACK,
-                fontSize:
-                  hook.headline.length > 12 ? 64 : hook.headline.length > 9 ? 76 : 92,
-                fontWeight: 800,
-                lineHeight: 1.12,
-                letterSpacing: '-0.045em',
-                color: COLORS.ink,
-                wordBreak: 'break-word',
-                whiteSpace: 'pre-line',
-              }}
-            >
-              {hook.headline}
-            </h1>
-            <div
-              style={{
-                marginTop: 26,
-                width: 96 * titleIn,
-                height: 10,
-                borderRadius: 999,
-                backgroundColor: COLORS.accent,
-              }}
-            />
-          </div>
-
-          <p
-            style={{
-              margin: '34px 0 0',
-              maxWidth: 620,
-              fontFamily: FONT_STACK,
-              fontSize: 34,
-              fontWeight: 500,
-              lineHeight: 1.55,
-              color: alpha(COLORS.ink, 0.62),
-              opacity: subIn,
-              translate: `0 ${(1 - subIn) * 20}px`,
-            }}
-          >
-            {hook.subline}
-          </p>
-        </div>
+      <div
+        style={{
+          position: 'absolute',
+          left: SAFE_X,
+          bottom: 380,
+          fontFamily: MONO_FONT_STACK,
+          fontSize: 19,
+          fontWeight: 500,
+          letterSpacing: '0.1em',
+          color: alpha(COLORS.ink, 0.36),
+          opacity: subIn,
+        }}
+      >
+        开源 · 本地 · 离线
       </div>
     </div>
   );
