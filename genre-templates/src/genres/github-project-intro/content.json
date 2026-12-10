@@ -1,0 +1,42 @@
+{
+  "repo": {
+    "owner": "remotion-dev",
+    "name": "remotion",
+    "url": "github.com/remotion-dev/remotion",
+    "description": "用 React 代码生成视频的框架"
+  },
+  "hook": {
+    "kicker": "GitHub 项目",
+    "headline": "用 React 写视频",
+    "subline": "一条命令，把组件渲染成 MP4"
+  },
+  "positioning": {
+    "headline": "它不是剪辑软件，是视频的构建系统",
+    "before": ["时间轴里手动摆每一帧", "改一句话，重剪一遍"],
+    "after": ["组件复用，改数据就改片", "同一份代码，渲染出同一结果"]
+  },
+  "capabilities": [
+    { "title": "组件化", "desc": "用 React 和 CSS 写每一帧" },
+    { "title": "参数化", "desc": "一份模板，批量出不同片子" },
+    { "title": "程序化", "desc": "交给脚本和 AI 自动渲染" }
+  ],
+  "stats": {
+    "stars": 21300,
+    "forks": 1100,
+    "language": "TypeScript",
+    "license": "MIT",
+    "asOf": "2026-12"
+  },
+  "install": {
+    "headline": "三条命令跑起来",
+    "steps": [
+      { "command": "npx create-video@latest", "note": "建一个项目" },
+      { "command": "npm run dev", "note": "打开 Studio 预览" },
+      { "command": "npx remotion render", "note": "渲染成 MP4" }
+    ]
+  },
+  "cta": {
+    "headline": "去仓库看看",
+    "subline": "觉得有用，点个 Star"
+  }
+}
