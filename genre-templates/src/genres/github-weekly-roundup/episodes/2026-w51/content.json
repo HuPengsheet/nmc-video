@@ -1,0 +1,192 @@
+{
+  "issue": "2026-w51-github-weekly",
+  "snapshotDate": "2026-12-11",
+  "media": {
+    "trendingScreenshot": "media/2026-w51-github-weekly/web/trending-weekly.png",
+    "trendingSize": {
+      "width": 2880,
+      "height": 2000
+    }
+  },
+  "projects": [
+    {
+      "id": "unsloth",
+      "rank": 1,
+      "name": "Unsloth",
+      "repo": "unslothai/unsloth",
+      "stars": 83281,
+      "weeklyGain": 2496,
+      "forks": 8016,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "url": "https://unsloth.ai",
+      "install": "brew install --cask unsloth",
+      "highlights": [
+        "在同一桌面客户端运行和训练本地模型，支持 Windows、macOS、Linux 和 WSL",
+        "支持多 GPU、NVIDIA、AMD、Intel、CPU 和 Vulkan，可运行 Qwen4、DeepSeek-V4、Gemma 4 和 FLUX",
+        "通过 OpenAI 兼容 API 接入 Codex、Claude Code 和 MCP 工具，提供文件访问沙箱、私密搜索和 RAG",
+        "官方称微调可达 2 倍速度、少用 70% 显存且精度不下降，支持 LoRA、QLoRA、GRPO、DPO 和 GGUF 导出"
+      ],
+      "media": {
+        "repoScreenshot": "media/2026-w51-github-weekly/web/repo-unsloth.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72.8125,
+          "top": 80.217391,
+          "width": 6.875,
+          "height": 1.478261
+        },
+        "thumbnail": "media/2026-w51-github-weekly/official/unsloth-desktop.png",
+        "images": {
+          "desktop": "media/2026-w51-github-weekly/official/unsloth-desktop.png",
+          "assistant": "media/2026-w51-github-weekly/official/unsloth-assistant.png",
+          "desktopDocs": "media/2026-w51-github-weekly/web/site-unsloth-desktop.png",
+          "benchmarks": "media/2026-w51-github-weekly/web/site-unsloth-benchmarks.png"
+        },
+        "videos": {}
+      }
+    },
+    {
+      "id": "sellbird",
+      "rank": 2,
+      "name": "Sellbird",
+      "repo": "ethanplusai/sellbird",
+      "stars": 10507,
+      "weeklyGain": 2255,
+      "forks": 2101,
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "url": "https://sellbird.ai",
+      "install": "https://sellbird.ai",
+      "highlights": [
+        "旧名 Harvey，在本机运行，使用已有的 Claude 或 ChatGPT 订阅",
+        "查找公司和决策人、验证邮箱、拟写个性化外联邮件并跟进回复",
+        "默认需要在应用中手动点 Approve 才会发信",
+        "运行 sellbird connect 可把待审卡片接入 Claude Desktop 或 Codex"
+      ],
+      "media": {
+        "repoScreenshot": "media/2026-w51-github-weekly/web/repo-sellbird.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72.8125,
+          "top": 80.043478,
+          "width": 6.666667,
+          "height": 1.478261
+        },
+        "thumbnail": "media/2026-w51-github-weekly/official/sellbird-outbound.png",
+        "images": {
+          "inClaude": "media/2026-w51-github-weekly/official/sellbird-in-claude.png",
+          "inCodex": "media/2026-w51-github-weekly/official/sellbird-in-codex.png",
+          "today": "media/2026-w51-github-weekly/official/sellbird-today.png",
+          "outbound": "media/2026-w51-github-weekly/official/sellbird-outbound.png",
+          "numbers": "media/2026-w51-github-weekly/official/sellbird-numbers.png",
+          "site": "media/2026-w51-github-weekly/web/site-sellbird.png"
+        },
+        "videos": {}
+      }
+    },
+    {
+      "id": "langbot",
+      "rank": 3,
+      "name": "LangBot",
+      "repo": "langbot-app/LangBot",
+      "stars": 22759,
+      "weeklyGain": 1916,
+      "forks": 2177,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "url": "https://langbot.app",
+      "install": "curl -fsSL https://langbot.app/install.sh | bash",
+      "highlights": [
+        "把聊天助手接入飞书、钉钉、企业微信、QQ、Slack、Discord、Telegram 和 LINE",
+        "提供 Web 控制台、可视化工作流、知识库 RAG 和扩展市场，可接 Dify、n8n、DeepSeek 和 Ollama",
+        "macOS 或 Linux 自部署后可访问 http://localhost:5300，也可在官方云端免代码部署"
+      ],
+      "media": {
+        "repoScreenshot": "media/2026-w51-github-weekly/web/repo-langbot.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72.8125,
+          "top": 80.043478,
+          "width": 6.840278,
+          "height": 1.478261
+        },
+        "thumbnail": "media/2026-w51-github-weekly/official/langbot-overview-zh.png",
+        "images": {
+          "overviewZh": "media/2026-w51-github-weekly/official/langbot-overview-zh.png",
+          "dashboardZh": "media/2026-w51-github-weekly/official/langbot-dashboard-zh.png",
+          "overview": "media/2026-w51-github-weekly/official/langbot-overview.png",
+          "site": "media/2026-w51-github-weekly/web/site-langbot.png",
+          "market": "media/2026-w51-github-weekly/web/site-langbot-market.png"
+        },
+        "videos": {}
+      }
+    },
+    {
+      "id": "fframes",
+      "rank": 4,
+      "name": "fframes",
+      "repo": "dmtrKovalenko/fframes",
+      "stars": 6710,
+      "weeklyGain": 1789,
+      "forks": 222,
+      "language": "Rust",
+      "license": "MIT",
+      "url": "https://fframes.studio",
+      "install": "npx skills add https://fframes.studio",
+      "highlights": [
+        "用 Rust 代码为每一帧生成一棵 SVG 树，支持实时预览",
+        "项目 README 给出的渲染速度为 Remotion 的 30 倍以上",
+        "仓库提供二十多个成片和动效示例，可通过技能让编码助手制作片头"
+      ],
+      "media": {
+        "repoScreenshot": "media/2026-w51-github-weekly/web/repo-fframes.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72.8125,
+          "top": 47.478261,
+          "width": 6.145833,
+          "height": 1.478261
+        },
+        "thumbnail": "media/2026-w51-github-weekly/official/fframes-intro.jpg",
+        "images": {
+          "intro": "media/2026-w51-github-weekly/official/fframes-intro.jpg",
+          "motion": "media/2026-w51-github-weekly/official/fframes-motion.jpg",
+          "arm": "media/2026-w51-github-weekly/official/fframes-arm.jpg",
+          "signal": "media/2026-w51-github-weekly/official/fframes-signal.jpg",
+          "marketing": "media/2026-w51-github-weekly/official/fframes-marketing.jpg",
+          "shaders": "media/2026-w51-github-weekly/official/fframes-shaders.jpg",
+          "site": "media/2026-w51-github-weekly/web/site-fframes.png"
+        },
+        "videos": {
+          "intro": {
+            "src": "media/2026-w51-github-weekly/official/fframes-intro.mp4",
+            "durationInFrames": 360,
+            "sourceFps": 30,
+            "width": 1920,
+            "height": 1080
+          },
+          "motion": {
+            "src": "media/2026-w51-github-weekly/official/fframes-motion.mp4",
+            "durationInFrames": 360,
+            "sourceFps": 30,
+            "width": 480,
+            "height": 360
+          }
+        }
+      }
+    }
+  ]
+}

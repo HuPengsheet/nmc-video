@@ -1,0 +1,1663 @@
+{
+  "fps": 30,
+  "totalDurationSec": 234.624,
+  "totalDurationFrames": 7057,
+  "segments": [
+    {
+      "id": "01-hook",
+      "chapter": "intro",
+      "shape": "04",
+      "visual": "Orca 名称与 +17,969 落下定格",
+      "text": "你敢信吗？这周 GitHub 上有个开源项目，一周涨了快一万八千颗星。",
+      "subtitles": [
+        "你敢信吗？这周 GitHub 上",
+        "有个开源项目，一周涨了",
+        "快一万八千颗星。"
+      ],
+      "path": "audio/2026-w50-github-weekly/01-hook.mp3",
+      "durationSec": 4.896,
+      "durationFrames": 147,
+      "startFrame": 0,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "你敢信吗？这周 GitHub 上",
+          "startFrame": 0,
+          "endFrame": 56,
+          "startSec": 0.0,
+          "endSec": 1.8800416
+        },
+        {
+          "text": "有个开源项目，一周涨了",
+          "startFrame": 56,
+          "endFrame": 104,
+          "startSec": 1.8800416,
+          "endSec": 3.4800417
+        },
+        {
+          "text": "快一万八千颗星。",
+          "startFrame": 104,
+          "endFrame": 147,
+          "startSec": 3.4800417,
+          "endSec": 4.896
+        }
+      ]
+    },
+    {
+      "id": "02-overview",
+      "chapter": "intro",
+      "shape": "08",
+      "visual": "五卡按周涨星依次落位",
+      "text": "我从这周的 GitHub 热榜里挑了五个开源项目。你可以让电脑自己跑模型，也能把代码库画成图。",
+      "subtitles": [
+        "我从这周的 GitHub 热榜里",
+        "挑了五个开源项目。",
+        "你可以让电脑自己跑模型，",
+        "也能把代码库画成图。"
+      ],
+      "path": "audio/2026-w50-github-weekly/02-overview.mp3",
+      "durationSec": 6.648,
+      "durationFrames": 200,
+      "startFrame": 147,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "我从这周的 GitHub 热榜里",
+          "startFrame": 147,
+          "endFrame": 204,
+          "startSec": 4.9,
+          "endSec": 6.8
+        },
+        {
+          "text": "挑了五个开源项目。",
+          "startFrame": 204,
+          "endFrame": 237,
+          "startSec": 6.8,
+          "endSec": 7.9000208
+        },
+        {
+          "text": "你可以让电脑自己跑模型，",
+          "startFrame": 237,
+          "endFrame": 290,
+          "startSec": 7.9000208,
+          "endSec": 9.6600418
+        },
+        {
+          "text": "也能把代码库画成图。",
+          "startFrame": 290,
+          "endFrame": 347,
+          "startSec": 9.6600418,
+          "endSec": 11.548
+        }
+      ]
+    },
+    {
+      "id": "03-orca-rank",
+      "chapter": "orca",
+      "shape": "07",
+      "visual": "仓库卡与 171,731 总星",
+      "text": "第一名是 Orca，也是这期重点。它在 GitHub 上已经有十七万多颗星了。这周又涨了将近一万八千。",
+      "subtitles": [
+        "第一名是 Orca，也是这期重点。",
+        "它在 GitHub 上已经有",
+        "十七万多颗星了。",
+        "这周又涨了将近一万八千。"
+      ],
+      "path": "audio/2026-w50-github-weekly/03-orca-rank.mp3",
+      "durationSec": 6.648,
+      "durationFrames": 200,
+      "startFrame": 347,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "第一名是 Orca，也是这期重点。",
+          "startFrame": 347,
+          "endFrame": 406,
+          "startSec": 11.566666666666666,
+          "endSec": 13.546687516666667
+        },
+        {
+          "text": "它在 GitHub 上已经有",
+          "startFrame": 406,
+          "endFrame": 451,
+          "startSec": 13.546687516666667,
+          "endSec": 15.046708166666667
+        },
+        {
+          "text": "十七万多颗星了。",
+          "startFrame": 451,
+          "endFrame": 486,
+          "startSec": 15.046708166666667,
+          "endSec": 16.186729316666668
+        },
+        {
+          "text": "这周又涨了将近一万八千。",
+          "startFrame": 486,
+          "endFrame": 547,
+          "startSec": 16.186729316666668,
+          "endSec": 18.214666666666666
+        }
+      ]
+    },
+    {
+      "id": "04-orca-position",
+      "chapter": "orca",
+      "shape": "02",
+      "visual": "用户的订阅接入 IDE，再分给不同 Agent",
+      "text": "Orca 是个开源的 Agent IDE。你用自己已有的订阅，在同一个界面指挥多个编程助手，每个助手都能领不同的活。",
+      "subtitles": [
+        "Orca 是个开源的",
+        "Agent IDE。你用自己",
+        "已有的订阅，在同一个界面",
+        "指挥多个编程助手，",
+        "每个助手都能领不同的活。"
+      ],
+      "path": "audio/2026-w50-github-weekly/04-orca-position.mp3",
+      "durationSec": 8.544,
+      "durationFrames": 257,
+      "startFrame": 547,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "Orca 是个开源的",
+          "startFrame": 547,
+          "endFrame": 585,
+          "startSec": 18.233333333333334,
+          "endSec": 19.493333333333332
+        },
+        {
+          "text": "Agent IDE。你用自己",
+          "startFrame": 585,
+          "endFrame": 638,
+          "startSec": 19.493333333333332,
+          "endSec": 21.253375033333334
+        },
+        {
+          "text": "已有的订阅，在同一个界面",
+          "startFrame": 638,
+          "endFrame": 696,
+          "startSec": 21.253375033333334,
+          "endSec": 23.193375133333333
+        },
+        {
+          "text": "指挥多个编程助手，",
+          "startFrame": 696,
+          "endFrame": 738,
+          "startSec": 23.193375133333333,
+          "endSec": 24.613395883333332
+        },
+        {
+          "text": "每个助手都能领不同的活。",
+          "startFrame": 738,
+          "endFrame": 804,
+          "startSec": 24.613395883333332,
+          "endSec": 26.777333333333335
+        }
+      ]
+    },
+    {
+      "id": "05-orca-pain",
+      "chapter": "orca",
+      "shape": "05",
+      "visual": "多个终端来回切，任务状态散落",
+      "text": "以前用编程助手，你开一个窗口就得等它跑。要是开上三四个终端，还得来回找哪个在等你，哪个已经做完了。",
+      "subtitles": [
+        "以前用编程助手，",
+        "你开一个窗口就得等它跑。",
+        "要是开上三四个终端，",
+        "还得来回找哪个在等你，",
+        "哪个已经做完了。"
+      ],
+      "path": "audio/2026-w50-github-weekly/05-orca-pain.mp3",
+      "durationSec": 7.872,
+      "durationFrames": 237,
+      "startFrame": 804,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "以前用编程助手，",
+          "startFrame": 804,
+          "endFrame": 846,
+          "startSec": 26.8,
+          "endSec": 28.2
+        },
+        {
+          "text": "你开一个窗口就得等它跑。",
+          "startFrame": 846,
+          "endFrame": 901,
+          "startSec": 28.2,
+          "endSec": 30.0400208
+        },
+        {
+          "text": "要是开上三四个终端，",
+          "startFrame": 901,
+          "endFrame": 953,
+          "startSec": 30.0400208,
+          "endSec": 31.76004155
+        },
+        {
+          "text": "还得来回找哪个在等你，",
+          "startFrame": 953,
+          "endFrame": 1005,
+          "startSec": 31.76004155,
+          "endSec": 33.50004155
+        },
+        {
+          "text": "哪个已经做完了。",
+          "startFrame": 1005,
+          "endFrame": 1041,
+          "startSec": 33.50004155,
+          "endSec": 34.672
+        }
+      ]
+    },
+    {
+      "id": "06-orca-agents",
+      "chapter": "orca",
+      "shape": "06",
+      "visual": "Claude Code、Codex、Grok、Antigravity 与 OpenCode 的接入卡",
+      "text": "你手里的助手可以继续用。比如 Claude Code 和 Codex，也能接 Grok 或 Antigravity，走的还是你自己的订阅。",
+      "subtitles": [
+        "你手里的助手可以继续用。",
+        "比如 Claude Code",
+        "和 Codex，也能接",
+        "Grok 或 Antigravity，",
+        "走的还是你自己的订阅。"
+      ],
+      "path": "audio/2026-w50-github-weekly/06-orca-agents.mp3",
+      "durationSec": 8.016,
+      "durationFrames": 241,
+      "startFrame": 1041,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "你手里的助手可以继续用。",
+          "startFrame": 1041,
+          "endFrame": 1091,
+          "startSec": 34.7,
+          "endSec": 36.3600208
+        },
+        {
+          "text": "比如 Claude Code",
+          "startFrame": 1091,
+          "endFrame": 1132,
+          "startSec": 36.3600208,
+          "endSec": 37.74004165
+        },
+        {
+          "text": "和 Codex，也能接",
+          "startFrame": 1132,
+          "endFrame": 1184,
+          "startSec": 37.74004165,
+          "endSec": 39.4600418
+        },
+        {
+          "text": "Grok 或 Antigravity，",
+          "startFrame": 1184,
+          "endFrame": 1231,
+          "startSec": 39.4600418,
+          "endSec": 41.02004175
+        },
+        {
+          "text": "走的还是你自己的订阅。",
+          "startFrame": 1231,
+          "endFrame": 1282,
+          "startSec": 41.02004175,
+          "endSec": 42.716
+        }
+      ]
+    },
+    {
+      "id": "07-orca-delegate",
+      "chapter": "orca",
+      "shape": "03",
+      "visual": "主 Agent 接需求，拆出三个示例子任务",
+      "text": "比如你要改一个功能，还得更新测试和文档。把整个需求交给主助手，它会先拆出几件事，再分给下面几个助手。",
+      "subtitles": [
+        "比如你要改一个功能，",
+        "还得更新测试和文档。",
+        "把整个需求交给主助手，",
+        "它会先拆出几件事，",
+        "再分给下面几个助手。"
+      ],
+      "path": "audio/2026-w50-github-weekly/07-orca-delegate.mp3",
+      "durationSec": 9.072,
+      "durationFrames": 273,
+      "startFrame": 1282,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "比如你要改一个功能，",
+          "startFrame": 1282,
+          "endFrame": 1323,
+          "startSec": 42.733333333333334,
+          "endSec": 44.11333333333334
+        },
+        {
+          "text": "还得更新测试和文档。",
+          "startFrame": 1323,
+          "endFrame": 1383,
+          "startSec": 44.11333333333334,
+          "endSec": 46.11335413333333
+        },
+        {
+          "text": "把整个需求交给主助手，",
+          "startFrame": 1383,
+          "endFrame": 1454,
+          "startSec": 46.11335413333333,
+          "endSec": 48.47337483333333
+        },
+        {
+          "text": "它会先拆出几件事，",
+          "startFrame": 1454,
+          "endFrame": 1505,
+          "startSec": 48.47337483333333,
+          "endSec": 50.17337488333333
+        },
+        {
+          "text": "再分给下面几个助手。",
+          "startFrame": 1505,
+          "endFrame": 1555,
+          "startSec": 50.17337488333333,
+          "endSec": 51.80533333333333
+        }
+      ]
+    },
+    {
+      "id": "08-orca-worktrees",
+      "chapter": "orca",
+      "shape": "02",
+      "visual": "多 worktree 并行，状态回收到主线",
+      "text": "每个助手都在自己的工作树里独立动手，几件事能并行推进。等它们把结果交回来，主助手再一起汇总，你在原来的窗口看就行。",
+      "subtitles": [
+        "每个助手都在自己的",
+        "工作树里独立动手，",
+        "几件事能并行推进。",
+        "等它们把结果交回来，",
+        "主助手再一起汇总，",
+        "你在原来的窗口看就行。"
+      ],
+      "path": "audio/2026-w50-github-weekly/08-orca-worktrees.mp3",
+      "durationSec": 8.352,
+      "durationFrames": 251,
+      "startFrame": 1555,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "每个助手都在自己的",
+          "startFrame": 1555,
+          "endFrame": 1587,
+          "startSec": 51.833333333333336,
+          "endSec": 52.913333333333334
+        },
+        {
+          "text": "工作树里独立动手，",
+          "startFrame": 1587,
+          "endFrame": 1626,
+          "startSec": 52.913333333333334,
+          "endSec": 54.21333333333333
+        },
+        {
+          "text": "几件事能并行推进。",
+          "startFrame": 1626,
+          "endFrame": 1666,
+          "startSec": 54.21333333333333,
+          "endSec": 55.53335413333333
+        },
+        {
+          "text": "等它们把结果交回来，",
+          "startFrame": 1666,
+          "endFrame": 1715,
+          "startSec": 55.53335413333333,
+          "endSec": 57.17337498333333
+        },
+        {
+          "text": "主助手再一起汇总，",
+          "startFrame": 1715,
+          "endFrame": 1755,
+          "startSec": 57.17337498333333,
+          "endSec": 58.49337488333333
+        },
+        {
+          "text": "你在原来的窗口看就行。",
+          "startFrame": 1755,
+          "endFrame": 1806,
+          "startSec": 58.49337488333333,
+          "endSec": 60.18533333333333
+        }
+      ]
+    },
+    {
+      "id": "09-orca-bot",
+      "chapter": "orca",
+      "shape": "08",
+      "visual": "Slack / Linear / GitHub 派发；以 checkout 为示例任务",
+      "text": "小问题也可以从聊天里派活。比如你在 Slack 说结账报错，让机器人去查一下。它会在后台处理，跑完测试再提个 PR。",
+      "subtitles": [
+        "小问题也可以从聊天里派活。",
+        "比如你在 Slack 说结账报错，",
+        "让机器人去查一下。",
+        "它会在后台处理，",
+        "跑完测试再提个 PR。"
+      ],
+      "path": "audio/2026-w50-github-weekly/09-orca-bot.mp3",
+      "durationSec": 8.208,
+      "durationFrames": 247,
+      "startFrame": 1806,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "小问题也可以从聊天里派活。",
+          "startFrame": 1806,
+          "endFrame": 1861,
+          "startSec": 60.2,
+          "endSec": 62.0400209
+        },
+        {
+          "text": "比如你在 Slack 说结账报错，",
+          "startFrame": 1861,
+          "endFrame": 1929,
+          "startSec": 62.0400209,
+          "endSec": 64.300042
+        },
+        {
+          "text": "让机器人去查一下。",
+          "startFrame": 1929,
+          "endFrame": 1968,
+          "startSec": 64.300042,
+          "endSec": 65.6000626
+        },
+        {
+          "text": "它会在后台处理，",
+          "startFrame": 1968,
+          "endFrame": 2003,
+          "startSec": 65.6000626,
+          "endSec": 66.78008335
+        },
+        {
+          "text": "跑完测试再提个 PR。",
+          "startFrame": 2003,
+          "endFrame": 2053,
+          "startSec": 66.78008335,
+          "endSec": 68.408
+        }
+      ]
+    },
+    {
+      "id": "10-orca-review",
+      "chapter": "orca",
+      "shape": "03",
+      "visual": "待审 PR 与 Orca 工作区，指向打开任务",
+      "text": "换成 GitHub 或 Linear，也能把任务派出去。等它把改动和测试结果交上来，你点进工作区就能看，有问题还可以接着改。",
+      "subtitles": [
+        "换成 GitHub 或 Linear，",
+        "也能把任务派出去。",
+        "等它把改动和测试结果交上来，",
+        "你点进工作区就能看，",
+        "有问题还可以接着改。"
+      ],
+      "path": "audio/2026-w50-github-weekly/10-orca-review.mp3",
+      "durationSec": 8.88,
+      "durationFrames": 267,
+      "startFrame": 2053,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "换成 GitHub 或 Linear，",
+          "startFrame": 2053,
+          "endFrame": 2107,
+          "startSec": 68.43333333333334,
+          "endSec": 70.23333333333333
+        },
+        {
+          "text": "也能把任务派出去。",
+          "startFrame": 2107,
+          "endFrame": 2146,
+          "startSec": 70.23333333333333,
+          "endSec": 71.53335423333333
+        },
+        {
+          "text": "等它把改动和测试结果交上来，",
+          "startFrame": 2146,
+          "endFrame": 2214,
+          "startSec": 71.53335423333333,
+          "endSec": 73.81339593333334
+        },
+        {
+          "text": "你点进工作区就能看，",
+          "startFrame": 2214,
+          "endFrame": 2268,
+          "startSec": 73.81339593333334,
+          "endSec": 75.59341718333333
+        },
+        {
+          "text": "有问题还可以接着改。",
+          "startFrame": 2268,
+          "endFrame": 2320,
+          "startSec": 75.59341718333333,
+          "endSec": 77.31333333333333
+        }
+      ]
+    },
+    {
+      "id": "11-orca-remote",
+      "chapter": "orca",
+      "shape": "06",
+      "visual": "桌面到 SSH / 云主机，最后连到手机通知",
+      "text": "笔记本合上，任务还可以在远程主机上接着跑，比如 SSH 主机或者云机。助手需要你拍板时，手机上回一句就能继续。",
+      "subtitles": [
+        "笔记本合上，任务还可以",
+        "在远程主机上接着跑，",
+        "比如 SSH 主机或者云机。",
+        "助手需要你拍板时，",
+        "手机上回一句就能继续。"
+      ],
+      "path": "audio/2026-w50-github-weekly/11-orca-remote.mp3",
+      "durationSec": 9.432,
+      "durationFrames": 283,
+      "startFrame": 2320,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "笔记本合上，任务还可以",
+          "startFrame": 2320,
+          "endFrame": 2376,
+          "startSec": 77.33333333333333,
+          "endSec": 79.21333333333334
+        },
+        {
+          "text": "在远程主机上接着跑，",
+          "startFrame": 2376,
+          "endFrame": 2427,
+          "startSec": 79.21333333333334,
+          "endSec": 80.91333333333333
+        },
+        {
+          "text": "比如 SSH 主机或者云机。",
+          "startFrame": 2427,
+          "endFrame": 2498,
+          "startSec": 80.91333333333333,
+          "endSec": 83.27335433333333
+        },
+        {
+          "text": "助手需要你拍板时，",
+          "startFrame": 2498,
+          "endFrame": 2550,
+          "startSec": 83.27335433333333,
+          "endSec": 84.99337493333333
+        },
+        {
+          "text": "手机上回一句就能继续。",
+          "startFrame": 2550,
+          "endFrame": 2603,
+          "startSec": 84.99337493333333,
+          "endSec": 86.76533333333333
+        }
+      ]
+    },
+    {
+      "id": "12-orca-get",
+      "chapter": "orca",
+      "shape": "07",
+      "visual": "Orca 下载页与 macOS / Windows / Linux",
+      "text": "想试的话，去 Orca 官网就能下载。它是开源的，苹果电脑、Windows 和 Linux 都能用，也可以从命令行操作。",
+      "subtitles": [
+        "想试的话，去 Orca 官网",
+        "就能下载。它是开源的，",
+        "苹果电脑、Windows",
+        "和 Linux 都能用，",
+        "也可以从命令行操作。"
+      ],
+      "path": "audio/2026-w50-github-weekly/12-orca-get.mp3",
+      "durationSec": 8.376,
+      "durationFrames": 252,
+      "startFrame": 2603,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "想试的话，去 Orca 官网",
+          "startFrame": 2603,
+          "endFrame": 2667,
+          "startSec": 86.76666666666667,
+          "endSec": 88.90666666666667
+        },
+        {
+          "text": "就能下载。它是开源的，",
+          "startFrame": 2667,
+          "endFrame": 2718,
+          "startSec": 88.90666666666667,
+          "endSec": 90.58670831666667
+        },
+        {
+          "text": "苹果电脑、Windows",
+          "startFrame": 2718,
+          "endFrame": 2760,
+          "startSec": 90.58670831666667,
+          "endSec": 92.00670851666666
+        },
+        {
+          "text": "和 Linux 都能用，",
+          "startFrame": 2760,
+          "endFrame": 2805,
+          "startSec": 92.00670851666666,
+          "endSec": 93.50670786666667
+        },
+        {
+          "text": "也可以从命令行操作。",
+          "startFrame": 2805,
+          "endFrame": 2855,
+          "startSec": 93.50670786666667,
+          "endSec": 95.14266666666667
+        }
+      ]
+    },
+    {
+      "id": "13-orca-value",
+      "chapter": "orca",
+      "shape": "02",
+      "visual": "提需求 → 并行推进 → 验收",
+      "text": "用起来就是三步。你先把需求说清楚，几个助手分头去做。等结果收齐，你回来一起验收，平时少盯好几个终端。",
+      "subtitles": [
+        "用起来就是三步。",
+        "你先把需求说清楚，",
+        "几个助手分头去做。",
+        "等结果收齐，你回来一起验收，",
+        "平时少盯好几个终端。"
+      ],
+      "path": "audio/2026-w50-github-weekly/13-orca-value.mp3",
+      "durationSec": 8.208,
+      "durationFrames": 247,
+      "startFrame": 2855,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "用起来就是三步。",
+          "startFrame": 2855,
+          "endFrame": 2888,
+          "startSec": 95.16666666666667,
+          "endSec": 96.26668746666667
+        },
+        {
+          "text": "你先把需求说清楚，",
+          "startFrame": 2888,
+          "endFrame": 2932,
+          "startSec": 96.26668746666667,
+          "endSec": 97.74670821666666
+        },
+        {
+          "text": "几个助手分头去做。",
+          "startFrame": 2932,
+          "endFrame": 2979,
+          "startSec": 97.74670821666666,
+          "endSec": 99.28672891666666
+        },
+        {
+          "text": "等结果收齐，你回来一起验收，",
+          "startFrame": 2979,
+          "endFrame": 3051,
+          "startSec": 99.28672891666666,
+          "endSec": 101.68674961666666
+        },
+        {
+          "text": "平时少盯好几个终端。",
+          "startFrame": 3051,
+          "endFrame": 3102,
+          "startSec": 101.68674961666666,
+          "endSec": 103.37466666666667
+        }
+      ]
+    },
+    {
+      "id": "14-strata-rank",
+      "chapter": "strata",
+      "shape": "07",
+      "visual": "Strata 仓库卡与 +8,593",
+      "text": "第二个是 Strata，这周涨了八千五百多星。它让普通电脑也能在本地跑大模型。",
+      "subtitles": [
+        "第二个是 Strata，",
+        "这周涨了八千五百多星。",
+        "它让普通电脑也能",
+        "在本地跑大模型。"
+      ],
+      "path": "audio/2026-w50-github-weekly/14-strata-rank.mp3",
+      "durationSec": 5.4,
+      "durationFrames": 162,
+      "startFrame": 3102,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "第二个是 Strata，",
+          "startFrame": 3102,
+          "endFrame": 3134,
+          "startSec": 103.4,
+          "endSec": 104.48
+        },
+        {
+          "text": "这周涨了八千五百多星。",
+          "startFrame": 3134,
+          "endFrame": 3181,
+          "startSec": 104.48,
+          "endSec": 106.02002085
+        },
+        {
+          "text": "它让普通电脑也能",
+          "startFrame": 3181,
+          "endFrame": 3221,
+          "startSec": 106.02002085,
+          "endSec": 107.3600418
+        },
+        {
+          "text": "在本地跑大模型。",
+          "startFrame": 3221,
+          "endFrame": 3264,
+          "startSec": 107.3600418,
+          "endSec": 108.8
+        }
+      ]
+    },
+    {
+      "id": "15-strata-qwen",
+      "chapter": "strata",
+      "shape": "04",
+      "visual": "Qwen4-35B-A3B，6 GiB 显存或 16 GiB Mac 内存",
+      "text": "比如通义千问四的三百五十亿参数模型。六个 G 显存就能起步，Mac 有十六个 G 内存也能跑。",
+      "subtitles": [
+        "比如通义千问四的",
+        "三百五十亿参数模型。",
+        "六个 G 显存就能起步，",
+        "Mac 有十六个 G 内存也能跑。"
+      ],
+      "path": "audio/2026-w50-github-weekly/15-strata-qwen.mp3",
+      "durationSec": 6.816,
+      "durationFrames": 205,
+      "startFrame": 3264,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "比如通义千问四的",
+          "startFrame": 3264,
+          "endFrame": 3311,
+          "startSec": 108.8,
+          "endSec": 110.36
+        },
+        {
+          "text": "三百五十亿参数模型。",
+          "startFrame": 3311,
+          "endFrame": 3351,
+          "startSec": 110.36,
+          "endSec": 111.70002085
+        },
+        {
+          "text": "六个 G 显存就能起步，",
+          "startFrame": 3351,
+          "endFrame": 3404,
+          "startSec": 111.70002085,
+          "endSec": 113.48004155
+        },
+        {
+          "text": "Mac 有十六个 G 内存也能跑。",
+          "startFrame": 3404,
+          "endFrame": 3469,
+          "startSec": 113.48004155,
+          "endSec": 115.616
+        }
+      ]
+    },
+    {
+      "id": "16-strata-inkling",
+      "chapter": "strata",
+      "shape": "03",
+      "visual": "切 Inkling 2 Mini，4 GiB 起步",
+      "text": "显存再小一点，可以看 Inkling 2 Mini。按官方给的门槛，四个 G 显存就能启动。",
+      "subtitles": [
+        "显存再小一点，可以看",
+        "Inkling 2 Mini。",
+        "按官方给的门槛，",
+        "四个 G 显存就能启动。"
+      ],
+      "path": "audio/2026-w50-github-weekly/16-strata-inkling.mp3",
+      "durationSec": 6.12,
+      "durationFrames": 184,
+      "startFrame": 3469,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "显存再小一点，可以看",
+          "startFrame": 3469,
+          "endFrame": 3522,
+          "startSec": 115.63333333333334,
+          "endSec": 117.41333333333333
+        },
+        {
+          "text": "Inkling 2 Mini。",
+          "startFrame": 3522,
+          "endFrame": 3558,
+          "startSec": 117.41333333333333,
+          "endSec": 118.60435413333333
+        },
+        {
+          "text": "按官方给的门槛，",
+          "startFrame": 3558,
+          "endFrame": 3604,
+          "startSec": 118.60435413333333,
+          "endSec": 120.13537533333333
+        },
+        {
+          "text": "四个 G 显存就能启动。",
+          "startFrame": 3604,
+          "endFrame": 3653,
+          "startSec": 120.13537533333333,
+          "endSec": 121.75333333333333
+        }
+      ]
+    },
+    {
+      "id": "17-strata-tools",
+      "chapter": "strata",
+      "shape": "06",
+      "visual": "三系统与四家硬件厂商，连接编码工具",
+      "text": "三个平台都能一键装。你可以直接在桌面聊，也能把它接到编码工具里，连账号都不用注册。",
+      "subtitles": [
+        "三个平台都能一键装。",
+        "你可以直接在桌面聊，",
+        "也能把它接到编码工具里，",
+        "连账号都不用注册。"
+      ],
+      "path": "audio/2026-w50-github-weekly/17-strata-tools.mp3",
+      "durationSec": 5.952,
+      "durationFrames": 179,
+      "startFrame": 3653,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "三个平台都能一键装。",
+          "startFrame": 3653,
+          "endFrame": 3697,
+          "startSec": 121.76666666666667,
+          "endSec": 123.22668746666666
+        },
+        {
+          "text": "你可以直接在桌面聊，",
+          "startFrame": 3697,
+          "endFrame": 3739,
+          "startSec": 123.22668746666666,
+          "endSec": 124.64670826666666
+        },
+        {
+          "text": "也能把它接到编码工具里，",
+          "startFrame": 3739,
+          "endFrame": 3793,
+          "startSec": 124.64670826666666,
+          "endSec": 126.44670796666666
+        },
+        {
+          "text": "连账号都不用注册。",
+          "startFrame": 3793,
+          "endFrame": 3832,
+          "startSec": 126.44670796666666,
+          "endSec": 127.71866666666666
+        }
+      ]
+    },
+    {
+      "id": "18-design-rank",
+      "chapter": "design",
+      "shape": "07",
+      "visual": "awesome-design-md 仓库卡与 +7,360",
+      "text": "第三个讲页面怎么做。Awesome Design MD 这周涨了七千三百多星。它给写页面的 AI 准备了一份设计说明。",
+      "subtitles": [
+        "第三个讲页面怎么做。",
+        "Awesome Design MD",
+        "这周涨了七千三百多星。",
+        "它给写页面的 AI",
+        "准备了一份设计说明。"
+      ],
+      "path": "audio/2026-w50-github-weekly/18-design-rank.mp3",
+      "durationSec": 8.208,
+      "durationFrames": 247,
+      "startFrame": 3832,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "第三个讲页面怎么做。",
+          "startFrame": 3832,
+          "endFrame": 3879,
+          "startSec": 127.73333333333333,
+          "endSec": 129.31335418333333
+        },
+        {
+          "text": "Awesome Design MD",
+          "startFrame": 3879,
+          "endFrame": 3927,
+          "startSec": 129.31335418333333,
+          "endSec": 130.89337513333334
+        },
+        {
+          "text": "这周涨了七千三百多星。",
+          "startFrame": 3927,
+          "endFrame": 3978,
+          "startSec": 130.89337513333334,
+          "endSec": 132.61339603333334
+        },
+        {
+          "text": "它给写页面的 AI",
+          "startFrame": 3978,
+          "endFrame": 4034,
+          "startSec": 132.61339603333334,
+          "endSec": 134.45341633333334
+        },
+        {
+          "text": "准备了一份设计说明。",
+          "startFrame": 4034,
+          "endFrame": 4079,
+          "startSec": 134.45341633333334,
+          "endSec": 135.94133333333335
+        }
+      ]
+    },
+    {
+      "id": "19-design-catalog",
+      "chapter": "design",
+      "shape": "08",
+      "visual": "134 套与 Anthropic、DeepSeek、Midjourney 等设计卡",
+      "text": "仓库里有一百三十四套设计规范，连字体、用色和组件怎么排都有。比如 Anthropic、DeepSeek，里面就有。",
+      "subtitles": [
+        "仓库里有一百三十四套",
+        "设计规范，连字体、用色",
+        "和组件怎么排都有。",
+        "比如 Anthropic、",
+        "DeepSeek，里面就有。"
+      ],
+      "path": "audio/2026-w50-github-weekly/19-design-catalog.mp3",
+      "durationSec": 6.816,
+      "durationFrames": 205,
+      "startFrame": 4079,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "仓库里有一百三十四套",
+          "startFrame": 4079,
+          "endFrame": 4117,
+          "startSec": 135.96666666666667,
+          "endSec": 137.24666666666667
+        },
+        {
+          "text": "设计规范，连字体、用色",
+          "startFrame": 4117,
+          "endFrame": 4169,
+          "startSec": 137.24666666666667,
+          "endSec": 138.96666666666667
+        },
+        {
+          "text": "和组件怎么排都有。",
+          "startFrame": 4169,
+          "endFrame": 4208,
+          "startSec": 138.96666666666667,
+          "endSec": 140.26668741666666
+        },
+        {
+          "text": "比如 Anthropic、",
+          "startFrame": 4208,
+          "endFrame": 4245,
+          "startSec": 140.26668741666666,
+          "endSec": 141.48670841666666
+        },
+        {
+          "text": "DeepSeek，里面就有。",
+          "startFrame": 4245,
+          "endFrame": 4284,
+          "startSec": 141.48670841666666,
+          "endSec": 142.78266666666667
+        }
+      ]
+    },
+    {
+      "id": "20-design-copy",
+      "chapter": "design",
+      "shape": "05",
+      "visual": "把 DESIGN.md 放到项目根目录",
+      "text": "挑一套，把它的设计文档复制进项目根目录。然后让 AI 先读这份文件，再照着它写页面。",
+      "subtitles": [
+        "挑一套，把它的设计文档",
+        "复制进项目根目录。",
+        "然后让 AI 先读这份文件，",
+        "再照着它写页面。"
+      ],
+      "path": "audio/2026-w50-github-weekly/20-design-copy.mp3",
+      "durationSec": 6.648,
+      "durationFrames": 200,
+      "startFrame": 4284,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "挑一套，把它的设计文档",
+          "startFrame": 4284,
+          "endFrame": 4340,
+          "startSec": 142.8,
+          "endSec": 144.68
+        },
+        {
+          "text": "复制进项目根目录。",
+          "startFrame": 4340,
+          "endFrame": 4380,
+          "startSec": 144.68,
+          "endSec": 146.00002095
+        },
+        {
+          "text": "然后让 AI 先读这份文件，",
+          "startFrame": 4380,
+          "endFrame": 4439,
+          "startSec": 146.00002095,
+          "endSec": 147.98004185
+        },
+        {
+          "text": "再照着它写页面。",
+          "startFrame": 4439,
+          "endFrame": 4484,
+          "startSec": 147.98004185,
+          "endSec": 149.448
+        }
+      ]
+    },
+    {
+      "id": "21-design-ui",
+      "chapter": "design",
+      "shape": "03",
+      "visual": "Markdown 规则与示例 UI 对照",
+      "text": "这份说明就是纯文本，字体和颜色直接写在里面。以后让助手加新页面，也有一份现成的规范可对照。",
+      "subtitles": [
+        "这份说明就是纯文本，",
+        "字体和颜色直接写在里面。",
+        "以后让助手加新页面，",
+        "也有一份现成的规范可对照。"
+      ],
+      "path": "audio/2026-w50-github-weekly/21-design-ui.mp3",
+      "durationSec": 7.176,
+      "durationFrames": 216,
+      "startFrame": 4484,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "这份说明就是纯文本，",
+          "startFrame": 4484,
+          "endFrame": 4535,
+          "startSec": 149.46666666666667,
+          "endSec": 151.16666666666666
+        },
+        {
+          "text": "字体和颜色直接写在里面。",
+          "startFrame": 4535,
+          "endFrame": 4588,
+          "startSec": 151.16666666666666,
+          "endSec": 152.94668751666666
+        },
+        {
+          "text": "以后让助手加新页面，",
+          "startFrame": 4588,
+          "endFrame": 4641,
+          "startSec": 152.94668751666666,
+          "endSec": 154.68670851666667
+        },
+        {
+          "text": "也有一份现成的规范可对照。",
+          "startFrame": 4641,
+          "endFrame": 4700,
+          "startSec": 154.68670851666667,
+          "endSec": 156.64266666666666
+        }
+      ]
+    },
+    {
+      "id": "22-openui-rank",
+      "chapter": "openui",
+      "shape": "07",
+      "visual": "OpenUI 仓库卡与 +6,157",
+      "text": "第四个是 OpenUI，这周涨了六千一百多星。它能让 AI 的回复直接变成交互界面。",
+      "subtitles": [
+        "第四个是 OpenUI，",
+        "这周涨了六千一百多星。",
+        "它能让 AI 的回复",
+        "直接变成交互界面。"
+      ],
+      "path": "audio/2026-w50-github-weekly/22-openui-rank.mp3",
+      "durationSec": 6.144,
+      "durationFrames": 185,
+      "startFrame": 4700,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "第四个是 OpenUI，",
+          "startFrame": 4700,
+          "endFrame": 4745,
+          "startSec": 156.66666666666666,
+          "endSec": 158.16666666666666
+        },
+        {
+          "text": "这周涨了六千一百多星。",
+          "startFrame": 4745,
+          "endFrame": 4795,
+          "startSec": 158.16666666666666,
+          "endSec": 159.84668746666668
+        },
+        {
+          "text": "它能让 AI 的回复",
+          "startFrame": 4795,
+          "endFrame": 4839,
+          "startSec": 159.84668746666668,
+          "endSec": 161.30670826666667
+        },
+        {
+          "text": "直接变成交互界面。",
+          "startFrame": 4839,
+          "endFrame": 4885,
+          "startSec": 161.30670826666667,
+          "endSec": 162.81066666666666
+        }
+      ]
+    },
+    {
+      "id": "23-openui-tokens",
+      "chapter": "openui",
+      "shape": "04",
+      "visual": "JSON 与 OpenUI Lang；最高少用 67% Token",
+      "text": "它用的是自己的一套短格式。和传统 JSON 比，官方说它用的 Token 数量最多能少百分之六十七。",
+      "subtitles": [
+        "它用的是自己的一套短格式。",
+        "和传统 JSON 比，官方说",
+        "它用的 Token 数量",
+        "最多能少百分之六十七。"
+      ],
+      "path": "audio/2026-w50-github-weekly/23-openui-tokens.mp3",
+      "durationSec": 7.176,
+      "durationFrames": 216,
+      "startFrame": 4885,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "它用的是自己的一套短格式。",
+          "startFrame": 4885,
+          "endFrame": 4944,
+          "startSec": 162.83333333333334,
+          "endSec": 164.79335413333334
+        },
+        {
+          "text": "和传统 JSON 比，官方说",
+          "startFrame": 4944,
+          "endFrame": 5013,
+          "startSec": 164.79335413333334,
+          "endSec": 167.11337503333334
+        },
+        {
+          "text": "它用的 Token 数量",
+          "startFrame": 5013,
+          "endFrame": 5052,
+          "startSec": 167.11337503333334,
+          "endSec": 168.39337473333333
+        },
+        {
+          "text": "最多能少百分之六十七。",
+          "startFrame": 5052,
+          "endFrame": 5101,
+          "startSec": 168.39337473333333,
+          "endSec": 170.00933333333333
+        }
+      ]
+    },
+    {
+      "id": "24-openui-stream",
+      "chapter": "openui",
+      "shape": "03",
+      "visual": "图表与可点表单逐步出现；Slack 消息中的卡片",
+      "text": "模型边输出，图表和表单就能跟着逐步画出来。同样的输出，也能在 Slack 里变成一张可以点的卡片。",
+      "subtitles": [
+        "模型边输出，图表和表单",
+        "就能跟着逐步画出来。",
+        "同样的输出，也能在 Slack 里",
+        "变成一张可以点的卡片。"
+      ],
+      "path": "audio/2026-w50-github-weekly/24-openui-stream.mp3",
+      "durationSec": 6.48,
+      "durationFrames": 195,
+      "startFrame": 5101,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "模型边输出，图表和表单",
+          "startFrame": 5101,
+          "endFrame": 5157,
+          "startSec": 170.03333333333333,
+          "endSec": 171.89333333333335
+        },
+        {
+          "text": "就能跟着逐步画出来。",
+          "startFrame": 5157,
+          "endFrame": 5196,
+          "startSec": 171.89333333333335,
+          "endSec": 173.21335413333333
+        },
+        {
+          "text": "同样的输出，也能在 Slack 里",
+          "startFrame": 5196,
+          "endFrame": 5257,
+          "startSec": 173.21335413333333,
+          "endSec": 175.23337533333333
+        },
+        {
+          "text": "变成一张可以点的卡片。",
+          "startFrame": 5257,
+          "endFrame": 5296,
+          "startSec": 175.23337533333333,
+          "endSec": 176.51333333333332
+        }
+      ]
+    },
+    {
+      "id": "25-openui-start",
+      "chapter": "openui",
+      "shape": "05",
+      "visual": "命令原文与六个框架标签",
+      "text": "它支持六个框架，包括 React 和 Vue。想看看它怎么跑起来，终端这行命令就能建好一个可用的聊天示例。",
+      "subtitles": [
+        "它支持六个框架，",
+        "包括 React 和 Vue。",
+        "想看看它怎么跑起来，",
+        "终端这行命令就能建好",
+        "一个可用的聊天示例。"
+      ],
+      "path": "audio/2026-w50-github-weekly/25-openui-start.mp3",
+      "durationSec": 7.872,
+      "durationFrames": 237,
+      "startFrame": 5296,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "它支持六个框架，",
+          "startFrame": 5296,
+          "endFrame": 5334,
+          "startSec": 176.53333333333333,
+          "endSec": 177.81333333333333
+        },
+        {
+          "text": "包括 React 和 Vue。",
+          "startFrame": 5334,
+          "endFrame": 5382,
+          "startSec": 177.81333333333333,
+          "endSec": 179.39335418333334
+        },
+        {
+          "text": "想看看它怎么跑起来，",
+          "startFrame": 5382,
+          "endFrame": 5433,
+          "startSec": 179.39335418333334,
+          "endSec": 181.09337508333334
+        },
+        {
+          "text": "终端这行命令就能建好",
+          "startFrame": 5433,
+          "endFrame": 5490,
+          "startSec": 181.09337508333334,
+          "endSec": 183.01337483333333
+        },
+        {
+          "text": "一个可用的聊天示例。",
+          "startFrame": 5490,
+          "endFrame": 5533,
+          "startSec": 183.01337483333333,
+          "endSec": 184.40533333333335
+        }
+      ]
+    },
+    {
+      "id": "26-archify-rank",
+      "chapter": "archify",
+      "shape": "07",
+      "visual": "Archify 仓库卡与 +4,378",
+      "text": "第五个是 Archify，这周涨了四千三百多星。你说一句需求，它就能把代码库画成可以点的图。",
+      "subtitles": [
+        "第五个是 Archify，",
+        "这周涨了四千三百多星。",
+        "你说一句需求，它就能",
+        "把代码库画成可以点的图。"
+      ],
+      "path": "audio/2026-w50-github-weekly/26-archify-rank.mp3",
+      "durationSec": 7.152,
+      "durationFrames": 215,
+      "startFrame": 5533,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "第五个是 Archify，",
+          "startFrame": 5533,
+          "endFrame": 5567,
+          "startSec": 184.43333333333334,
+          "endSec": 185.57333333333332
+        },
+        {
+          "text": "这周涨了四千三百多星。",
+          "startFrame": 5567,
+          "endFrame": 5621,
+          "startSec": 185.57333333333332,
+          "endSec": 187.35335418333332
+        },
+        {
+          "text": "你说一句需求，它就能",
+          "startFrame": 5621,
+          "endFrame": 5683,
+          "startSec": 187.35335418333332,
+          "endSec": 189.43337533333334
+        },
+        {
+          "text": "把代码库画成可以点的图。",
+          "startFrame": 5683,
+          "endFrame": 5748,
+          "startSec": 189.43337533333334,
+          "endSec": 191.58533333333332
+        }
+      ]
+    },
+    {
+      "id": "27-archify-map",
+      "chapter": "archify",
+      "shape": "03",
+      "visual": "交互 HTML，点击节点看模块关系",
+      "text": "想弄懂一个陌生仓库，就让它把模块画出来。生成的是交互网页，每个节点都可以点进去，看看里面的模块怎么连。",
+      "subtitles": [
+        "想弄懂一个陌生仓库，",
+        "就让它把模块画出来。",
+        "生成的是交互网页，",
+        "每个节点都可以点进去，",
+        "看看里面的模块怎么连。"
+      ],
+      "path": "audio/2026-w50-github-weekly/27-archify-map.mp3",
+      "durationSec": 8.208,
+      "durationFrames": 247,
+      "startFrame": 5748,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "想弄懂一个陌生仓库，",
+          "startFrame": 5748,
+          "endFrame": 5797,
+          "startSec": 191.6,
+          "endSec": 193.22
+        },
+        {
+          "text": "就让它把模块画出来。",
+          "startFrame": 5797,
+          "endFrame": 5849,
+          "startSec": 193.22,
+          "endSec": 194.96002075
+        },
+        {
+          "text": "生成的是交互网页，",
+          "startFrame": 5849,
+          "endFrame": 5893,
+          "startSec": 194.96002075,
+          "endSec": 196.44004175
+        },
+        {
+          "text": "每个节点都可以点进去，",
+          "startFrame": 5893,
+          "endFrame": 5944,
+          "startSec": 196.44004175,
+          "endSec": 198.12004145
+        },
+        {
+          "text": "看看里面的模块怎么连。",
+          "startFrame": 5944,
+          "endFrame": 5995,
+          "startSec": 198.12004145,
+          "endSec": 199.808
+        }
+      ]
+    },
+    {
+      "id": "28-archify-types",
+      "chapter": "archify",
+      "shape": "08",
+      "visual": "10 种图表、4 种单页风格、架构诊断、PR 导览、1080p",
+      "text": "它支持十种图表，还能带你看一个 PR 改了哪儿。要拿去分享，也能导出一零八零 P 的视频。",
+      "subtitles": [
+        "它支持十种图表，",
+        "还能带你看一个 PR 改了哪儿。",
+        "要拿去分享，也能导出",
+        "一零八零 P 的视频。"
+      ],
+      "path": "audio/2026-w50-github-weekly/28-archify-types.mp3",
+      "durationSec": 6.648,
+      "durationFrames": 200,
+      "startFrame": 5995,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "它支持十种图表，",
+          "startFrame": 5995,
+          "endFrame": 6038,
+          "startSec": 199.83333333333334,
+          "endSec": 201.27333333333334
+        },
+        {
+          "text": "还能带你看一个 PR 改了哪儿。",
+          "startFrame": 6038,
+          "endFrame": 6096,
+          "startSec": 201.27333333333334,
+          "endSec": 203.19335418333333
+        },
+        {
+          "text": "要拿去分享，也能导出",
+          "startFrame": 6096,
+          "endFrame": 6149,
+          "startSec": 203.19335418333333,
+          "endSec": 204.95337533333333
+        },
+        {
+          "text": "一零八零 P 的视频。",
+          "startFrame": 6149,
+          "endFrame": 6195,
+          "startSec": 204.95337533333333,
+          "endSec": 206.48133333333334
+        }
+      ]
+    },
+    {
+      "id": "29-archify-installs",
+      "chapter": "archify",
+      "shape": "04",
+      "visual": "skills.sh 安装徽标 200K+，展示助手图标",
+      "text": "这是给编码助手用的技能，在技能平台上的安装量已经超过二十万。平时用 Codex 或 Cursor，都可以直接接上它。",
+      "subtitles": [
+        "这是给编码助手用的技能，",
+        "在技能平台上的安装量",
+        "已经超过二十万。",
+        "平时用 Codex 或 Cursor，",
+        "都可以直接接上它。"
+      ],
+      "path": "audio/2026-w50-github-weekly/29-archify-installs.mp3",
+      "durationSec": 8.544,
+      "durationFrames": 257,
+      "startFrame": 6195,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "这是给编码助手用的技能，",
+          "startFrame": 6195,
+          "endFrame": 6257,
+          "startSec": 206.5,
+          "endSec": 208.56
+        },
+        {
+          "text": "在技能平台上的安装量",
+          "startFrame": 6257,
+          "endFrame": 6310,
+          "startSec": 208.56,
+          "endSec": 210.32
+        },
+        {
+          "text": "已经超过二十万。",
+          "startFrame": 6310,
+          "endFrame": 6342,
+          "startSec": 210.32,
+          "endSec": 211.400021
+        },
+        {
+          "text": "平时用 Codex 或 Cursor，",
+          "startFrame": 6342,
+          "endFrame": 6410,
+          "startSec": 211.400021,
+          "endSec": 213.68004185
+        },
+        {
+          "text": "都可以直接接上它。",
+          "startFrame": 6410,
+          "endFrame": 6452,
+          "startSec": 213.68004185,
+          "endSec": 215.044
+        }
+      ]
+    },
+    {
+      "id": "30-recap",
+      "chapter": "outro",
+      "shape": "08",
+      "visual": "五卡随口播依次点亮",
+      "text": "Orca 指挥助手，Strata 本地跑模型，Design MD 统一页面，OpenUI 做交互界面，Archify 把代码画成图。",
+      "subtitles": [
+        "Orca 指挥助手，",
+        "Strata 本地跑模型，",
+        "Design MD 统一页面，",
+        "OpenUI 做交互界面，",
+        "Archify 把代码画成图。"
+      ],
+      "path": "audio/2026-w50-github-weekly/30-recap.mp3",
+      "durationSec": 8.904,
+      "durationFrames": 268,
+      "startFrame": 6452,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "Orca 指挥助手，",
+          "startFrame": 6452,
+          "endFrame": 6492,
+          "startSec": 215.06666666666666,
+          "endSec": 216.38666666666666
+        },
+        {
+          "text": "Strata 本地跑模型，",
+          "startFrame": 6492,
+          "endFrame": 6543,
+          "startSec": 216.38666666666666,
+          "endSec": 218.08668741666668
+        },
+        {
+          "text": "Design MD 统一页面，",
+          "startFrame": 6543,
+          "endFrame": 6601,
+          "startSec": 218.08668741666668,
+          "endSec": 220.02670846666666
+        },
+        {
+          "text": "OpenUI 做交互界面，",
+          "startFrame": 6601,
+          "endFrame": 6652,
+          "startSec": 220.02670846666666,
+          "endSec": 221.74772916666666
+        },
+        {
+          "text": "Archify 把代码画成图。",
+          "startFrame": 6652,
+          "endFrame": 6720,
+          "startSec": 221.74772916666666,
+          "endSec": 223.97066666666666
+        }
+      ]
+    },
+    {
+      "id": "31-install-demo",
+      "chapter": "outro",
+      "shape": "05",
+      "visual": "在助手输入框发出 Archify 安装提示，展示确认动作",
+      "text": "挑一个你现在最想试的就行。比如把 Archify 的名字和仓库链接发给助手，请它读安装说明，帮你装好。",
+      "subtitles": [
+        "挑一个你现在最想试的就行。",
+        "比如把 Archify 的名字",
+        "和仓库链接发给助手，",
+        "请它读安装说明，帮你装好。"
+      ],
+      "path": "audio/2026-w50-github-weekly/31-install-demo.mp3",
+      "durationSec": 6.648,
+      "durationFrames": 200,
+      "startFrame": 6720,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "挑一个你现在最想试的就行。",
+          "startFrame": 6720,
+          "endFrame": 6770,
+          "startSec": 224.0,
+          "endSec": 225.68002085
+        },
+        {
+          "text": "比如把 Archify 的名字",
+          "startFrame": 6770,
+          "endFrame": 6816,
+          "startSec": 225.68002085,
+          "endSec": 227.2000418
+        },
+        {
+          "text": "和仓库链接发给助手，",
+          "startFrame": 6816,
+          "endFrame": 6857,
+          "startSec": 227.2000418,
+          "endSec": 228.56004145
+        },
+        {
+          "text": "请它读安装说明，帮你装好。",
+          "startFrame": 6857,
+          "endFrame": 6920,
+          "startSec": 228.56004145,
+          "endSec": 230.648
+        }
+      ]
+    },
+    {
+      "id": "32-signoff",
+      "chapter": "outro",
+      "shape": "01",
+      "visual": "周榜标题与五个项目卡缩拢",
+      "text": "以上就是这周 GitHub 最值得看的五个开源项目。我们下期再接着看。",
+      "subtitles": [
+        "以上就是这周 GitHub",
+        "最值得看的五个开源项目。",
+        "我们下期再接着看。"
+      ],
+      "path": "audio/2026-w50-github-weekly/32-signoff.mp3",
+      "durationSec": 4.56,
+      "durationFrames": 137,
+      "startFrame": 6920,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "以上就是这周 GitHub",
+          "startFrame": 6920,
+          "endFrame": 6966,
+          "startSec": 230.66666666666666,
+          "endSec": 232.20666666666668
+        },
+        {
+          "text": "最值得看的五个开源项目。",
+          "startFrame": 6966,
+          "endFrame": 7011,
+          "startSec": 232.20666666666668,
+          "endSec": 233.70668746666666
+        },
+        {
+          "text": "我们下期再接着看。",
+          "startFrame": 7011,
+          "endFrame": 7057,
+          "startSec": 233.70668746666666,
+          "endSec": 235.22666666666666
+        }
+      ]
+    }
+  ]
+}

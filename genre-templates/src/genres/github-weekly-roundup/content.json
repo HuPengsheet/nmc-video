@@ -1,0 +1,342 @@
+{
+  "issue": "2026-W50",
+  "snapshotDate": "2026-12-10",
+  "media": {
+    "trendingScreenshot": "media/2026-w50-github-weekly/web/trending-weekly.png",
+    "trendingSize": {
+      "width": 2880,
+      "height": 2000
+    }
+  },
+  "projects": [
+    {
+      "id": "orca",
+      "rank": 1,
+      "featured": true,
+      "name": "Orca",
+      "repo": "stablyai/orca",
+      "stars": 171731,
+      "gain": 17969,
+      "forks": 11019,
+      "language": "TypeScript",
+      "license": "MIT",
+      "summary": "多助手并行开发",
+      "home": "orca.dev",
+      "about": "开源 Agent IDE，连接现有订阅，协同多个编程助手。",
+      "media": {
+        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-orca.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72,
+          "top": 75.1,
+          "width": 10.1,
+          "height": 3.2
+        },
+        "thumbnail": "media/2026-w50-github-weekly/official/orca-hero.jpg",
+        "images": {
+          "hero": "media/2026-w50-github-weekly/official/orca-hero.jpg",
+          "orchestration": "media/2026-w50-github-weekly/official/orca-orchestration.jpg",
+          "bots": "media/2026-w50-github-weekly/official/orca-bots.jpg",
+          "linearPr": "media/2026-w50-github-weekly/official/orca-linear-pr.jpg",
+          "diffs": "media/2026-w50-github-weekly/official/orca-diffs.jpg",
+          "mobile": "media/2026-w50-github-weekly/official/orca-mobile.jpg",
+          "chatTerminal": "media/2026-w50-github-weekly/official/orca-chat-terminal.jpg",
+          "cli": "media/2026-w50-github-weekly/official/orca-cli.jpg",
+          "remote": "media/2026-w50-github-weekly/official/orca-remote.jpg",
+          "site": "media/2026-w50-github-weekly/web/site-orca.png"
+        },
+        "videos": {
+          "orchestration": {
+            "src": "media/2026-w50-github-weekly/official/orca-orchestration.mp4",
+            "durationInFrames": 375,
+            "sourceFps": 30
+          },
+          "bots": {
+            "src": "media/2026-w50-github-weekly/official/orca-bots.mp4",
+            "durationInFrames": 508,
+            "sourceFps": 30
+          },
+          "linearPr": {
+            "src": "media/2026-w50-github-weekly/official/orca-linear-pr.mp4",
+            "durationInFrames": 345,
+            "sourceFps": 30
+          },
+          "mobile": {
+            "src": "media/2026-w50-github-weekly/official/orca-mobile.mp4",
+            "durationInFrames": 315,
+            "sourceFps": 30
+          },
+          "remote": {
+            "src": "media/2026-w50-github-weekly/official/orca-remote.mp4",
+            "durationInFrames": 357,
+            "sourceFps": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "strata",
+      "rank": 2,
+      "featured": false,
+      "name": "Strata",
+      "repo": "Niko1221/Strata",
+      "stars": 59486,
+      "gain": 8593,
+      "forks": 6869,
+      "language": "C++",
+      "license": "MIT",
+      "summary": "在自己电脑跑模型",
+      "home": "github.com/Niko1221/Strata",
+      "about": "在 Windows、Linux 与 macOS 本地运行大语言模型。",
+      "media": {
+        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-strata.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72,
+          "top": 49.3,
+          "width": 10.1,
+          "height": 3.2
+        },
+        "thumbnail": "media/2026-w50-github-weekly/official/strata-app-chat.png",
+        "images": {
+          "appChat": "media/2026-w50-github-weekly/official/strata-app-chat.png",
+          "terminalMonitor": "media/2026-w50-github-weekly/official/strata-terminal-monitor.png",
+          "runpagoda": "media/2026-w50-github-weekly/official/strata-runpagoda.png",
+          "preview": "media/2026-w50-github-weekly/official/strata-preview.png"
+        },
+        "videos": {
+          "preview": {
+            "src": "media/2026-w50-github-weekly/official/strata-preview.mp4",
+            "durationInFrames": 240,
+            "sourceFps": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "design",
+      "rank": 3,
+      "featured": false,
+      "name": "Awesome Design MD",
+      "repo": "VoltAgent/awesome-design-md",
+      "stars": 138517,
+      "gain": 7360,
+      "forks": 15107,
+      "language": null,
+      "license": "MIT",
+      "summary": "让助手按设计规范写 UI",
+      "home": "getdesign.md/design-md-pro",
+      "about": "给编程助手使用的纯文本设计规范库。",
+      "media": {
+        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-design-md.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72,
+          "top": 63.8,
+          "width": 10.1,
+          "height": 3.2
+        },
+        "thumbnail": "media/2026-w50-github-weekly/web/site-getdesign-gallery.png",
+        "images": {
+          "site": "media/2026-w50-github-weekly/web/site-getdesign.png",
+          "anthropic": "media/2026-w50-github-weekly/web/site-getdesign-anthropic.png",
+          "claude": "media/2026-w50-github-weekly/web/site-getdesign-claude.png",
+          "gallery": "media/2026-w50-github-weekly/web/site-getdesign-gallery.png"
+        },
+        "videos": {}
+      }
+    },
+    {
+      "id": "openui",
+      "rank": 4,
+      "featured": false,
+      "name": "OpenUI",
+      "repo": "thesysdev/openui",
+      "stars": 22332,
+      "gain": 6157,
+      "forks": 1742,
+      "language": "TypeScript",
+      "license": "MIT",
+      "summary": "让 AI 回复变成交互界面",
+      "home": "openui.com",
+      "about": "流式生成图表、表单与可操作的消息卡片。",
+      "media": {
+        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-openui.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72,
+          "top": 57.5,
+          "width": 10.1,
+          "height": 3.2
+        },
+        "thumbnail": "media/2026-w50-github-weekly/official/openui-demo-frame.png",
+        "images": {
+          "banner": "media/2026-w50-github-weekly/official/openui-banner.png",
+          "demoFrame": "media/2026-w50-github-weekly/official/openui-demo-frame.png",
+          "site": "media/2026-w50-github-weekly/web/site-openui.png"
+        },
+        "videos": {
+          "demo": {
+            "src": "media/2026-w50-github-weekly/official/openui-demo.mp4",
+            "durationInFrames": 598,
+            "sourceFps": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "archify",
+      "rank": 5,
+      "featured": false,
+      "name": "Archify",
+      "repo": "tt-a1i/archify",
+      "stars": 107252,
+      "gain": 4378,
+      "forks": 7423,
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "summary": "把代码库画成图",
+      "home": "archify.si",
+      "about": "把代码库、方案和架构变成交互图与单页说明。",
+      "media": {
+        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-archify.png",
+        "repoSize": {
+          "width": 2880,
+          "height": 2300
+        },
+        "starsFocus": {
+          "left": 72,
+          "top": 85.6,
+          "width": 10.1,
+          "height": 3.2
+        },
+        "thumbnail": "media/2026-w50-github-weekly/official/archify-hero.png",
+        "images": {
+          "hero": "media/2026-w50-github-weekly/official/archify-hero.png",
+          "architecture": "media/2026-w50-github-weekly/official/archify-architecture.png",
+          "dataflow": "media/2026-w50-github-weekly/official/archify-dataflow.png",
+          "sequence": "media/2026-w50-github-weekly/official/archify-sequence.png",
+          "erd": "media/2026-w50-github-weekly/official/archify-erd.png",
+          "class": "media/2026-w50-github-weekly/official/archify-class.png",
+          "lifecycle": "media/2026-w50-github-weekly/official/archify-lifecycle.png",
+          "demoLens": "media/2026-w50-github-weekly/official/archify-demo-lens.png",
+          "gallery": "media/2026-w50-github-weekly/web/site-archify-gallery.png"
+        },
+        "videos": {
+          "liveProof": {
+            "src": "media/2026-w50-github-weekly/official/archify-live-proof.mp4",
+            "durationInFrames": 162,
+            "sourceFps": 30
+          }
+        }
+      }
+    }
+  ],
+  "orca": {
+    "assistants": [
+      "Claude Code",
+      "Codex",
+      "Grok",
+      "Antigravity",
+      "OpenCode"
+    ],
+    "channels": [
+      "Slack",
+      "Linear",
+      "GitHub"
+    ],
+    "platforms": [
+      "macOS",
+      "Windows",
+      "Linux"
+    ],
+    "download": "orca.dev/download"
+  },
+  "strata": {
+    "qwen": "Qwen4-35B-A3B",
+    "qwenVram": 6,
+    "qwenMacMemory": 16,
+    "inkling": "Inkling 2 Mini",
+    "inklingVram": 4,
+    "packs": [
+      {
+        "name": "SQ-10",
+        "size": "10.47 GB",
+        "recommended": 12
+      },
+      {
+        "name": "SQ-15",
+        "size": "14.35 GB",
+        "recommended": 16
+      },
+      {
+        "name": "SQ-20",
+        "size": "19.37 GB",
+        "recommended": 24
+      }
+    ],
+    "hardware": [
+      "Intel",
+      "AMD",
+      "NVIDIA",
+      "Apple"
+    ],
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS"
+    ]
+  },
+  "design": {
+    "count": 134,
+    "brands": [
+      "Anthropic",
+      "Claude",
+      "DeepSeek",
+      "Midjourney",
+      "ElevenLabs",
+      "Hugging Face"
+    ],
+    "file": "DESIGN.md",
+    "buildFile": "AGENTS.md"
+  },
+  "openui": {
+    "maxTokenSavings": 67,
+    "language": "OpenUI Lang",
+    "frameworks": [
+      "React",
+      "Vue",
+      "Svelte",
+      "Angular",
+      "SwiftUI",
+      "Jetpack Compose"
+    ],
+    "command": "npx @openuidev/cli@latest create --name genui-chat-app"
+  },
+  "archify": {
+    "diagramCount": 10,
+    "styleCount": 4,
+    "installs": "200K+",
+    "resolution": "1080p",
+    "assistants": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "OpenCode",
+      "Copilot"
+    ],
+    "installPrompt": "请阅读 https://github.com/tt-a1i/archify 的安装说明，为当前助手安装 Archify。"
+  }
+}

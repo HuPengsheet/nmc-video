@@ -1,0 +1,1295 @@
+{
+  "fps": 30,
+  "totalDurationSec": 197.496,
+  "totalDurationFrames": 5941,
+  "segments": [
+    {
+      "id": "01-hook",
+      "chapter": "intro",
+      "shape": "01",
+      "visual": "真实周榜柔焦铺底，居中 +2,496 贴纸；清焦后掠过本期四个仓库",
+      "text": "这期涨得最多的开源项目一周多了两千四百九十六颗星。它把跑模型和微调模型都放进了同一个桌面。",
+      "subtitles": [
+        "这期涨得最多的开源项目",
+        "一周多了两千四百九十六颗星。",
+        "它把跑模型和微调模型",
+        "都放进了同一个桌面。"
+      ],
+      "path": "audio/2026-w51-github-weekly/01-hook.mp3",
+      "durationSec": 7.512,
+      "durationFrames": 226,
+      "startFrame": 0,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "这期涨得最多的开源项目",
+          "startFrame": 0,
+          "endFrame": 48,
+          "startSec": 0.0,
+          "endSec": 1.6
+        },
+        {
+          "text": "一周多了两千四百九十六颗星。",
+          "startFrame": 48,
+          "endFrame": 120,
+          "startSec": 1.6,
+          "endSec": 4.00002085
+        },
+        {
+          "text": "它把跑模型和微调模型",
+          "startFrame": 120,
+          "endFrame": 184,
+          "startSec": 4.00002085,
+          "endSec": 6.140042
+        },
+        {
+          "text": "都放进了同一个桌面。",
+          "startFrame": 184,
+          "endFrame": 226,
+          "startSec": 6.140042,
+          "endSec": 7.512
+        }
+      ]
+    },
+    {
+      "id": "02-overview",
+      "chapter": "intro",
+      "shape": "08",
+      "visual": "四张真实缩略图随口播扫亮，第一张最后停住",
+      "text": "这次挑了四个开源项目，分别做本地模型和邮件外联。另外两个把助手接进群聊，或者写代码渲染成视频。",
+      "subtitles": [
+        "这次挑了四个开源项目，",
+        "分别做本地模型和邮件外联。",
+        "另外两个把助手接进群聊，",
+        "或者写代码渲染成视频。"
+      ],
+      "path": "audio/2026-w51-github-weekly/02-overview.mp3",
+      "durationSec": 7.872,
+      "durationFrames": 237,
+      "startFrame": 226,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "这次挑了四个开源项目，",
+          "startFrame": 226,
+          "endFrame": 281,
+          "startSec": 7.533333333333333,
+          "endSec": 9.353333333333333
+        },
+        {
+          "text": "分别做本地模型和邮件外联。",
+          "startFrame": 281,
+          "endFrame": 348,
+          "startSec": 9.353333333333333,
+          "endSec": 11.593354183333334
+        },
+        {
+          "text": "另外两个把助手接进群聊，",
+          "startFrame": 348,
+          "endFrame": 411,
+          "startSec": 11.593354183333334,
+          "endSec": 13.693375183333334
+        },
+        {
+          "text": "或者写代码渲染成视频。",
+          "startFrame": 411,
+          "endFrame": 463,
+          "startSec": 13.693375183333334,
+          "endSec": 15.405333333333333
+        }
+      ]
+    },
+    {
+      "id": "03-unsloth-rank",
+      "chapter": "unsloth",
+      "shape": "07",
+      "visual": "Unsloth 胶囊飞入左上，真实仓库推近 Stars，叠快照总计 83,281",
+      "text": "排第一的是 Unsloth，总星已经过了八万三。这一周新涨近两千五百星，我们先看它怎么跑模型。",
+      "subtitles": [
+        "排第一的是 Unsloth，",
+        "总星已经过了八万三。",
+        "这一周新涨近两千五百星，",
+        "我们先看它怎么跑模型。"
+      ],
+      "path": "audio/2026-w51-github-weekly/03-unsloth-rank.mp3",
+      "durationSec": 6.792,
+      "durationFrames": 204,
+      "startFrame": 463,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "排第一的是 Unsloth，",
+          "startFrame": 463,
+          "endFrame": 507,
+          "startSec": 15.433333333333334,
+          "endSec": 16.893333333333334
+        },
+        {
+          "text": "总星已经过了八万三。",
+          "startFrame": 507,
+          "endFrame": 553,
+          "startSec": 16.893333333333334,
+          "endSec": 18.433354233333333
+        },
+        {
+          "text": "这一周新涨近两千五百星，",
+          "startFrame": 553,
+          "endFrame": 617,
+          "startSec": 18.433354233333333,
+          "endSec": 20.553375183333333
+        },
+        {
+          "text": "我们先看它怎么跑模型。",
+          "startFrame": 617,
+          "endFrame": 667,
+          "startSec": 20.553375183333333,
+          "endSec": 22.22533333333333
+        }
+      ]
+    },
+    {
+      "id": "04-unsloth-desktop",
+      "chapter": "unsloth",
+      "shape": "03",
+      "visual": "官方桌面界面全景，先扫模型列表，再推向聊天区",
+      "text": "官方称这是首款桌面应用，把本地运行和训练放一起。打开客户端的模型列表，就能选一个模型开始聊天。",
+      "subtitles": [
+        "官方称这是首款桌面应用，",
+        "把本地运行和训练放一起。",
+        "打开客户端的模型列表，",
+        "就能选一个模型开始聊天。"
+      ],
+      "path": "audio/2026-w51-github-weekly/04-unsloth-desktop.mp3",
+      "durationSec": 8.4,
+      "durationFrames": 252,
+      "startFrame": 667,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "官方称这是首款桌面应用，",
+          "startFrame": 667,
+          "endFrame": 735,
+          "startSec": 22.233333333333334,
+          "endSec": 24.513333333333332
+        },
+        {
+          "text": "把本地运行和训练放一起。",
+          "startFrame": 735,
+          "endFrame": 798,
+          "startSec": 24.513333333333332,
+          "endSec": 26.593354333333334
+        },
+        {
+          "text": "打开客户端的模型列表，",
+          "startFrame": 798,
+          "endFrame": 858,
+          "startSec": 26.593354333333334,
+          "endSec": 28.593374983333334
+        },
+        {
+          "text": "就能选一个模型开始聊天。",
+          "startFrame": 858,
+          "endFrame": 919,
+          "startSec": 28.593374983333334,
+          "endSec": 30.633333333333333
+        }
+      ]
+    },
+    {
+      "id": "05-unsloth-pain",
+      "chapter": "unsloth",
+      "shape": "02",
+      "visual": "手绘对比图，旧流程两个工具来回切，新流程指向同一客户端",
+      "text": "本地跑模型和微调模型，以前常常得开两套工具。现在你可以先在桌面试跑，看完结果再开始微调。",
+      "subtitles": [
+        "本地跑模型和微调模型，",
+        "以前常常得开两套工具。",
+        "现在你可以先在桌面试跑，",
+        "看完结果再开始微调。"
+      ],
+      "path": "audio/2026-w51-github-weekly/05-unsloth-pain.mp3",
+      "durationSec": 7.152,
+      "durationFrames": 215,
+      "startFrame": 919,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "本地跑模型和微调模型，",
+          "startFrame": 919,
+          "endFrame": 971,
+          "startSec": 30.633333333333333,
+          "endSec": 32.373333333333335
+        },
+        {
+          "text": "以前常常得开两套工具。",
+          "startFrame": 971,
+          "endFrame": 1023,
+          "startSec": 32.373333333333335,
+          "endSec": 34.093354133333335
+        },
+        {
+          "text": "现在你可以先在桌面试跑，",
+          "startFrame": 1023,
+          "endFrame": 1082,
+          "startSec": 34.093354133333335,
+          "endSec": 36.05337488333333
+        },
+        {
+          "text": "看完结果再开始微调。",
+          "startFrame": 1082,
+          "endFrame": 1134,
+          "startSec": 36.05337488333333,
+          "endSec": 37.785333333333334
+        }
+      ]
+    },
+    {
+      "id": "06-unsloth-models",
+      "chapter": "unsloth",
+      "shape": "06",
+      "visual": "真实桌面模型选择器搭 Qwen4、DeepSeek-V4、Gemma 4 和 FLUX 节点",
+      "text": "拿千问四和深度求索举例，两家的文字模型都能跑。也能在本地试试视觉模型，或者用 FLUX 来生成图片。",
+      "subtitles": [
+        "拿千问四和深度求索举例，",
+        "两家的文字模型都能跑。",
+        "也能在本地试试视觉模型，",
+        "或者用 FLUX 来生成图片。"
+      ],
+      "path": "audio/2026-w51-github-weekly/06-unsloth-models.mp3",
+      "durationSec": 7.512,
+      "durationFrames": 226,
+      "startFrame": 1134,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "拿千问四和深度求索举例，",
+          "startFrame": 1134,
+          "endFrame": 1197,
+          "startSec": 37.8,
+          "endSec": 39.9
+        },
+        {
+          "text": "两家的文字模型都能跑。",
+          "startFrame": 1197,
+          "endFrame": 1247,
+          "startSec": 39.9,
+          "endSec": 41.5800208
+        },
+        {
+          "text": "也能在本地试试视觉模型，",
+          "startFrame": 1247,
+          "endFrame": 1304,
+          "startSec": 41.5800208,
+          "endSec": 43.4600419
+        },
+        {
+          "text": "或者用 FLUX 来生成图片。",
+          "startFrame": 1304,
+          "endFrame": 1360,
+          "startSec": 43.4600419,
+          "endSec": 45.312
+        }
+      ]
+    },
+    {
+      "id": "07-unsloth-agents",
+      "chapter": "unsloth",
+      "shape": "03",
+      "visual": "真实 API / Codex 文档双页，左边接口地址联动右边请求",
+      "text": "Codex 接本地模型，Claude Code 也能。接口兼容 OpenAI，也能加上 MCP 工具。",
+      "subtitles": [
+        "Codex 接本地模型，",
+        "Claude Code 也能。",
+        "接口兼容 OpenAI，",
+        "也能加上 MCP 工具。"
+      ],
+      "path": "audio/2026-w51-github-weekly/07-unsloth-agents.mp3",
+      "durationSec": 6.816,
+      "durationFrames": 205,
+      "startFrame": 1360,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "Codex 接本地模型，",
+          "startFrame": 1360,
+          "endFrame": 1413,
+          "startSec": 45.333333333333336,
+          "endSec": 47.093333333333334
+        },
+        {
+          "text": "Claude Code 也能。",
+          "startFrame": 1413,
+          "endFrame": 1454,
+          "startSec": 47.093333333333334,
+          "endSec": 48.45335418333333
+        },
+        {
+          "text": "接口兼容 OpenAI，",
+          "startFrame": 1454,
+          "endFrame": 1514,
+          "startSec": 48.45335418333333,
+          "endSec": 50.453375333333334
+        },
+        {
+          "text": "也能加上 MCP 工具。",
+          "startFrame": 1514,
+          "endFrame": 1565,
+          "startSec": 50.453375333333334,
+          "endSec": 52.14933333333333
+        }
+      ]
+    },
+    {
+      "id": "08-unsloth-sandbox",
+      "chapter": "unsloth",
+      "shape": "06",
+      "visual": "电脑操作与文件访问沙箱文档实景，同步展示搜索和 RAG 入口",
+      "text": "模型能操作浏览器和桌面，沙箱可以限制文件访问。需要查团队资料时，它还支持私密搜索和知识检索。",
+      "subtitles": [
+        "模型能操作浏览器和桌面，",
+        "沙箱可以限制文件访问。",
+        "需要查团队资料时，",
+        "它还支持私密搜索和知识检索。"
+      ],
+      "path": "audio/2026-w51-github-weekly/08-unsloth-sandbox.mp3",
+      "durationSec": 7.872,
+      "durationFrames": 237,
+      "startFrame": 1565,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "模型能操作浏览器和桌面，",
+          "startFrame": 1565,
+          "endFrame": 1630,
+          "startSec": 52.166666666666664,
+          "endSec": 54.32666666666667
+        },
+        {
+          "text": "沙箱可以限制文件访问。",
+          "startFrame": 1630,
+          "endFrame": 1682,
+          "startSec": 54.32666666666667,
+          "endSec": 56.06668766666667
+        },
+        {
+          "text": "需要查团队资料时，",
+          "startFrame": 1682,
+          "endFrame": 1731,
+          "startSec": 56.06668766666667,
+          "endSec": 57.686708116666665
+        },
+        {
+          "text": "它还支持私密搜索和知识检索。",
+          "startFrame": 1731,
+          "endFrame": 1802,
+          "startSec": 57.686708116666665,
+          "endSec": 60.038666666666664
+        }
+      ]
+    },
+    {
+      "id": "09-unsloth-train",
+      "chapter": "unsloth",
+      "shape": "04",
+      "visual": "训练文档或实机面板搭数字卡，标注官方口径 2× / −70% / 不掉精度和 LoRA、QLoRA、GRPO、DPO",
+      "text": "官方说微调速度能到两倍，显存占用则少七成。按官方测试精度没有下降，也支持 LoRA 微调。",
+      "subtitles": [
+        "官方说微调速度能到两倍，",
+        "显存占用则少七成。",
+        "按官方测试精度没有下降，",
+        "也支持 LoRA 微调。"
+      ],
+      "path": "audio/2026-w51-github-weekly/09-unsloth-train.mp3",
+      "durationSec": 7.68,
+      "durationFrames": 231,
+      "startFrame": 1802,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "官方说微调速度能到两倍，",
+          "startFrame": 1802,
+          "endFrame": 1866,
+          "startSec": 60.06666666666667,
+          "endSec": 62.20666666666666
+        },
+        {
+          "text": "显存占用则少七成。",
+          "startFrame": 1866,
+          "endFrame": 1918,
+          "startSec": 62.20666666666666,
+          "endSec": 63.946687366666666
+        },
+        {
+          "text": "按官方测试精度没有下降，",
+          "startFrame": 1918,
+          "endFrame": 1985,
+          "startSec": 63.946687366666666,
+          "endSec": 66.16670866666666
+        },
+        {
+          "text": "也支持 LoRA 微调。",
+          "startFrame": 1985,
+          "endFrame": 2033,
+          "startSec": 66.16670866666666,
+          "endSec": 67.74666666666667
+        }
+      ]
+    },
+    {
+      "id": "10-unsloth-export",
+      "chapter": "unsloth",
+      "shape": "03",
+      "visual": "真实导出界面与导出文档双实景，切换格式到 GGUF",
+      "text": "微调完可以导出 GGUF，再拿这个文件跑推理。用自己的数据调过模型后，也能在别的工具里试跑。",
+      "subtitles": [
+        "微调完可以导出 GGUF，",
+        "再拿这个文件跑推理。",
+        "用自己的数据调过模型后，",
+        "也能在别的工具里试跑。"
+      ],
+      "path": "audio/2026-w51-github-weekly/10-unsloth-export.mp3",
+      "durationSec": 7.704,
+      "durationFrames": 232,
+      "startFrame": 2033,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "微调完可以导出 GGUF，",
+          "startFrame": 2033,
+          "endFrame": 2107,
+          "startSec": 67.76666666666667,
+          "endSec": 70.24666666666667
+        },
+        {
+          "text": "再拿这个文件跑推理。",
+          "startFrame": 2107,
+          "endFrame": 2149,
+          "startSec": 70.24666666666667,
+          "endSec": 71.64668736666667
+        },
+        {
+          "text": "用自己的数据调过模型后，",
+          "startFrame": 2149,
+          "endFrame": 2213,
+          "startSec": 71.64668736666667,
+          "endSec": 73.76670866666667
+        },
+        {
+          "text": "也能在别的工具里试跑。",
+          "startFrame": 2213,
+          "endFrame": 2265,
+          "startSec": 73.76670866666667,
+          "endSec": 75.47066666666667
+        }
+      ]
+    },
+    {
+      "id": "11-unsloth-install",
+      "chapter": "unsloth",
+      "shape": "05",
+      "visual": "官网下载页搭终端，展示 `brew install --cask unsloth`；侧边列 Windows / macOS / Linux / WSL 与 NVIDIA / AMD / Intel / CPU、Vulkan",
+      "text": "官网有各平台安装包，苹果电脑也能用 Homebrew。多块显卡也可以用，机器没有独显也能用 CPU。",
+      "subtitles": [
+        "官网有各平台安装包，",
+        "苹果电脑也能用 Homebrew。",
+        "多块显卡也可以用，",
+        "机器没有独显也能用 CPU。"
+      ],
+      "path": "audio/2026-w51-github-weekly/11-unsloth-install.mp3",
+      "durationSec": 6.648,
+      "durationFrames": 200,
+      "startFrame": 2265,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "官网有各平台安装包，",
+          "startFrame": 2265,
+          "endFrame": 2312,
+          "startSec": 75.5,
+          "endSec": 77.08
+        },
+        {
+          "text": "苹果电脑也能用 Homebrew。",
+          "startFrame": 2312,
+          "endFrame": 2360,
+          "startSec": 77.08,
+          "endSec": 78.66002085
+        },
+        {
+          "text": "多块显卡也可以用，",
+          "startFrame": 2360,
+          "endFrame": 2404,
+          "startSec": 78.66002085,
+          "endSec": 80.1400416
+        },
+        {
+          "text": "机器没有独显也能用 CPU。",
+          "startFrame": 2404,
+          "endFrame": 2465,
+          "startSec": 80.1400416,
+          "endSec": 82.148
+        }
+      ]
+    },
+    {
+      "id": "12-unsloth-value",
+      "chapter": "unsloth",
+      "shape": "08",
+      "visual": "桌面试跑、微调、导出三张来自真实界面的缩略卡依次点亮",
+      "text": "想调自己的模型可以这样走，先在本机跑一轮看看效果。再用自己的数据做微调，最后导出文件试一次推理。",
+      "subtitles": [
+        "想调自己的模型可以这样走，",
+        "先在本机跑一轮看看效果。",
+        "再用自己的数据做微调，",
+        "最后导出文件试一次推理。"
+      ],
+      "path": "audio/2026-w51-github-weekly/12-unsloth-value.mp3",
+      "durationSec": 8.04,
+      "durationFrames": 242,
+      "startFrame": 2465,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "想调自己的模型可以这样走，",
+          "startFrame": 2465,
+          "endFrame": 2522,
+          "startSec": 82.16666666666667,
+          "endSec": 84.06666666666666
+        },
+        {
+          "text": "先在本机跑一轮看看效果。",
+          "startFrame": 2522,
+          "endFrame": 2586,
+          "startSec": 84.06666666666666,
+          "endSec": 86.20668731666666
+        },
+        {
+          "text": "再用自己的数据做微调，",
+          "startFrame": 2586,
+          "endFrame": 2640,
+          "startSec": 86.20668731666666,
+          "endSec": 88.00670806666666
+        },
+        {
+          "text": "最后导出文件试一次推理。",
+          "startFrame": 2640,
+          "endFrame": 2707,
+          "startSec": 88.00670806666666,
+          "endSec": 90.20666666666666
+        }
+      ]
+    },
+    {
+      "id": "13-sellbird-rank",
+      "chapter": "sellbird",
+      "shape": "07",
+      "visual": "Sellbird 胶囊飞入左上，仓库页 Stars 特写，叠 +2,255",
+      "text": "排第二的是 Sellbird，本周涨了两千两百多颗星。这个项目以前叫 Harvey，专门帮你处理拓客邮件。",
+      "subtitles": [
+        "排第二的是 Sellbird，",
+        "本周涨了两千两百多颗星。",
+        "这个项目以前叫 Harvey，",
+        "专门帮你处理拓客邮件。"
+      ],
+      "path": "audio/2026-w51-github-weekly/13-sellbird-rank.mp3",
+      "durationSec": 7.68,
+      "durationFrames": 231,
+      "startFrame": 2707,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "排第二的是 Sellbird，",
+          "startFrame": 2707,
+          "endFrame": 2759,
+          "startSec": 90.23333333333333,
+          "endSec": 91.95333333333333
+        },
+        {
+          "text": "本周涨了两千两百多颗星。",
+          "startFrame": 2759,
+          "endFrame": 2823,
+          "startSec": 91.95333333333333,
+          "endSec": 94.09335403333333
+        },
+        {
+          "text": "这个项目以前叫 Harvey，",
+          "startFrame": 2823,
+          "endFrame": 2879,
+          "startSec": 94.09335403333333,
+          "endSec": 95.95337488333334
+        },
+        {
+          "text": "专门帮你处理拓客邮件。",
+          "startFrame": 2879,
+          "endFrame": 2938,
+          "startSec": 95.95337488333334,
+          "endSec": 97.91333333333333
+        }
+      ]
+    },
+    {
+      "id": "14-sellbird-agent",
+      "chapter": "sellbird",
+      "shape": "03",
+      "visual": "Claude Desktop 与 Codex 官方截图，展示 `sellbird connect` 后打开待审批卡片及侧栏",
+      "text": "能用你的 Claude 订阅，也能用 ChatGPT 订阅。在聊天里问今天有什么要拍板，它就会弹出待审卡片。",
+      "subtitles": [
+        "能用你的 Claude 订阅，",
+        "也能用 ChatGPT 订阅。",
+        "在聊天里问今天有什么要拍板，",
+        "它就会弹出待审卡片。"
+      ],
+      "path": "audio/2026-w51-github-weekly/14-sellbird-agent.mp3",
+      "durationSec": 7.848,
+      "durationFrames": 236,
+      "startFrame": 2938,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "能用你的 Claude 订阅，",
+          "startFrame": 2938,
+          "endFrame": 2985,
+          "startSec": 97.93333333333334,
+          "endSec": 99.49333333333334
+        },
+        {
+          "text": "也能用 ChatGPT 订阅。",
+          "startFrame": 2985,
+          "endFrame": 3044,
+          "startSec": 99.49333333333334,
+          "endSec": 101.45335423333333
+        },
+        {
+          "text": "在聊天里问今天有什么要拍板，",
+          "startFrame": 3044,
+          "endFrame": 3123,
+          "startSec": 101.45335423333333,
+          "endSec": 104.09337518333334
+        },
+        {
+          "text": "它就会弹出待审卡片。",
+          "startFrame": 3123,
+          "endFrame": 3174,
+          "startSec": 104.09337518333334,
+          "endSec": 105.78133333333334
+        }
+      ]
+    },
+    {
+      "id": "15-sellbird-approve",
+      "chapter": "sellbird",
+      "shape": "04",
+      "visual": "官方 Outbound 草稿实景，轻描边标记小面积 Approve 按钮",
+      "text": "它在你的电脑上跑，会先把邮件留在待审队列。按默认设置，每封邮件都得你亲手点批准才会发。",
+      "subtitles": [
+        "它在你的电脑上跑，",
+        "会先把邮件留在待审队列。",
+        "按默认设置，每封邮件",
+        "都得你亲手点批准才会发。"
+      ],
+      "path": "audio/2026-w51-github-weekly/15-sellbird-approve.mp3",
+      "durationSec": 7.176,
+      "durationFrames": 216,
+      "startFrame": 3174,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "它在你的电脑上跑，",
+          "startFrame": 3174,
+          "endFrame": 3214,
+          "startSec": 105.8,
+          "endSec": 107.14
+        },
+        {
+          "text": "会先把邮件留在待审队列。",
+          "startFrame": 3214,
+          "endFrame": 3271,
+          "startSec": 107.14,
+          "endSec": 109.02002085
+        },
+        {
+          "text": "按默认设置，每封邮件",
+          "startFrame": 3271,
+          "endFrame": 3329,
+          "startSec": 109.02002085,
+          "endSec": 110.960042
+        },
+        {
+          "text": "都得你亲手点批准才会发。",
+          "startFrame": 3329,
+          "endFrame": 3390,
+          "startSec": 110.960042,
+          "endSec": 112.976
+        }
+      ]
+    },
+    {
+      "id": "16-sellbird-pipeline",
+      "chapter": "sellbird",
+      "shape": "06",
+      "visual": "People、Outbound、Replies 实景串联，角落展示 sellbird connect",
+      "text": "它找公司和能拍板的人，找到之后会先验证邮箱。然后给不同的人写外联邮件，有人回复就接着跟进。",
+      "subtitles": [
+        "它找公司和能拍板的人，",
+        "找到之后会先验证邮箱。",
+        "然后给不同的人写外联邮件，",
+        "有人回复就接着跟进。"
+      ],
+      "path": "audio/2026-w51-github-weekly/16-sellbird-pipeline.mp3",
+      "durationSec": 8.04,
+      "durationFrames": 242,
+      "startFrame": 3390,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "它找公司和能拍板的人，",
+          "startFrame": 3390,
+          "endFrame": 3455,
+          "startSec": 113.0,
+          "endSec": 115.16
+        },
+        {
+          "text": "找到之后会先验证邮箱。",
+          "startFrame": 3455,
+          "endFrame": 3512,
+          "startSec": 115.16,
+          "endSec": 117.0560207
+        },
+        {
+          "text": "然后给不同的人写外联邮件，",
+          "startFrame": 3512,
+          "endFrame": 3577,
+          "startSec": 117.0560207,
+          "endSec": 119.2320416
+        },
+        {
+          "text": "有人回复就接着跟进。",
+          "startFrame": 3577,
+          "endFrame": 3632,
+          "startSec": 119.2320416,
+          "endSec": 121.04
+        }
+      ]
+    },
+    {
+      "id": "17-langbot-rank",
+      "chapter": "langbot",
+      "shape": "07",
+      "visual": "LangBot 胶囊飞入左上，仓库页 Stars 特写，叠 +1,916",
+      "text": "排第三的是 LangBot，这周新涨了一千九百多星。它能把 AI 助手接进群聊，让同事在群里查团队资料。",
+      "subtitles": [
+        "排第三的是 LangBot，",
+        "这周新涨了一千九百多星。",
+        "它能把 AI 助手接进群聊，",
+        "让同事在群里查团队资料。"
+      ],
+      "path": "audio/2026-w51-github-weekly/17-langbot-rank.mp3",
+      "durationSec": 7.68,
+      "durationFrames": 231,
+      "startFrame": 3632,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "排第三的是 LangBot，",
+          "startFrame": 3632,
+          "endFrame": 3678,
+          "startSec": 121.06666666666666,
+          "endSec": 122.58666666666667
+        },
+        {
+          "text": "这周新涨了一千九百多星。",
+          "startFrame": 3678,
+          "endFrame": 3733,
+          "startSec": 122.58666666666667,
+          "endSec": 124.42668751666666
+        },
+        {
+          "text": "它能把 AI 助手接进群聊，",
+          "startFrame": 3733,
+          "endFrame": 3795,
+          "startSec": 124.42668751666666,
+          "endSec": 126.48670821666667
+        },
+        {
+          "text": "让同事在群里查团队资料。",
+          "startFrame": 3795,
+          "endFrame": 3863,
+          "startSec": 126.48670821666667,
+          "endSec": 128.74666666666667
+        }
+      ]
+    },
+    {
+      "id": "18-langbot-channels",
+      "chapter": "langbot",
+      "shape": "06",
+      "visual": "官方支持渠道页与 Web 控制台并列，飞书、钉钉、企业微信、QQ、Slack、Discord、Telegram、LINE 随口播分组点亮",
+      "text": "飞书、钉钉和企业微信这些日常聊天软件都能接。用 Slack 或 Discord，也能把助手接进频道。",
+      "subtitles": [
+        "飞书、钉钉和企业微信",
+        "这些日常聊天软件都能接。",
+        "用 Slack 或 Discord，",
+        "也能把助手接进频道。"
+      ],
+      "path": "audio/2026-w51-github-weekly/18-langbot-channels.mp3",
+      "durationSec": 6.48,
+      "durationFrames": 195,
+      "startFrame": 3863,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "飞书、钉钉和企业微信",
+          "startFrame": 3863,
+          "endFrame": 3914,
+          "startSec": 128.76666666666668,
+          "endSec": 130.46666666666667
+        },
+        {
+          "text": "这些日常聊天软件都能接。",
+          "startFrame": 3914,
+          "endFrame": 3961,
+          "startSec": 130.46666666666667,
+          "endSec": 132.02668746666666
+        },
+        {
+          "text": "用 Slack 或 Discord，",
+          "startFrame": 3961,
+          "endFrame": 4008,
+          "startSec": 132.02668746666666,
+          "endSec": 133.58670831666666
+        },
+        {
+          "text": "也能把助手接进频道。",
+          "startFrame": 4008,
+          "endFrame": 4058,
+          "startSec": 133.58670831666666,
+          "endSec": 135.24666666666667
+        }
+      ]
+    },
+    {
+      "id": "19-langbot-workflow",
+      "chapter": "langbot",
+      "shape": "03",
+      "visual": "真实工作流画布与知识库侧栏，扫过插件市场和 Dify / n8n / DeepSeek / Ollama 接入入口",
+      "text": "你能在网页里拖动节点，把聊天请求接到知识库。已有 Dify 或 n8n 的流程，也能接进来给群里用。",
+      "subtitles": [
+        "你能在网页里拖动节点，",
+        "把聊天请求接到知识库。",
+        "已有 Dify 或 n8n 的流程，",
+        "也能接进来给群里用。"
+      ],
+      "path": "audio/2026-w51-github-weekly/19-langbot-workflow.mp3",
+      "durationSec": 7.848,
+      "durationFrames": 236,
+      "startFrame": 4058,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "你能在网页里拖动节点，",
+          "startFrame": 4058,
+          "endFrame": 4115,
+          "startSec": 135.26666666666668,
+          "endSec": 137.16666666666666
+        },
+        {
+          "text": "把聊天请求接到知识库。",
+          "startFrame": 4115,
+          "endFrame": 4173,
+          "startSec": 137.16666666666666,
+          "endSec": 139.10668756666666
+        },
+        {
+          "text": "已有 Dify 或 n8n 的流程，",
+          "startFrame": 4173,
+          "endFrame": 4244,
+          "startSec": 139.10668756666666,
+          "endSec": 141.46670846666666
+        },
+        {
+          "text": "也能接进来给群里用。",
+          "startFrame": 4244,
+          "endFrame": 4294,
+          "startSec": 141.46670846666666,
+          "endSec": 143.11466666666666
+        }
+      ]
+    },
+    {
+      "id": "20-langbot-start",
+      "chapter": "langbot",
+      "shape": "05",
+      "visual": "终端展示归档中的 LangBot 一行安装命令，随后切到 `localhost:5300` 与官方云端扫码入口",
+      "text": "终端里一行命令就能装，再用浏览器打开本机控制台。也可以用云端版本，像 QQ 这样的渠道能扫码接入。",
+      "subtitles": [
+        "终端里一行命令就能装，",
+        "再用浏览器打开本机控制台。",
+        "也可以用云端版本，",
+        "像 QQ 这样的渠道能扫码接入。"
+      ],
+      "path": "audio/2026-w51-github-weekly/20-langbot-start.mp3",
+      "durationSec": 7.872,
+      "durationFrames": 237,
+      "startFrame": 4294,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "终端里一行命令就能装，",
+          "startFrame": 4294,
+          "endFrame": 4352,
+          "startSec": 143.13333333333333,
+          "endSec": 145.05333333333334
+        },
+        {
+          "text": "再用浏览器打开本机控制台。",
+          "startFrame": 4352,
+          "endFrame": 4419,
+          "startSec": 145.05333333333334,
+          "endSec": 147.29335418333332
+        },
+        {
+          "text": "也可以用云端版本，",
+          "startFrame": 4419,
+          "endFrame": 4464,
+          "startSec": 147.29335418333332,
+          "endSec": 148.79337518333332
+        },
+        {
+          "text": "像 QQ 这样的渠道能扫码接入。",
+          "startFrame": 4464,
+          "endFrame": 4531,
+          "startSec": 148.79337518333332,
+          "endSec": 151.00533333333334
+        }
+      ]
+    },
+    {
+      "id": "21-fframes-rank",
+      "chapter": "fframes",
+      "shape": "07",
+      "visual": "fframes 胶囊飞入左上，仓库页 Stars 特写，叠 +1,789",
+      "text": "排第四的是 fframes，这周涨了一千七百多颗星。它是用 Rust 写的视频框架，改完代码就能实时看预览。",
+      "subtitles": [
+        "排第四的是 fframes，",
+        "这周涨了一千七百多颗星。",
+        "它是用 Rust 写的视频框架，",
+        "改完代码就能实时看预览。"
+      ],
+      "path": "audio/2026-w51-github-weekly/21-fframes-rank.mp3",
+      "durationSec": 6.648,
+      "durationFrames": 200,
+      "startFrame": 4531,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "排第四的是 fframes，",
+          "startFrame": 4531,
+          "endFrame": 4574,
+          "startSec": 151.03333333333333,
+          "endSec": 152.45333333333335
+        },
+        {
+          "text": "这周涨了一千七百多颗星。",
+          "startFrame": 4574,
+          "endFrame": 4617,
+          "startSec": 152.45333333333335,
+          "endSec": 153.89335413333333
+        },
+        {
+          "text": "它是用 Rust 写的视频框架，",
+          "startFrame": 4617,
+          "endFrame": 4672,
+          "startSec": 153.89335413333333,
+          "endSec": 155.73337488333334
+        },
+        {
+          "text": "改完代码就能实时看预览。",
+          "startFrame": 4672,
+          "endFrame": 4731,
+          "startSec": 155.73337488333334,
+          "endSec": 157.68133333333333
+        }
+      ]
+    },
+    {
+      "id": "22-fframes-speed",
+      "chapter": "fframes",
+      "shape": "04",
+      "visual": "Rust 示例的单帧函数对应实时预览，标注 README 的渲染速度口径",
+      "text": "每一帧都由代码生成一棵 SVG 树来画画面。官方说它渲染视频时，比 Remotion 快三十多倍。",
+      "subtitles": [
+        "每一帧都由代码生成",
+        "一棵 SVG 树来画画面。",
+        "官方说它渲染视频时，",
+        "比 Remotion 快三十多倍。"
+      ],
+      "path": "audio/2026-w51-github-weekly/22-fframes-speed.mp3",
+      "durationSec": 6.288,
+      "durationFrames": 189,
+      "startFrame": 4731,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "每一帧都由代码生成",
+          "startFrame": 4731,
+          "endFrame": 4773,
+          "startSec": 157.7,
+          "endSec": 159.1
+        },
+        {
+          "text": "一棵 SVG 树来画画面。",
+          "startFrame": 4773,
+          "endFrame": 4820,
+          "startSec": 159.1,
+          "endSec": 160.68002085
+        },
+        {
+          "text": "官方说它渲染视频时，",
+          "startFrame": 4820,
+          "endFrame": 4871,
+          "startSec": 160.68002085,
+          "endSec": 162.360042
+        },
+        {
+          "text": "比 Remotion 快三十多倍。",
+          "startFrame": 4871,
+          "endFrame": 4920,
+          "startSec": 162.360042,
+          "endSec": 163.988
+        }
+      ]
+    },
+    {
+      "id": "23-fframes-gallery",
+      "chapter": "fframes",
+      "shape": "08",
+      "visual": "用官方示例缩略图滚览片头、动效、着色器与字幕，抽一段官方画面全屏播放",
+      "text": "仓库里有二十多个示例，片头动画和字幕动效都有。想看看它能做什么，可以先挑段片头看效果。",
+      "subtitles": [
+        "仓库里有二十多个示例，",
+        "片头动画和字幕动效都有。",
+        "想看看它能做什么，",
+        "可以先挑段片头看效果。"
+      ],
+      "path": "audio/2026-w51-github-weekly/23-fframes-gallery.mp3",
+      "durationSec": 7.008,
+      "durationFrames": 211,
+      "startFrame": 4920,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "仓库里有二十多个示例，",
+          "startFrame": 4920,
+          "endFrame": 4964,
+          "startSec": 164.0,
+          "endSec": 165.46
+        },
+        {
+          "text": "片头动画和字幕动效都有。",
+          "startFrame": 4964,
+          "endFrame": 5025,
+          "startSec": 165.46,
+          "endSec": 167.50002085
+        },
+        {
+          "text": "想看看它能做什么，",
+          "startFrame": 5025,
+          "endFrame": 5069,
+          "startSec": 167.50002085,
+          "endSec": 168.9800418
+        },
+        {
+          "text": "可以先挑段片头看效果。",
+          "startFrame": 5069,
+          "endFrame": 5131,
+          "startSec": 168.9800418,
+          "endSec": 171.008
+        }
+      ]
+    },
+    {
+      "id": "24-fframes-skill",
+      "chapter": "fframes",
+      "shape": "03",
+      "visual": "侧屏展示官方技能入口与助手改片头的工作区，主屏展示预览差异",
+      "text": "给编码助手装好官方技能，就能让它写代码做视频。比如先做一段片头，再看着实时预览调整节奏。",
+      "subtitles": [
+        "给编码助手装好官方技能，",
+        "就能让它写代码做视频。",
+        "比如先做一段片头，",
+        "再看着实时预览调整节奏。"
+      ],
+      "path": "audio/2026-w51-github-weekly/24-fframes-skill.mp3",
+      "durationSec": 7.512,
+      "durationFrames": 226,
+      "startFrame": 5131,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "给编码助手装好官方技能，",
+          "startFrame": 5131,
+          "endFrame": 5193,
+          "startSec": 171.03333333333333,
+          "endSec": 173.09333333333333
+        },
+        {
+          "text": "就能让它写代码做视频。",
+          "startFrame": 5193,
+          "endFrame": 5246,
+          "startSec": 173.09333333333333,
+          "endSec": 174.85335423333333
+        },
+        {
+          "text": "比如先做一段片头，",
+          "startFrame": 5246,
+          "endFrame": 5292,
+          "startSec": 174.85335423333333,
+          "endSec": 176.39337498333333
+        },
+        {
+          "text": "再看着实时预览调整节奏。",
+          "startFrame": 5292,
+          "endFrame": 5357,
+          "startSec": 176.39337498333333,
+          "endSec": 178.54533333333333
+        }
+      ]
+    },
+    {
+      "id": "25-recap",
+      "chapter": "outro",
+      "shape": "08",
+      "visual": "四张真实缩略卡按口播逐张扫亮，保留项目名与一句话定位",
+      "text": "Unsloth 本机调模型，Sellbird 跟进外联。LangBot 接进群聊，fframes 写代码出片。",
+      "subtitles": [
+        "Unsloth 本机调模型，",
+        "Sellbird 跟进外联。",
+        "LangBot 接进群聊，",
+        "fframes 写代码出片。"
+      ],
+      "path": "audio/2026-w51-github-weekly/25-recap.mp3",
+      "durationSec": 6.12,
+      "durationFrames": 184,
+      "startFrame": 5357,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "Unsloth 本机调模型，",
+          "startFrame": 5357,
+          "endFrame": 5402,
+          "startSec": 178.56666666666666,
+          "endSec": 180.06666666666666
+        },
+        {
+          "text": "Sellbird 跟进外联。",
+          "startFrame": 5402,
+          "endFrame": 5443,
+          "startSec": 180.06666666666666,
+          "endSec": 181.44668751666666
+        },
+        {
+          "text": "LangBot 接进群聊，",
+          "startFrame": 5443,
+          "endFrame": 5488,
+          "startSec": 181.44668751666666,
+          "endSec": 182.94670826666666
+        },
+        {
+          "text": "fframes 写代码出片。",
+          "startFrame": 5488,
+          "endFrame": 5541,
+          "startSec": 182.94670826666666,
+          "endSec": 184.68666666666667
+        }
+      ]
+    },
+    {
+      "id": "26-install-demo",
+      "chapter": "outro",
+      "shape": "05",
+      "visual": "终端逐字展示 `npx skills add https://fframes.studio`，实录选择助手与安装回执",
+      "text": "试做片头就看这行命令，它装的是 fframes 的技能。选好你平时用的助手，再让它做一段片头试试看。",
+      "subtitles": [
+        "试做片头就看这行命令，",
+        "它装的是 fframes 的技能。",
+        "选好你平时用的助手，",
+        "再让它做一段片头试试看。"
+      ],
+      "path": "audio/2026-w51-github-weekly/26-install-demo.mp3",
+      "durationSec": 7.704,
+      "durationFrames": 232,
+      "startFrame": 5541,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "试做片头就看这行命令，",
+          "startFrame": 5541,
+          "endFrame": 5600,
+          "startSec": 184.7,
+          "endSec": 186.68
+        },
+        {
+          "text": "它装的是 fframes 的技能。",
+          "startFrame": 5600,
+          "endFrame": 5661,
+          "startSec": 186.68,
+          "endSec": 188.700021
+        },
+        {
+          "text": "选好你平时用的助手，",
+          "startFrame": 5661,
+          "endFrame": 5711,
+          "startSec": 188.700021,
+          "endSec": 190.3800416
+        },
+        {
+          "text": "再让它做一段片头试试看。",
+          "startFrame": 5711,
+          "endFrame": 5773,
+          "startSec": 190.3800416,
+          "endSec": 192.404
+        }
+      ]
+    },
+    {
+      "id": "27-signoff",
+      "chapter": "outro",
+      "shape": "01",
+      "visual": "四枚项目贴纸缩拢，落版 GitHub 本周热榜 2026 W51",
+      "text": "这周的四个项目就看到这儿，仓库页面上能找到命令。我们下期接着看开源新项目。",
+      "subtitles": [
+        "这周的四个项目就看到这儿，",
+        "仓库页面上能找到命令。",
+        "我们下期接着看开源新项目。"
+      ],
+      "path": "audio/2026-w51-github-weekly/27-signoff.mp3",
+      "durationSec": 5.592,
+      "durationFrames": 168,
+      "startFrame": 5773,
+      "subtitleAlignment": "word-timestamps",
+      "subtitleTimeline": [
+        {
+          "text": "这周的四个项目就看到这儿，",
+          "startFrame": 5773,
+          "endFrame": 5824,
+          "startSec": 192.43333333333334,
+          "endSec": 194.13333333333333
+        },
+        {
+          "text": "仓库页面上能找到命令。",
+          "startFrame": 5824,
+          "endFrame": 5876,
+          "startSec": 194.13333333333333,
+          "endSec": 195.85335418333332
+        },
+        {
+          "text": "我们下期接着看开源新项目。",
+          "startFrame": 5876,
+          "endFrame": 5941,
+          "startSec": 195.85335418333332,
+          "endSec": 198.02533333333332
+        }
+      ]
+    }
+  ]
+}
