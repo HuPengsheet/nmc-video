@@ -1,6 +1,6 @@
 import { useCurrentFrame } from 'remotion';
 import { alpha, COLORS, FONT_STACK } from '../../theme';
-import { CHAPTERS, FEISHU_VIDEO_FRAMES, SHOTS } from './timeline';
+import { CHAPTERS, DECK_VIDEO_FRAMES, SHOTS } from './timeline';
 
 export function PersistentSpine() {
   const frame = useCurrentFrame();
@@ -21,7 +21,7 @@ export function PersistentSpine() {
       position: 'absolute', inset: '0 0 auto', height: 4, background: alpha(COLORS.ink, 0.22),
     }}>
       <div style={{
-        width: `${100 * frame / (FEISHU_VIDEO_FRAMES - 1)}%`, height: '100%', background: COLORS.accent,
+        width: `${100 * frame / (DECK_VIDEO_FRAMES - 1)}%`, height: '100%', background: COLORS.accent,
       }} />
     </div>
     <div style={{

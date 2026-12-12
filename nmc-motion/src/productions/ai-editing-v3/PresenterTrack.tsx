@@ -3,7 +3,7 @@ import { interpolateSharedRect, type SharedRect } from '../../lib/SharedElements
 import { VIDEO } from '../../lib/video';
 import { alpha } from '../../lib/color';
 import { COLORS } from '../../styles/tactile-canvas/theme';
-import { CAPTION_HEIGHT } from '../feishu-ai-editing/CaptionBand';
+import { CAPTION_HEIGHT } from '../ai-editing-deck/CaptionBand';
 import { MONITOR_INNER_RECT } from '../../templates/motion-desk/layout';
 import { presenterTransitions, shots, type PresenterPosition } from './timeline';
 

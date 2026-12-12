@@ -38,7 +38,7 @@ npm run check               # 一键执行：typecheck + lint:design + test:core
 npm run typecheck           # TypeScript 严格类型检查
 npm run lint:design         # 全 src 色值隔离 / 确定性红线 / 风格包与 manifest 唯一性 / 安全区校验
 npm run test:core           # 核心单元测试（alpha / getStyle / filterTemplates 多风格隔离）
-npm run eval:router         # 跑飞书 9 镜头路由命中率回归
+npm run eval:router         # 跑 AI 剪辑 9 镜头路由命中率回归
 npm run export:catalog      # 生成 AI 配片目录 out/catalog.json 与风格清单 out/styles.json
 ```
 

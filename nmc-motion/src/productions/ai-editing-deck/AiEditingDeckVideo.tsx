@@ -1,4 +1,4 @@
-import { Ch3BriefBackdrop, Ch3BriefOverlay } from '../ch3-brief-showcase/FeishuCh3Brief';
+import { Ch3BriefBackdrop, Ch3BriefOverlay } from '../ch3-brief-showcase/Ch3BriefScene';
 import { z } from 'zod';
 import type { ReactNode } from 'react';
 import { AbsoluteFill, Freeze, Html5Audio, interpolate, Sequence, useCurrentFrame } from 'remotion';
@@ -165,10 +165,10 @@ function GraphicScene({ graphic, shot }: { graphic: Graphic; shot: Shot }) {
     <AbsoluteFill style={{ background: COLORS.canvas }}>
       {graphic.overscan && (
         // Fit the template's extended camera rig to this shot's wider viewport.
-        <style>{'.feishu-graphic-overscan > div { display: contents; }'}</style>
+        <style>{'.ai-editing-deck-graphic-overscan > div { display: contents; }'}</style>
       )}
       <AbsoluteFill
-        className={graphic.overscan ? 'feishu-graphic-overscan' : undefined}
+        className={graphic.overscan ? 'ai-editing-deck-graphic-overscan' : undefined}
         style={{
           scale: graphic.scale ?? (graphic.overscan ? 0.77 : 0.92),
           translate: `${graphic.offsetX ?? 0}px -${graphic.lift ?? 22}px`,
@@ -218,7 +218,7 @@ function CameraOverlays({ shot }: { shot: Shot }) {
     case 'explainer-camera':
       return <Band chapter={4} mode="lower_third" title="生成形象的讲解动画" subtitle="流程 · 原理 · 对比" />;
     default:
-      throw new Error(`Missing Feishu scene for ${shot.id}`);
+      throw new Error(`Missing AI editing scene for ${shot.id}`);
   }
 }
 
@@ -261,10 +261,10 @@ const deck = SHOTS.map((shot, i) => {
   };
 });
 
-export const feishuAiEditingSchema = z.object({ useRealRecording: z.boolean().default(false) });
-export const feishuAiEditingDefaults = { useRealRecording: false };
+export const aiEditingDeckSchema = z.object({ useRealRecording: z.boolean().default(false) });
+export const aiEditingDeckDefaults = { useRealRecording: false };
 
-export function FeishuAiEditingVideo({ useRealRecording = false }: z.input<typeof feishuAiEditingSchema>) {
+export function AiEditingDeckVideo({ useRealRecording = false }: z.input<typeof aiEditingDeckSchema>) {
   return (
     <AbsoluteFill style={{ background: COLORS.canvas }}>
       <AbsoluteFill style={{ clipPath: `inset(0 0 ${CAPTION_HEIGHT}px 0)` }}>

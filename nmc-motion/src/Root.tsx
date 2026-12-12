@@ -6,11 +6,11 @@ import { FULL_VIDEO_FRAMES } from './productions/ai-editing-full/timeline';
 import { AiEditingV3 } from './productions/ai-editing-v3/AiEditingV3';
 import { RECORDING_FRAMES } from './productions/ai-editing-v3/timeline';
 import {
-  FeishuAiEditingVideo,
-  feishuAiEditingDefaults,
-  feishuAiEditingSchema,
-} from './productions/feishu-ai-editing/FeishuAiEditingVideo';
-import { FEISHU_VIDEO_FRAMES } from './productions/feishu-ai-editing/timeline';
+  AiEditingDeckVideo,
+  aiEditingDeckDefaults,
+  aiEditingDeckSchema,
+} from './productions/ai-editing-deck/AiEditingDeckVideo';
+import { DECK_VIDEO_FRAMES } from './productions/ai-editing-deck/timeline';
 import { resolveTemplateStyle, type CarrierId } from './lib/manifest';
 import { VIDEO } from './lib/video';
 import { TEMPLATE_REGISTRY } from './registry';
@@ -73,12 +73,12 @@ export const RemotionRoot = () => (
       <Composition id="Ch3BriefShowcase" component={Ch3BriefShowcase} {...VIDEO} durationInFrames={810} />
       <Composition id="AiEditingFullVideo" component={AiEditingFullVideo} {...VIDEO} durationInFrames={FULL_VIDEO_FRAMES} />
       <Composition
-        id="FeishuAiEditingVideo"
-        component={FeishuAiEditingVideo}
-        schema={feishuAiEditingSchema}
-        defaultProps={feishuAiEditingDefaults}
+        id="AiEditingDeckVideo"
+        component={AiEditingDeckVideo}
+        schema={aiEditingDeckSchema}
+        defaultProps={aiEditingDeckDefaults}
         {...VIDEO}
-        durationInFrames={FEISHU_VIDEO_FRAMES}
+        durationInFrames={DECK_VIDEO_FRAMES}
       />
     </Folder>
     {STYLE_LIST.map((style) => {
