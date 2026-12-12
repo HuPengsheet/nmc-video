@@ -6,12 +6,12 @@ const { renderFrames, selectComposition } = require('@remotion/renderer');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'out');
-const id = 'FeishuAiEditingVideo';
+const id = 'AiEditingDeckVideo';
 const inputProps = { useRealRecording: false };
 
 async function main() {
   fs.mkdirSync(output, { recursive: true });
-  const work = fs.mkdtempSync(path.join(output, '.feishu-'));
+  const work = fs.mkdtempSync(path.join(output, '.ai-editing-deck-'));
   try {
     const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts'), outDir: path.join(work, 'bundle') });
     const composition = await selectComposition({ id, serveUrl, inputProps });

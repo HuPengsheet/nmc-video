@@ -1,6 +1,6 @@
 import { OffthreadVideo, staticFile } from 'remotion';
 
-export const RECORDING = staticFile('feishu-ai-editing/recorded-aroll-1080p.mp4');
+export const RECORDING = staticFile('ai-editing-deck/recorded-aroll-1080p.mp4');
 
 export function RealTalkingHead({ startFrame }: { startFrame: number }) {
   return <OffthreadVideo src={RECORDING} muted startFrom={startFrame}

@@ -1,5 +1,5 @@
 import { VIDEO } from '../../lib/video';
-import captions from '../feishu-ai-editing/captions.json';
+import captions from '../ai-editing-deck/captions.json';
 
 export const RECORDING_FRAMES = 3803;
 export const cueFrame = (index: number) => Math.round(captions[index].startMs * VIDEO.fps / 1000);

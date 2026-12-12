@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { AbsoluteFill, Freeze, Html5Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { StyleProvider } from '../../styles/context';
 import { COLORS } from '../../styles/tactile-canvas/theme';
-import { CaptionBand } from '../feishu-ai-editing/CaptionBand';
+import { CaptionBand } from '../ai-editing-deck/CaptionBand';
 import { ChapterTitleBand } from '../../templates/chapter-title-band/ChapterTitleBand';
 import { chapterTitleBandSchema, type ChapterTitleBandProps } from '../../templates/chapter-title-band/schema';
 import { OverlayKeywordCard } from '../../templates/overlay-keyword-card/OverlayKeywordCard';

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { filterTemplates, type RouteQuery } from '../src/registry';
 
 const seed: { shots: { id: string; query: RouteQuery }[] } =
-  JSON.parse(readFileSync('eval/feishu-1130.seed.json', 'utf8'));
+  JSON.parse(readFileSync('eval/ai-editing-shots.seed.json', 'utf8'));
 
 let hits = 0;
 console.log('Shot'.padEnd(25), 'Matches');

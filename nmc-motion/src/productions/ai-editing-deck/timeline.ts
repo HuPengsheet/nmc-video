@@ -1,6 +1,6 @@
 import { computeDeckSchedule, type ShotTransition } from '../../lib/TransitionDeck';
 
-export const FEISHU_VIDEO_FRAMES = 3803;
+export const DECK_VIDEO_FRAMES = 3803;
 export const CHAPTER_TITLES = [
   '开场',
   '自动剪掉停顿和重复',
@@ -35,7 +35,7 @@ const edit = [
 ];
 
 export const SHOTS = edit.map((entry, index) => {
-  const nextCut = edit[index + 1]?.startFrame ?? FEISHU_VIDEO_FRAMES;
+  const nextCut = edit[index + 1]?.startFrame ?? DECK_VIDEO_FRAMES;
   return {
     ...entry,
     nextCut,
@@ -49,7 +49,7 @@ export const CHAPTERS = ['开场', '粗剪', '动效', '讲解动画', '收尾']
 }));
 
 const schedule = computeDeckSchedule(SHOTS);
-if (schedule.totalFrames !== FEISHU_VIDEO_FRAMES ||
+if (schedule.totalFrames !== DECK_VIDEO_FRAMES ||
     SHOTS.some(({ startFrame }, index) => startFrame !== schedule.startFrames[index])) {
-  throw new Error('Feishu deck must match the 3,803-frame recording.');
+  throw new Error('AI editing deck must match the 3,803-frame recording.');
 }

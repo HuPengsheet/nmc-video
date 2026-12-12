@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>用 AI 剪辑视频 · 分镜表</title><style>:root {
+  --ink: #1A1F2E;
+  --signal: #F14627;
+  --paper: #FFFFFF;
+  --line: #dce0e7;
+  --blue: #e2efff;
+  color: var(--ink);
+  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #EBECEF radial-gradient(#cdd0d7 .9px, transparent 1px) 0 0/16px 16px;
+}
+* { box-sizing: border-box }
+main { max-width: 1960px; margin: auto; padding: clamp(10px, 2vw, 36px) }
+header, section, .tools, dialog {
+  border-radius: 14px; border: 1px solid #ccd1da; background: var(--paper);
+  box-shadow: 0 3px 0 #d0d3db, 0 9px 22px #1a1f2e09;
+}
+header { padding: 18px 24px }
+.flex { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.grow { flex: 1 }
+.brand { letter-spacing: 2px; border-left: 5px solid var(--signal); padding-left: 12px }
+#status, #stats, #report { color: #505e72; font-size: 13px; font-variant-numeric: tabular-nums }
+#status { margin-left: 10px }
+#status.dirty, .flag, #notice, details { color: #ac321c }
+#stats, #drafts:not(:empty), #notice:not(:empty) { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 12px }
+button, select, input, textarea {
+  font: inherit; color: inherit; border: 1px solid var(--line); background: var(--paper);
+  border-radius: 7px; padding: 6px 9px; max-width: 100%;
+}
+button, select { cursor: pointer; font-size: 13px }
+button { font-weight: 550; box-shadow: 0 1px 1px #1a1f2e0e }
+button:disabled { cursor: default; opacity: .38 }
+button:enabled:hover, [data-action=save], [data-action=copy] { background: var(--ink); border-color: var(--ink); color: white }
+button:is([data-action=save],[data-action=copy]):hover { background: var(--signal); border-color: var(--signal) }
+textarea { width: 100%; resize: none; display: block; overflow: hidden; overflow-wrap: anywhere }
+textarea, header > input, .chapter input { border-color: transparent; background: transparent }
+textarea:hover, header > input:hover, .chapter input:hover { border-color: var(--line) }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px }
+header > input { width: 100%; font-size: clamp(23px, 2.2vw, 36px); font-weight: 750; margin: 12px 0 0 -9px }
+header textarea { margin: 0 0 10px -9px; color: #58647a }
+.meta { gap: 12px }
+.meta label { font-weight: 600 }
+.meta input, .meta select { font-weight: 450 }
+.tools { position: sticky; top: 6px; z-index: 1; margin: 18px 0 0; padding: 12px; font-size: 13px }
+.tools label { display: flex; align-items: center; white-space: nowrap }
+input[type=checkbox] { accent-color: var(--signal) }
+#report { margin: 12px 4px }
+details { padding: 8px 14px; background: #fff2eb; border-radius: 8px; max-height: 155px; overflow: auto }
+summary { cursor: pointer; font-weight: bold }
+section { overflow: hidden; margin-bottom: 24px }
+.chapter, h2 { padding: 12px 16px }
+.chapter b { color: var(--signal); font: bold 18px monospace }
+.chapter [data-key=title] { font-size: 18px; font-weight: bold; width: min(380px, 100%) }
+.chapter [data-key=range] { font-variant-numeric: tabular-nums }
+.scroll { overflow-x: auto }
+table { width: 100%; min-width: 1440px; table-layout: fixed; border-collapse: collapse }
+th { background: var(--ink); color: white; font-size: 13px; text-align: left; padding: 10px 12px }
+th:nth-child(1) { width: 6% }
+th:nth-child(2) { width: 10% }
+th:nth-child(3) { width: 16% }
+th:nth-child(4) { width: 19% }
+th:nth-child(5) { width: 10% }
+th:nth-child(6) { width: 15% }
+th:nth-child(7) { width: 15% }
+td { padding: 6px; vertical-align: top; border: 1px solid var(--line); overflow-wrap: anywhere; white-space: pre-wrap }
+td[colspan] { background: var(--blue); padding: 10px 16px; white-space: normal }
+td[colspan] b { color: #274d78; margin-right: 16px }
+td[colspan] p { white-space: pre-wrap }
+td[colspan] textarea { margin-top: 6px; background: #ffffff9c }
+td strong { display: inline-block; margin: 0; font: bold 15px/1.6 monospace }
+.pick-wrap { display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 6px; cursor: pointer }
+tr.picked td { background: #eef6ff }
+tr.picked td:first-child { box-shadow: inset 4px 0 #2b6cb0 }
+[data-action=merge]:enabled { background: #274d78; border-color: #274d78; color: white }
+[data-action=merge]:enabled:hover { background: var(--signal); border-color: var(--signal) }
+.moves { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px }
+.moves button { padding: 2px 6px; font-size: 12px }
+[data-action=remove]:enabled:hover { background: var(--signal) }
+tr[data-number] td { white-space: normal }
+[data-key=timestamp], [data-key=assets], [data-key=video] { font: 12px/1.7 ui-monospace, monospace; padding-inline: 4px }
+[data-key=notes]:not(:placeholder-shown) { background: #fff2ce }
+.warn td:first-child { box-shadow: inset 4px 0 var(--signal) }
+.warn td:nth-child(2) { background: #fff2eb }
+.flag { display: block }
+section > button { margin: 12px 16px }
+video { width: 100%; background: #111520; border-radius: 8px; display: block; margin: 6px 0 }
+.tpl-card { margin-top: 8px; padding: 8px; border-radius: 9px; border: 1px solid #d5dbe6; background: #f6f8fc }
+.tpl-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; font-size: 12px }
+.tpl-tag { background: #eae7ff; color: #4e3791; font-weight: 700; padding: 1px 7px; border-radius: 999px }
+.tpl-head code { font-family: ui-monospace, monospace; font-size: 11px; color: #505e72 }
+.tpl-head button { padding: 2px 7px; font-size: 11px }
+.tpl-poster { width: 100%; border-radius: 7px; display: block; border: 1px solid var(--line) }
+.tpl-fallback { font-size: 12px; color: #505e72; line-height: 1.5 }
+.tpl-fallback small { display: block; margin-top: 4px; color: #7b8799; font-family: ui-monospace, monospace; font-size: 11px }
+.asset-cell.dropping { background: #eef6ff; outline: 2px dashed #2b6cb0; outline-offset: -3px }
+.asset-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px }
+.asset-bar button { padding: 3px 8px; font-size: 12px }
+.drop-hint { font-size: 11px; color: #6c798e }
+.asset-list { display: flex; flex-direction: column; gap: 8px }
+.asset-item { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #f9fafc }
+.asset-item img { width: 100%; max-height: 130px; object-fit: cover; display: block }
+.asset-item video { margin: 0; border-radius: 0 }
+.asset-item audio { width: 100%; display: block; padding: 4px }
+.asset-file { padding: 8px; font: 12px ui-monospace, monospace; color: #3f4b5e }
+.asset-item figcaption { display: flex; align-items: center; gap: 4px; padding: 4px 6px; font-size: 11px; color: #505e72; border-top: 1px solid var(--line) }
+.asset-item figcaption span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.asset-item figcaption button { padding: 1px 6px; font-size: 11px }
+dialog { width: min(94vw, 1200px); padding: 16px; color: var(--ink) }
+dialog video, dialog .lightbox-img { max-height: 75vh }
+dialog .lightbox-img { display: block; max-width: 100%; margin: 10px auto 0; border-radius: 8px }
+dialog::backdrop { background: #101420cd }
+@media(max-width: 900px) {
+  .tools { position: static }
+  header { padding: 12px }
+  .meta label { width: 100% }
+}
+</style></head>
+<body><main><header><h1>用 AI 剪辑视频</h1><p>一段口播的粗剪实演。第 3 镜可播放，其他镜头待渲染。</p>
+全文风格：tactile-canvas<br>当前进度：第 4 步 · 成片与修改（首轮审片）</header>
+<section><h2>一、开场 · 00:00–00:12</h2><div class="scroll"><table class="storyboard-table">
+<thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
+<tbody><tr><td colspan="8"><b>本章总体意见（一、开场 · 00:00–00:12）</b><p>开头先让观众听到卡壳，再亮出时间线。</p></td></tr>
+<tr><td>1</td><td>00:00–00:05</td><td>这句话我说了三遍，你听，第三遍才说顺。</td><td>[模板] OverlayKeywordCard · 重音落在「三遍」</td><td>口播原声</td><td></td><td></td><td>保留第一处停顿。</td></tr>
+<tr><td>2</td><td>00:05–00:12</td><td>过去我得把三段波形都听一遍，再一刀一刀剪掉前两遍。</td><td>[模板] MotionDesk · 时间线放大，人物缩到右下</td><td>剪辑台录屏、波形</td><td><img src="assets/timeline-screen.jpg?v=1" alt="assets/timeline-screen.jpg"></td><td></td><td></td></tr>
+</tbody></table></div></section>
+<section><h2>二、用文字剪口播 · 00:12–00:31</h2><div class="scroll"><table class="storyboard-table">
+<thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
+<tbody><tr><td colspan="8"><b>本章总体意见（二、用文字剪口播 · 00:12–00:31）</b><p>让转写文字和波形上下对齐，方便看清删掉了哪一句。</p></td></tr>
+<tr><td>3</td><td>00:12–00:18.633</td><td>现在我让 AI 先转写，删去重复的句子，最后自己逐段复听。</td><td>[模板] StepFlow · 语音转写 → 删去重复 → 逐段复听</td><td>无</td><td></td><td><video controls muted preload="metadata" src="clips/step-flow.mp4?v=1"></video></td><td>第二步点亮时对齐「删去」。</td></tr>
+<tr><td>4</td><td>00:18.633–00:25</td><td>选中前两句，下面两段波形也跟着亮了，按删除，听听效果。</td><td>[模板] MotionDesk · 选区跟随文本，画面停在切点</td><td>删句操作录屏</td><td><img src="assets/desk-recording-frame.jpg?v=1" alt="assets/desk-recording-frame.jpg"></td><td></td><td></td></tr>
+<tr><td>5</td><td>00:25–00:31</td><td>如果连吸气声也剪掉，下一句就会抢进来。这里得留一点空。</td><td>[模板] OverlayKeywordCard · 标出「留一点空」</td><td>两版音轨</td><td></td><td></td><td></td></tr>
+</tbody></table></div></section>
+<section><h2>三、收尾 · 00:31–00:43</h2><div class="scroll"><table class="storyboard-table">
+<thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
+<tbody><tr><td colspan="8"><b>本章总体意见（三、收尾 · 00:31–00:43）</b><p></p></td></tr>
+<tr><td>6</td><td>00:31–00:38</td><td>这两版只差半秒。左边连着说，右边能听出话题已经换了。</td><td>[模板] Comparison · 左右波形对照，标注半秒停顿</td><td>对照音轨</td><td></td><td></td><td>补右侧波形的刻度。</td></tr>
+<tr><td>7</td><td>00:38–00:43</td><td>你也可以挑一段重录过的口播，试着只看文字剪一遍。</td><td>[模板] ChapterTitleBand · 结尾浮出「试剪一段」</td><td>正面口播</td><td></td><td></td><td></td></tr>
+</tbody></table></div></section></main>
+<script type="application/json" id="storyboard-data">{
+  "schemaVersion": 1,
+  "revision": 1,
+  "projectId": "ai-editing-demo",
+  "updatedAt": "2026-12-12T08:47:00.000Z",
+  "title": "用 AI 剪辑视频",
+  "summary": "一段口播的粗剪实演。第 3 镜可播放，其他镜头待渲染。",
+  "style": "tactile-canvas",
+  "stageNote": "首轮审片",
+  "stage": 4,
+  "chapters": [
+    {
+      "title": "一、开场",
+      "range": "00:00–00:12",
+      "opinion": "开头先让观众听到卡壳，再亮出时间线。",
+      "rows": [
+        {
+          "number": 1,
+          "timestamp": "00:00–00:05",
+          "content": "这句话我说了三遍，你听，第三遍才说顺。",
+          "description": "[模板] OverlayKeywordCard · 重音落在「三遍」",
+          "materials": "口播原声",
+          "assets": "",
+          "video": "",
+          "notes": "保留第一处停顿。"
+        },
+        {
+          "number": 2,
+          "timestamp": "00:05–00:12",
+          "content": "过去我得把三段波形都听一遍，再一刀一刀剪掉前两遍。",
+          "description": "[模板] MotionDesk · 时间线放大，人物缩到右下",
+          "materials": "剪辑台录屏、波形",
+          "assets": "assets/timeline-screen.jpg",
+          "video": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "title": "二、用文字剪口播",
+      "range": "00:12–00:31",
+      "opinion": "让转写文字和波形上下对齐，方便看清删掉了哪一句。",
+      "rows": [
+        {
+          "number": 3,
+          "timestamp": "00:12–00:18.633",
+          "content": "现在我让 AI 先转写，删去重复的句子，最后自己逐段复听。",
+          "description": "[模板] StepFlow · 语音转写 → 删去重复 → 逐段复听",
+          "materials": "无",
+          "assets": "",
+          "video": "clips/step-flow.mp4",
+          "notes": "第二步点亮时对齐「删去」。"
+        },
+        {
+          "number": 4,
+          "timestamp": "00:18.633–00:25",
+          "content": "选中前两句，下面两段波形也跟着亮了，按删除，听听效果。",
+          "description": "[模板] MotionDesk · 选区跟随文本，画面停在切点",
+          "materials": "删句操作录屏",
+          "assets": "assets/desk-recording-frame.jpg",
+          "video": "",
+          "notes": ""
+        },
+        {
+          "number": 5,
+          "timestamp": "00:25–00:31",
+          "content": "如果连吸气声也剪掉，下一句就会抢进来。这里得留一点空。",
+          "description": "[模板] OverlayKeywordCard · 标出「留一点空」",
+          "materials": "两版音轨",
+          "assets": "",
+          "video": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "title": "三、收尾",
+      "range": "00:31–00:43",
+      "opinion": "",
+      "rows": [
+        {
+          "number": 6,
+          "timestamp": "00:31–00:38",
+          "content": "这两版只差半秒。左边连着说，右边能听出话题已经换了。",
+          "description": "[模板] Comparison · 左右波形对照，标注半秒停顿",
+          "materials": "对照音轨",
+          "assets": "",
+          "video": "",
+          "notes": "补右侧波形的刻度。"
+        },
+        {
+          "number": 7,
+          "timestamp": "00:38–00:43",
+          "content": "你也可以挑一段重录过的口播，试着只看文字剪一遍。",
+          "description": "[模板] ChapterTitleBand · 结尾浮出「试剪一段」",
+          "materials": "正面口播",
+          "assets": "",
+          "video": "",
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="editor">'use strict';
+const model = (function createModel() {
+  const columns = ['序号', '时间戳', '内容', '画面描述', '需要什么素材', '素材', '渲染后的视频', '备注'];
+  const stages = ['内容', '画面与素材', '口播', '成片与修改'];
+  const fields = ['timestamp', 'content', 'description', 'materials', 'assets', 'video', 'notes'];
+
+  function record(obj, name) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw Error(name + ' 必须是对象');
+    return obj;
+  }
+  function strings(obj, names) {
+    return Object.fromEntries(names.map(key => {
+      const value = obj[key] === undefined ? '' : obj[key];
+      if (typeof value !== 'string') throw Error(key + ' 必须是字符串');
+      return [key, value];
+    }));
+  }
+  function row(input = {}, number = 1) {
+    return { number, ...strings(record(input, '分镜'), fields) };
+  }
+  function renumber(data) {
+    data.chapters.flatMap(c => c.rows).forEach((r, i) => { r.number = i + 1; });
+    return data;
+  }
+  function normalize(input) {
+    record(input, '分镜表');
+    const { schemaVersion = 1, revision = 0, stage = 1, chapters } = input;
+    if (schemaVersion !== 1 || !Number.isSafeInteger(revision) || revision < 0 ||
+        !Number.isInteger(stage) || !stages[stage - 1] || !Array.isArray(chapters)) {
+      throw Error('请检查 schemaVersion、revision、stage 和 chapters');
+    }
+    const meta = strings({ style: 'tactile-canvas', ...input },
+      ['projectId', 'updatedAt', 'title', 'summary', 'style', 'stageNote']);
+    if (meta.updatedAt && !Number.isFinite(Date.parse(meta.updatedAt))) throw Error('updatedAt 日期无效');
+    return renumber({
+      schemaVersion, revision, ...meta, stage,
+      chapters: chapters.map(c => {
+        if (!Array.isArray(record(c, '章节').rows)) throw Error('章节缺少 rows');
+        return { ...strings(c, ['title', 'range', 'opinion']), rows: c.rows.map(r => row(r)) };
+      }),
+    });
+  }
+  // Full snapshots must not silently turn missing human fields into empty strings.
+  // Partial inputs (init, new rows) go through normalize instead.
+  function snapshot(raw) {
+    if (raw?.schemaVersion !== 1 || raw.revision === undefined || raw.stage === undefined ||
+        ['title', 'updatedAt', 'summary', 'style', 'stageNote'].some(k => typeof raw[k] !== 'string')) {
+      throw Error('分镜表元信息不完整或版本不支持');
+    }
+    const data = normalize(raw);
+    for (const c of raw.chapters) {
+      if (['title', 'range', 'opinion'].some(k => typeof c[k] !== 'string')) {
+        throw Error('章节信息不完整');
+      }
+      if (c.rows.some(r => fields.some(k => typeof r[k] !== 'string'))) {
+        throw Error('分镜字段不完整');
+      }
+    }
+    return data;
+  }
+  const parse = json => snapshot(JSON.parse(json));
+  // Integer milliseconds keep adjacent fractional word boundaries exact.
+  function interval(value) {
+    const m = value.trim().match(/^(\d{2,}):([0-5]\d(?:\.\d{1,3})?)\s*[-–—~至]\s*(\d{2,}):([0-5]\d(?:\.\d{1,3})?)$/);
+    if (!m) return null;
+    const ms = i => Number(m[i]) * 60000 + Math.round(Number(m[i+1]) * 1000);
+    return [ms(1), ms(3)];
+  }
+  function clock(ms) {
+    const pad = n => String(n).padStart(2, '0');
+    return pad(Math.floor(ms/60000)) + ':' + pad(Math.floor(ms/1000)%60) +
+      (ms%1000 ? '.' + String(ms%1000).padStart(3, '0') : '');
+  }
+  function validPath(path) {
+    return !/[:\\?#\x00-\x1f]/.test(path) && path === path.trim() &&
+      path.split('/').every(p => p && p !== '..' && p !== '.');
+  }
+  function assetList(value) {
+    return String(value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  }
+  function mediaKind(path) {
+    const ext = path.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1] || '';
+    if (['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(ext)) return 'image';
+    if (['mp4', 'm4v', 'webm', 'mov'].includes(ext)) return 'video';
+    if (['mp3', 'wav', 'm4a', 'ogg'].includes(ext)) return 'audio';
+    return 'file';
+  }
+  function detectTemplate(description, templates = []) {
+    const text = String(description || '');
+    if (!text.trim() || !templates.length) return null;
+    const byId = new Map(templates.map(t => [t.id, t]));
+    const explicit = text.match(/\[模板\]\s*([A-Za-z][A-Za-z0-9_-]*)/);
+    if (explicit && byId.has(explicit[1])) return byId.get(explicit[1]);
+    const sorted = templates.slice().sort((a, b) => b.id.length - a.id.length);
+    for (const t of sorted) {
+      if (new RegExp('(^|[^A-Za-z0-9_])' + t.id + '([^A-Za-z0-9_]|$)').test(text)) return t;
+    }
+    return null;
+  }
+  function validate(input, styles) {
+    const errors = [], warnings = [];
+    const error = (message, rows = []) => errors.push({ message, rows });
+    const warn = (message, rows = []) => warnings.push({ message, rows });
+    let data;
+    try { data = normalize(input); }
+    catch (e) { error(e.message); return { errors, warnings, duration: 0 }; }
+    if (!styles.includes(data.style)) warn('未注册风格 ' + data.style);
+    let previous, duration = 0;
+    for (const r of data.chapters.flatMap(c => c.rows)) {
+      const n = r.number;
+      if (assetList(r.assets).some(p => !validPath(p))) error('素材须为项目内相对路径', [n]);
+      if (r.video && !validPath(r.video)) error('视频须为项目内相对路径', [n]);
+      const span = interval(r.timestamp);
+      if (!span) {
+        if (r.timestamp) error('时间戳格式应为 00:00–00:06', [n]);
+        else if (data.stage >= 3) error('待对齐时间戳', [n]);
+        previous = undefined;
+        continue;
+      }
+      const [start, end] = span;
+      if (n === 1 && start !== 0) error('首行未从 00:00 开始', [1]);
+      if (previous !== undefined && start !== previous) {
+        error(start > previous ? '时间戳断档' : '时间戳重叠', [n - 1, n]);
+      }
+      previous = end;
+      if (start >= end) { error('起止倒置或时长为零', [n]); continue; }
+      if (end - start > 12000) warn('单镜超过 12 秒', [n]);
+      duration = Math.max(duration, end);
+    }
+    return { errors, warnings, duration };
+  }
+  function stageLabel(data) {
+    return '第 ' + data.stage + ' 步 · ' + stages[data.stage-1] +
+      (data.stageNote ? '（' + data.stageNote + '）' : '');
+  }
+  function filterChapter(chapter, { query = '', todo, video, issues }) {
+    const term = query.trim().toLowerCase();
+    const matches = value => String(value).toLowerCase().includes(term);
+    const chapterMatch = [chapter.title, chapter.range, chapter.opinion].some(matches);
+    // A chapter can have its own outstanding work even if none of its rows do.
+    const showHeader = chapterMatch && !video && !issues && (!todo || !!chapter.opinion.trim());
+    function showRow(r, flagged) {
+      if ((todo && !r.notes.trim()) || (video && !r.video) || (issues && !flagged)) return false;
+      return chapterMatch || matches(r.number) || fields.some(key => matches(r[key]));
+    }
+    return { showHeader, showRow };
+  }
+  function splitPoint(content, cursor) {
+    const at = cursor > 0 && cursor < content.length ? cursor :
+      content.match(/^[^。！？]*[。！？]+/)?.[0].length;
+    if (!at || at >= content.length || !content.slice(0, at).trim() || !content.slice(at).trim()) return null;
+    return at;
+  }
+  function joinContent(parts) {
+    return parts.map(s => s.trim()).filter(Boolean).reduce((acc, part) => {
+      if (!acc) return part;
+      const glue = /[A-Za-z0-9]$/.test(acc) && /^[A-Za-z0-9]/.test(part) ? ' ' : '';
+      return acc + glue + part;
+    }, '');
+  }
+  function mergeRows(list) {
+    if (!Array.isArray(list) || list.length < 2) throw Error('至少选择 2 行才能合并');
+    const unique = key => [...new Set(list.map(r => r[key].trim()).filter(Boolean))];
+    let timestamp = '';
+    const spans = list.map(r => r.timestamp.trim() ? interval(r.timestamp) : null);
+    if (spans.every(Boolean)) {
+      const contiguous = spans.every(([s, e], i) => s < e && (i === 0 || s === spans[i - 1][1]));
+      if (contiguous) timestamp = clock(spans[0][0]) + '–' + clock(spans[spans.length - 1][1]);
+    }
+    const distinctVideos = unique('video');
+    const mergedAssets = [...new Set(list.flatMap(r => assetList(r.assets)))];
+    return {
+      row: row({
+        timestamp,
+        content: joinContent(list.map(r => r.content)),
+        description: unique('description').join('\n'),
+        materials: unique('materials').join('\n'),
+        assets: mergedAssets.join('\n'),
+        video: distinctVideos.length === 1 ? distinctVideos[0] : '',
+        notes: unique('notes').join('\n'),
+      }, list[0].number),
+      videoConflict: distinctVideos.length > 1,
+      timestampCleared: list.some(r => r.timestamp.trim()) && !timestamp,
+    };
+  }
+  return { columns, stages, fields, row, renumber, normalize, snapshot, parse, interval, clock,
+    validPath, assetList, mediaKind, detectTemplate, validate, stageLabel, filterChapter, splitPoint, mergeRows };
+})();
+(function startEditor(model, view, styles, templates = []) {
+  const { escape: esc, media } = view;
+  const $ = selector => document.querySelector(selector);
+  const main = $('main');
+  const online = location.protocol !== 'file:';
+  let data = model.parse($('#storyboard-data').textContent);
+  let dirty = false, saving = false, fileHandle, lastPicked = null;
+  const selected = new Set();
+  const rows = () => data.chapters.flatMap(c => c.rows);
+  const draftPrefix = 'storyboard:' + (data.projectId || location.pathname) + ':';
+  const draftKey = draftPrefix + crypto.getRandomValues(new Uint32Array(4)).join('-');
+  const options = (items, value) => items.map(t =>
+    `<option ${t === value ? 'selected' : ''}>${esc(t)}</option>`).join('');
+  const button = (action, label, disabled = false) =>
+    `<button data-action="${action}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+  const input = (key, value, label) =>
+    `<input data-key="${key}" aria-label="${label}" placeholder="${label}" value="${esc(value)}">`;
+  const area = (key, value, label, placeholder = '') =>
+    `<textarea rows="1" data-key="${key}" aria-label="${label}" placeholder="${placeholder}">${esc(value)}</textarea>`;
+  const chapterLabel = c => '本章总体意见（' + c.title + ' · ' + (c.range || '待对齐') + '）';
+  const tplUrl = (id, ext) => (online ? '/api/template-preview/' : 'previews/') + encodeURIComponent(id) + '.' + ext;
+
+  function templatePreview(r) {
+    const tpl = model.detectTemplate(r.description, templates);
+    if (!tpl) return '';
+    return `<div class="tpl-card" data-tpl="${esc(tpl.id)}">
+      <div class="tpl-head"><span class="tpl-tag">模板 · ${esc(tpl.zhName)}</span><code>${esc(tpl.id)}</code><span class="grow"></span>${button('zoomTemplate', '放大')}</div>
+      <video controls muted loop playsinline preload="metadata" poster="${tplUrl(tpl.id, 'jpg')}" src="${tplUrl(tpl.id, 'mp4')}"></video>
+      <img class="tpl-poster" hidden src="${tplUrl(tpl.id, 'jpg')}" alt="${esc(tpl.zhName)}">
+      <div class="tpl-fallback" hidden><div>${esc(tpl.desc)}</div><small>运行 npm run motion:preview 生成模板动效预览</small></div>
+    </div>`;
+  }
+  function bindTemplatePreviews(scope = main) {
+    for (const card of scope.querySelectorAll('.tpl-card')) {
+      const video = card.querySelector('video');
+      const poster = card.querySelector('.tpl-poster');
+      const fallback = card.querySelector('.tpl-fallback');
+      const zoomBtn = card.querySelector('[data-action=zoomTemplate]');
+      const showFallback = () => { video.hidden = true; poster.hidden = true; fallback.hidden = false; if (zoomBtn) zoomBtn.hidden = true; };
+      const showPoster = () => {
+        video.hidden = true;
+        if (poster.complete && poster.naturalWidth === 0) showFallback();
+        else poster.hidden = false;
+      };
+      video.addEventListener('error', showPoster, { once: true });
+      poster.addEventListener('error', () => { if (!poster.hidden) showFallback(); }, { once: true });
+    }
+  }
+  function assetPreviews(r) {
+    const items = model.assetList(r.assets);
+    if (!items.length) return '';
+    return items.map(p => {
+      if (!model.validPath(p)) return '';
+      const src = media(p, data.revision);
+      const kind = model.mediaKind(p);
+      const name = esc(p.split('/').pop());
+      let body = `<div class="asset-file">${name}</div>`;
+      if (kind === 'image') body = `<img src="${src}" alt="${esc(p)}" loading="lazy">`;
+      else if (kind === 'video') body = `<video controls muted preload="metadata" src="${src}"></video>`;
+      else if (kind === 'audio') body = `<audio controls preload="metadata" src="${src}"></audio>`;
+      const zoomBtn = kind === 'image' || kind === 'video' ? button('zoomAsset', '放大') : '';
+      return `<figure class="asset-item" data-path="${esc(p)}" data-kind="${kind}">${body}
+        <figcaption><span title="${esc(p)}">${name}</span>${zoomBtn}${button('removeAsset', '×')}</figcaption></figure>`;
+    }).join('');
+  }
+  function preview(r) {
+    if (!model.validPath(r.video)) return '';
+    return `<video controls muted preload="metadata" src="${media(r.video, data.revision)}"></video>
+      <div class="flex">${button('zoom', '放大预览')}${button('clearVideo', '清除')}</div>`;
+  }
+  function shot(r, last) {
+    const picked = selected.has(r.number);
+    return `<tr data-number="${r.number}" class="${picked ? 'picked' : ''}">
+      <td><label class="pick-wrap"><input type="checkbox" class="pick" data-pick="${r.number}" aria-label="勾选第 ${r.number} 行" ${picked ? 'checked' : ''}><strong>${String(r.number).padStart(2, '0')}</strong></label>
+        <div class="moves">${button('up', '↑', r.number === 1)}${button('down', '↓', r.number === last)}
+          ${button('insert', '＋行')}${button('split', '拆行')}${button('remove', '删除')}</div></td>
+      <td>${area('timestamp', r.timestamp, '时间戳', '00:00–00:06')}<small class="flag"></small></td>
+      <td>${area('content', r.content, '内容', '写下这一镜的口播…')}</td>
+      <td>${area('description', r.description, '画面描述', '画面形态、[模板] TemplateId 与参数')}<div class="tpl-slot">${templatePreview(r)}</div></td>
+      <td>${area('materials', r.materials, '需要什么素材', '需要准备的截图、录屏、音频…')}</td>
+      <td class="asset-cell">${area('assets', r.assets, '素材路径', 'assets/screen.png（每行一个）')}${online ? `<div class="asset-bar">${button('uploadAsset', '＋ 添加素材')}<span class="drop-hint">支持拖入图片/视频</span></div>` : ''}<div class="asset-list">${assetPreviews(r)}</div></td>
+      <td>${area('video', r.video, '视频路径', 'clips/01.mp4')}<div class="player">${preview(r)}</div></td>
+      <td>${area('notes', r.notes, '备注', '待办')}</td></tr>`;
+  }
+  function drawTables() {
+    const total = rows().length;
+    $('#chapters').innerHTML = data.chapters.map((c, i) =>
+      `<section data-index="${i}">
+        <div class="chapter flex"><b>${String(i+1).padStart(2,'0')}</b>
+          ${input('title', c.title, '章名')}${input('range', c.range, '章节时间范围')}
+          <span class="grow"></span>${button('earlier','上移章', !i)}${button('later','下移章', i === data.chapters.length-1)}
+          ${button('drop','删除空章', c.rows.length !== 0)}</div>
+        <div class="scroll">\x3ctable class="storyboard-table">
+          <thead><tr>${model.columns.map(x => '\x3cth scope="col">' + x + '</th>').join('')}</tr></thead>
+          <tbody><tr>\x3ctd colspan="${model.columns.length}"><b class="opinion-label">${esc(chapterLabel(c))}</b>
+          ${button('clearOpinion','清空意见内容（保留此行）')}
+          ${area('opinion', c.opinion, '本章总体意见', '写下本章的节奏、结构或修改建议…')}</td></tr>
+          ${c.rows.map(r => shot(r, total)).join('')}</tbody></table></div>
+        ${button('append','＋ 添加分镜')}</section>`).join('');
+    refresh();
+    bindTemplatePreviews($('#chapters'));
+    resizeAll();
+  }
+  function render() {
+    main.innerHTML = `<header>
+      <div class="flex"><b class="brand">NMC &nbsp; / &nbsp; 分镜表</b>
+        <span id="status" role="status"></span><span class="grow"></span>
+        ${button('export','导出 JSON')}${button('download','下载更新后的 HTML')}
+        ${online || window.showOpenFilePicker ? button('save', online ? '保存修改' : '选择原文件保存') : ''}</div>
+      ${input('title', data.title, '视频标题')}
+      ${area('summary', data.summary, '全片说明', '全片说明')}
+      <div class="flex meta"><label>全文风格：<input data-key="style" list="styles" value="${esc(data.style)}">
+        <datalist id="styles">${options(styles)}</datalist></label>
+        <label>当前进度：<select data-key="stage">${model.stages.map((s,i) =>
+          `<option value="${i+1}" ${data.stage === i+1 ? 'selected' : ''}>第 ${i+1} 步 · ${s}</option>`).join('')}</select></label>
+        ${input('stageNote', data.stageNote, '进度括注')}</div>
+      <div id="stats"></div><div id="notice" role="alert"></div><div id="drafts"></div>
+    </header>
+    <div class="tools flex">
+      <input id="search" type="search" aria-label="全文搜索" placeholder="搜索全文…">
+      <label><input type="checkbox" id="todo">仅看有备注/待办</label>
+      <label><input type="checkbox" id="video">仅看有视频</label>
+      <label><input type="checkbox" id="issues">仅看规则告警</label>
+      ${button('reset','重置')}${button('merge','合并所选', true)}${button('clearPick','取消勾选', true)}<span class="grow"></span>${button('copy','复制审片意见给 AI')}
+      ${button('new','＋ 新增章节')}
+    </div>
+    <div id="report"></div><p id="empty" hidden>没有匹配的分镜，可重置筛选或新增章节。</p>
+    <div id="chapters"></div>
+    <dialog><div class="flex"><b id="caption"></b><span class="grow"></span>
+      ${button('prev','↑ 上一镜')}${button('next','↓ 下一镜')}
+      <select id="speed" aria-label="播放速度"><option>0.5×</option><option selected>1.0×</option><option>1.5×</option></select>
+      ${button('close','关闭 Esc')}</div><video controls muted></video><img class="lightbox-img" hidden alt=""></dialog>`;
+    drawTables();
+    listDrafts();
+  }
+
+  function resize(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 3 + 'px';
+  }
+  function resizeAll() {
+    main.querySelectorAll('textarea').forEach(el => { if (el.offsetWidth) resize(el); });
+  }
+  function status() {
+    $('#status').textContent = (online ? '本地服务' : '离线') + ' · revision ' + data.revision +
+      ' · ' + (saving ? '保存中…' : dirty ? '有未保存修改' : '已保存');
+    $('#status').classList.toggle('dirty', dirty);
+  }
+  function notice(message) { $('#notice').textContent = message; }
+  function changed() {
+    dirty = true;
+    try { localStorage.setItem(draftKey, JSON.stringify(data)); }
+    catch { notice('本地草稿不可用，请及时保存或下载。'); }
+    status();
+  }
+  function refresh() {
+    const all = rows();
+    const { errors, warnings, duration } = model.validate(data, styles);
+    const issues = [...errors, ...warnings];
+    status();
+    $('#stats').textContent = [data.chapters.length + ' 章', all.length + ' 镜', model.clock(duration),
+      all.filter(r => r.notes.trim()).length + ' 条备注',
+      data.chapters.filter(c => c.opinion.trim()).length + ' 条总体意见'].join('　 /　 ');
+    $('#report').innerHTML = issues.length
+      ? `<details open><summary>${errors.length} 个错误 · ${warnings.length} 个提醒</summary>${issues.map(item =>
+        '<div>' + (item.rows.length ? '第 ' + item.rows.join('、') + ' 行 · ' : '') + esc(item.message) + '</div>').join('')}</details>`
+      : '✓ 当前无规则告警';
+    const filters = {
+      query: $('#search').value, todo: $('#todo').checked,
+      video: $('#video').checked, issues: $('#issues').checked,
+    };
+    for (const section of main.querySelectorAll('section')) {
+      const c = data.chapters[section.dataset.index];
+      section.querySelector('.opinion-label').textContent = chapterLabel(c);
+      const { showHeader, showRow } = model.filterChapter(c, filters);
+      let visible = showHeader;
+      for (const tr of section.querySelectorAll('[data-number]')) {
+        const r = all[tr.dataset.number - 1];
+        const flags = issues.filter(item => item.rows.includes(r.number));
+        tr.classList.toggle('warn', flags.length > 0);
+        tr.querySelector('.flag').textContent = flags.map(item => item.message).join(' · ');
+        tr.hidden = !showRow(r, flags.length > 0) && !tr.contains(document.activeElement);
+        if (!tr.hidden) visible = true;
+      }
+      section.hidden = !visible && !section.contains(document.activeElement);
+    }
+    $('#empty').hidden = !!$('#chapters section:not([hidden])');
+    syncSelection();
+  }
+  function syncSelection() {
+    const valid = new Set(rows().map(r => r.number));
+    for (const n of [...selected]) if (!valid.has(n)) selected.delete(n);
+    const mergeBtn = $('[data-action=merge]');
+    const clearBtn = $('[data-action=clearPick]');
+    if (mergeBtn) {
+      mergeBtn.disabled = selected.size < 2;
+      mergeBtn.textContent = selected.size ? '合并所选 (' + selected.size + ')' : '合并所选';
+    }
+    if (clearBtn) clearBtn.disabled = selected.size === 0;
+    for (const tr of main.querySelectorAll('tr[data-number]')) {
+      const n = Number(tr.dataset.number);
+      const on = selected.has(n);
+      tr.classList.toggle('picked', on);
+      const box = tr.querySelector('.pick');
+      if (box) box.checked = on;
+    }
+  }
+  function reset() {
+    $('#search').value = '';
+    for (const check of main.querySelectorAll('.tools [type=checkbox]')) check.checked = false;
+  }
+  function context(target) {
+    const section = target.closest('section');
+    const index = Number(section?.dataset.index);
+    const chapter = data.chapters[index];
+    const tr = target.closest('[data-number]');
+    const row = tr && chapter.rows.find(r => r.number === Number(tr.dataset.number));
+    return { index, chapter, row, tr };
+  }
+  main.addEventListener('input', ({ target }) => {
+    if (target.classList.contains('pick')) return;
+    const key = target.dataset.key;
+    if (!key) {
+      if (target.id === 'speed') { $('dialog video').playbackRate = parseFloat(target.value); return; }
+      refresh();
+      resizeAll();
+      return;
+    }
+    const { chapter, row, tr } = context(target);
+    const obj = row || chapter || data;
+    obj[key] = key === 'stage' ? Number(target.value) : target.value;
+    if (key === 'description') {
+      const slot = tr.querySelector('.tpl-slot');
+      slot.innerHTML = templatePreview(row);
+      bindTemplatePreviews(slot);
+    }
+    if (key === 'assets') tr.querySelector('.asset-list').innerHTML = assetPreviews(row);
+    if (key === 'video') tr.querySelector('.player').innerHTML = preview(row);
+    if (target.tagName === 'TEXTAREA') resize(target);
+    changed();
+    refresh();
+  });
+
+  function review() {
+    const lines = ['# ' + data.title, '全文风格：' + data.style, '当前进度：' + model.stageLabel(data)];
+    for (const c of data.chapters) {
+      const tasks = [];
+      const clean = s => s.trim().replace(/\n/g, '\n  ');
+      if (c.opinion.trim()) tasks.push('- [ ] 本章总体意见：' + clean(c.opinion));
+      for (const r of c.rows) if (r.notes.trim()) tasks.push('- [ ] 第 ' + r.number + ' 行：' + clean(r.notes));
+      if (tasks.length) lines.push('', '## ' + c.title + ' ' + c.range, ...tasks);
+    }
+    return lines.join('\n');
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(review()); }
+    catch {
+      const text = document.createElement('textarea');
+      text.value = review();
+      document.body.append(text);
+      text.select();
+      const ok = document.execCommand('copy');
+      text.remove();
+      if (!ok) return window.prompt('请手动复制审片意见', review());
+    }
+    const btn = $('[data-action=copy]');
+    btn.textContent = '✓ 已复制';
+    setTimeout(() => { btn.textContent = '复制审片意见给 AI'; }, 1500);
+  }
+  function download(name, content, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+  function snapshot() {
+    return { ...data, revision: data.revision + 1, updatedAt: new Date().toISOString() };
+  }
+  const html = next => view.source(next, $('style').textContent, $('#editor').textContent);
+  function listDrafts() {
+    const box = $('#drafts');
+    box.replaceChildren();
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith(draftPrefix) || key === draftKey) continue;
+        let draft;
+        try { draft = model.parse(localStorage.getItem(key)); }
+        catch {
+          notice('已跳过无法读取的草稿，其他草稿仍可使用。');
+          continue;
+        }
+        const line = document.createElement('div');
+        const same = draft.revision === data.revision && draft.updatedAt === data.updatedAt;
+        line.innerHTML = `草稿 · ${esc(draft.title)} · revision ${draft.revision}
+          ${same ? button('restore','恢复草稿') : '版本已变化，请导出比对'}
+          ${button('draftJson','下载草稿 JSON')}${button('discard','丢弃草稿')}`;
+        line.dataset.draft = key;
+        box.append(line);
+      }
+    } catch { notice('无法读取浏览器草稿，请及时保存。'); }
+  }
+  async function save() {
+    if (saving || !dirty) return;
+    saving = true;
+    main.inert = true;
+    status();
+    try {
+      if (online) {
+        const response = await fetch('/api/save', { method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data, expectedRevision: data.revision }) });
+        const result = await response.json();
+        if (!response.ok) throw Error(result.error);
+        data = result;
+      } else {
+        if (!fileHandle) [fileHandle] = await window.showOpenFilePicker({
+          types: [{ description: '分镜表', accept: { 'text/html': ['.html'] } }] });
+        const raw = await (await fileHandle.getFile()).text();
+        const disk = new DOMParser().parseFromString(raw, 'text/html').querySelector('#storyboard-data');
+        const original = disk && model.parse(disk.textContent);
+        if (!original || original.projectId !== data.projectId || original.revision !== data.revision ||
+            original.updatedAt !== data.updatedAt) {
+          fileHandle = undefined;
+          throw Error('所选文件或版本已变化');
+        }
+        const next = snapshot();
+        const writable = await fileHandle.createWritable();
+        await writable.write(html(next));
+        await writable.close();
+        data = next;
+      }
+      dirty = false;
+      try { localStorage.removeItem(draftKey); } catch {}
+      notice('');
+      drawTables();
+      listDrafts();
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        const message = e.message + '。当前修改仍在，请先导出 JSON，再刷新合并。';
+        notice(message);
+        alert(message);
+      }
+    } finally {
+      saving = false;
+      main.inert = false;
+      status();
+    }
+  }
+
+  let active, dialogMode = 'clip';
+  function openDialog() {
+    const dialog = $('dialog');
+    if (!dialog.open) {
+      for (const v of main.querySelectorAll('video')) v.pause();
+      dialog.showModal();
+    }
+    const player = $('dialog video');
+    const img = $('dialog .lightbox-img');
+    player.onerror = null;
+    dialog.onclose = () => {
+      player.onerror = null;
+      player.pause(); player.removeAttribute('src'); player.load();
+      img.hidden = true; img.removeAttribute('src');
+    };
+    return { dialog, player, img };
+  }
+  function zoom(number, direction = 0) {
+    const clips = rows().filter(r => model.validPath(r.video));
+    const i = clips.findIndex(r => r.number === number) + direction;
+    const r = clips[i];
+    if (!r) return;
+    active = r.number;
+    dialogMode = 'clip';
+    const { player, img } = openDialog();
+    $('#caption').textContent = '第 ' + active + ' 镜 · ' + r.timestamp;
+    $('[data-action=prev]').hidden = $('[data-action=next]').hidden = $('#speed').hidden = false;
+    $('[data-action=prev]').disabled = i === 0;
+    $('[data-action=next]').disabled = i === clips.length - 1;
+    img.hidden = true;
+    player.hidden = false;
+    player.src = media(r.video, data.revision);
+    player.playbackRate = parseFloat($('#speed').value);
+    player.play().catch(() => {});
+  }
+  function zoomMedia({ kind, src, caption, fallbackImg }) {
+    dialogMode = 'single';
+    const { player, img } = openDialog();
+    $('#caption').textContent = caption;
+    $('[data-action=prev]').hidden = $('[data-action=next]').hidden = true;
+    if (kind === 'image') {
+      $('#speed').hidden = true;
+      player.hidden = true;
+      img.hidden = false;
+      img.src = src;
+    } else {
+      $('#speed').hidden = false;
+      img.hidden = true;
+      player.hidden = false;
+      player.onerror = fallbackImg ? () => {
+        player.hidden = true;
+        $('#speed').hidden = true;
+        img.hidden = false;
+        img.src = fallbackImg;
+      } : null;
+      player.src = src;
+      player.playbackRate = parseFloat($('#speed').value);
+      player.play().catch(() => {});
+    }
+  }
+  function setRowAssets(row, tr, paths) {
+    row.assets = paths.join('\n');
+    const ta = tr.querySelector('[data-key=assets]');
+    ta.value = row.assets;
+    resize(ta);
+    tr.querySelector('.asset-list').innerHTML = assetPreviews(row);
+    changed();
+    refresh();
+  }
+  async function uploadFiles(files, row, tr) {
+    if (!online || !files?.length) return;
+    const added = [];
+    for (const file of files) {
+      try {
+        const response = await fetch('/api/upload?name=' + encodeURIComponent(file.name), {
+          method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file,
+        });
+        const result = await response.json();
+        if (!response.ok) { notice('上传失败：' + result.error); continue; }
+        added.push(result.path);
+      } catch {
+        notice('上传失败：无法连接本地服务。');
+        break;
+      }
+    }
+    if (!added.length) return;
+    setRowAssets(row, tr, [...new Set([...model.assetList(row.assets), ...added])]);
+    notice('已添加 ' + added.length + ' 个素材到 assets/，记得点「保存修改」。');
+  }
+  main.addEventListener('dragover', e => {
+    const cell = e.target.closest('.asset-cell');
+    if (!online || !cell) return;
+    e.preventDefault();
+    cell.classList.add('dropping');
+  });
+  main.addEventListener('dragleave', e => {
+    const cell = e.target.closest('.asset-cell');
+    if (cell && !cell.contains(e.relatedTarget)) cell.classList.remove('dropping');
+  });
+  main.addEventListener('drop', e => {
+    const cell = e.target.closest('.asset-cell');
+    if (!online || !cell) return;
+    e.preventDefault();
+    cell.classList.remove('dropping');
+    const { row, tr } = context(cell);
+    if (row) uploadFiles(e.dataTransfer.files, row, tr);
+  });
+  window.addEventListener('keydown', e => {
+    if ($('dialog').open) {
+      if (dialogMode === 'clip' && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key) && e.target.id !== 'speed') {
+        e.preventDefault();
+        zoom(active, ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 1);
+      }
+    } else if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      (online || window.showOpenFilePicker ? $('[data-action=save]') : $('[data-action=download]')).click();
+    }
+  });
+  main.addEventListener('click', (e) => {
+    const { target } = e;
+    if (target.classList.contains('pick')) {
+      const num = Number(target.dataset.pick);
+      if (e.shiftKey && lastPicked !== null) {
+        const [lo, hi] = [Math.min(lastPicked, num), Math.max(lastPicked, num)];
+        for (let k = lo; k <= hi; k++) target.checked ? selected.add(k) : selected.delete(k);
+      } else {
+        target.checked ? selected.add(num) : selected.delete(num);
+      }
+      lastPicked = num;
+      syncSelection();
+      return;
+    }
+    const action = target.dataset.action;
+    if (!action) return;
+    const { index, chapter, row, tr } = context(target);
+    const list = chapter?.rows;
+    const i = list?.indexOf(row);
+    const draft = target.parentElement.dataset.draft;
+    switch (action) {
+      case 'save': return save();
+      case 'copy': return copy();
+      case 'zoom': return zoom(row.number);
+      case 'zoomTemplate': {
+        const card = target.closest('.tpl-card');
+        const id = card?.dataset.tpl;
+        const tpl = templates.find(t => t.id === id);
+        if (!tpl) return;
+        const video = card.querySelector('video');
+        const poster = card.querySelector('.tpl-poster');
+        if (!video.hidden) {
+          zoomMedia({ kind: 'video', src: tplUrl(tpl.id, 'mp4'), fallbackImg: tplUrl(tpl.id, 'jpg'), caption: '模板预览 · ' + tpl.zhName + ' (' + tpl.id + ')' });
+        } else if (!poster.hidden) {
+          zoomMedia({ kind: 'image', src: tplUrl(tpl.id, 'jpg'), caption: '模板预览 · ' + tpl.zhName + ' (' + tpl.id + ')' });
+        }
+        return;
+      }
+      case 'zoomAsset': {
+        const item = target.closest('.asset-item');
+        if (!item) return;
+        const p = item.dataset.path;
+        zoomMedia({ kind: item.dataset.kind, src: media(p, data.revision), caption: '第 ' + row.number + ' 镜素材 · ' + p });
+        return;
+      }
+      case 'removeAsset': {
+        const item = target.closest('.asset-item');
+        if (!item) return;
+        setRowAssets(row, tr, model.assetList(row.assets).filter(p => p !== item.dataset.path));
+        return;
+      }
+      case 'uploadAsset': {
+        const picker = document.createElement('input');
+        picker.type = 'file';
+        picker.multiple = true;
+        picker.accept = 'image/*,video/*,audio/*';
+        picker.onchange = () => uploadFiles(picker.files, row, tr);
+        picker.click();
+        return;
+      }
+      case 'prev': return zoom(active, -1);
+      case 'next': return zoom(active, 1);
+      case 'close': return $('dialog').close();
+      case 'export': return download('storyboard.json', JSON.stringify(data, null, 2), 'application/json');
+      case 'download':
+        download('storyboard.html', html(snapshot()), 'text/html');
+        notice('已下载独立副本。原文件未变，请把副本放在原媒体目录旁打开。');
+        return;
+      case 'draftJson': return download('draft.json', localStorage.getItem(draft), 'application/json');
+      case 'discard':
+        if (confirm('确认丢弃这一份草稿？')) { localStorage.removeItem(draft); listDrafts(); }
+        return;
+      case 'restore': {
+        const saved = model.parse(localStorage.getItem(draft));
+        if (saved.revision !== data.revision || saved.updatedAt !== data.updatedAt ||
+            (dirty && !confirm('使用草稿替换当前未保存的编辑？'))) return;
+        data = saved;
+        render();
+        changed();
+        return;
+      }
+      case 'reset': reset(); refresh(); resizeAll(); return;
+      case 'clearPick': selected.clear(); lastPicked = null; syncSelection(); return;
+      case 'merge': {
+        const nums = [...selected].sort((a, b) => a - b);
+        if (nums.length < 2) return;
+        const all = rows();
+        const targets = nums.map(n => all[n - 1]).filter(Boolean);
+        const host = data.chapters.find(c => c.rows.includes(targets[0]));
+        if (!host || targets.some(r => !host.rows.includes(r))) {
+          notice('只能合并同一章节内连续的分镜（不可跨章合并）。');
+          return;
+        }
+        const indices = targets.map(r => host.rows.indexOf(r)).sort((a, b) => a - b);
+        if (indices.some((idx, k) => k > 0 && idx !== indices[k - 1] + 1)) {
+          notice('只能合并同一章节内连续的分镜，请重新勾选（支持按住 Shift 连选）。');
+          return;
+        }
+        const ordered = indices.map(idx => host.rows[idx]);
+        const { row: merged, videoConflict, timestampCleared } = model.mergeRows(ordered);
+        host.rows.splice(indices[0], indices.length, merged);
+        selected.clear();
+        lastPicked = null;
+        const tips = ['已将 ' + nums.length + ' 行合并为 1 行'];
+        if (videoConflict) tips.push('原多行含不同视频，已清空视频路径');
+        if (timestampCleared) tips.push('时间戳不连续，已清空待重新对齐');
+        notice(tips.join('；') + '。');
+        break;
+      }
+      case 'new': data.chapters.push({ title: '新章节', range: '', opinion: '', rows: [] }); break;
+      case 'earlier': case 'later':
+        data.chapters.splice(index + (action === 'later' ? 1 : -1), 0, ...data.chapters.splice(index, 1));
+        break;
+      case 'drop':
+        if (list.length || !confirm('删除空章节及本章意见？')) return;
+        data.chapters.splice(index, 1);
+        break;
+      case 'clearOpinion': chapter.opinion = ''; break;
+      case 'clearVideo': row.video = ''; break;
+      case 'append': list.push(model.row()); break;
+      case 'insert': list.splice(i + 1, 0, model.row()); break;
+      case 'remove':
+        if (!confirm('删除第 ' + row.number + ' 行及其备注？')) return;
+        list.splice(i, 1);
+        break;
+      case 'split': {
+        const cursor = tr.querySelector('[data-key=content]').selectionStart;
+        const at = model.splitPoint(row.content, cursor);
+        if (at === null) {
+          notice('请先在「内容」中点击拆分位置，或确认内容包含多个句子后再拆行。');
+          return;
+        }
+        list.splice(i+1, 0, model.row({ content: row.content.slice(at) }));
+        row.content = row.content.slice(0, at);
+        row.timestamp = '';
+        break;
+      }
+      case 'up': case 'down': {
+        const other = rows()[row.number - 1 + (action === 'up' ? -1 : 1)];
+        const dest = data.chapters.find(c => c.rows.includes(other)).rows;
+        const j = dest.indexOf(other);
+        list[i] = other;
+        dest[j] = row;
+        break;
+      }
+      default: return;
+    }
+    model.renumber(data);
+    selected.clear();
+    lastPicked = null;
+    changed();
+    reset();
+    drawTables();
+    if (action === 'new') $('section:last-child [data-key=title]').select();
+  });
+  window.addEventListener('beforeunload', e => {
+    if (dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
+  window.addEventListener('resize', resizeAll);
+  render();
+})(model, (function createView(model) {
+  function escape(value) {
+    return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  }
+  function media(path, version) {
+    return path.split('/').map(encodeURIComponent).join('/') + '?v=' + version;
+  }
+  function source(data, css, script) {
+    const tables = data.chapters.map(c => {
+      const name = escape(c.title + ' · ' + (c.range || '待对齐'));
+      return `<section><h2>${name}</h2><div class="scroll">\x3ctable class="storyboard-table">
+<thead><tr>${model.columns.map(k => '\x3cth scope="col">' + k + '</th>').join('')}</tr></thead>
+<tbody><tr>\x3ctd colspan="${model.columns.length}"><b>本章总体意见（${name}）</b><p>${escape(c.opinion)}</p></td></tr>
+${c.rows.map(r => '<tr><td>' + r.number + '</td>' + model.fields.map(key => {
+        if (key === 'video' && model.validPath(r.video)) {
+          return `<td><video controls muted preload="metadata" src="${media(r.video, data.revision)}"></video></td>`;
+        }
+        if (key === 'assets') {
+          const items = model.assetList(r.assets).map(p => {
+            if (!model.validPath(p)) return escape(p);
+            const src = media(p, data.revision);
+            const kind = model.mediaKind(p);
+            if (kind === 'image') return `<img src="${src}" alt="${escape(p)}">`;
+            if (kind === 'video') return `<video controls muted preload="metadata" src="${src}"></video>`;
+            if (kind === 'audio') return `<audio controls preload="metadata" src="${src}"></audio>`;
+            return escape(p);
+          });
+          return '<td>' + items.join('<br>') + '</td>';
+        }
+        return '<td>' + escape(r[key]) + '</td>';
+      }).join('') + '</tr>').join('\n')}
+</tbody></table></div></section>`;
+    }).join('\n');
+    const json = JSON.stringify(data, null, 2).replaceAll('<', '\\u003c');
+    return `<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>${escape(data.title)} · 分镜表</title><style>${css}</style></head>
+<body><main><header><h1>${escape(data.title)}</h1><p>${escape(data.summary)}</p>
+全文风格：${escape(data.style)}<br>当前进度：${escape(model.stageLabel(data))}</header>
+${tables}</main>
+\x3cscript type="application/json" id="storyboard-data">${json}<\/script>
+\x3cscript id="editor">${script}<\/script>
+</body></html>
+`;
+  }
+  return { escape, media, source };
+})(model), ["tactile-canvas"], [{"id":"CauseEffect","zhName":"因果关系","desc":"多项原因经催化节点导向结果。"},{"id":"ChaosToClarity","zhName":"绕晕迷宫到清晰动画","desc":"视觉隐喻模板（R16）：先用纠缠迷宫与旋转杂乱标签表现抽象内容绕晕痛点，再经 AI 脉冲一键理清为清晰结构卡片"},{"id":"ChapterTitleBand","zhName":"章节与互动装置条","desc":"透明底口播结构装置：左上章节角标、左下三分之一标题条、右侧评论互动 CTA 卡片"},{"id":"Comparison","zhName":"左右对比","desc":"两列文字逐行对照差异。"},{"id":"ConceptIntro","zhName":"概念介绍","desc":"核心徽章依次展开概念的特性卡。"},{"id":"ConcurrentExecution","zhName":"并发执行","desc":"多轨任务按各自起止时间推进并汇合。"},{"id":"CoreThesis","zhName":"核心论点","desc":"多张论据卡汇入主论点卡。"},{"id":"FeedbackLoop","zhName":"反馈循环","desc":"脉冲绕中心节点循环传递。"},{"id":"Hierarchy","zhName":"层级结构","desc":"根节点展开分支，每个分支带两个叶节点。"},{"id":"KeywordEmphasis","zhName":"关键词强调","desc":"逐字键帽引出一个重点词。"},{"id":"MappedCutDemo","zhName":"文稿映射与智能粗剪","desc":"语音文稿↔时间轴波形一一对应映射，自动标红剪除停顿语气词，多遍重录择优保留"},{"id":"MosaicMilestoneFan","zhName":"马赛克里程碑扇展","desc":"卡片墙快速拉远，扫描散开后展开弧形模板卡组，可选显示计数徽章和马赛克里程碑。"},{"id":"MotionDesk","zhName":"AI 动效剪辑台","desc":"C3 画中画剪辑工作台：左侧预览监视器嵌套口播人像，右侧 AI 面板逐项打勾，底部双轨时间轴展开并在监视器内生成高亮字卡、跳动数字与清单章标"},{"id":"OverlayKeywordCard","zhName":"口播叠加字卡","desc":"透明底人像安全区叠加套件：高亮关键词卡、跳动大数指标、侧边要点清单，避开人脸与字幕"},{"id":"ParallelBentoWall","zhName":"分格卡墙","desc":"分格展示一组并列条目。"},{"id":"ParallelDialOrbit","zhName":"轨道转盘","desc":"转盘轮流展示同级条目。"},{"id":"ParallelFanDeck","zhName":"扇形卡组","desc":"卡组扇形展开，依次聚焦并列条目。"},{"id":"ParallelKeycapDock","zhName":"并列键帽","desc":"一组键帽依次按下，突出各项内容。"},{"id":"ParallelSeries","zhName":"并列徽章","desc":"镜头逐个聚焦并列徽章，再拉远展示全组。"},{"id":"PartToWhole","zhName":"部分与整体","desc":"散落的模块拼合到一个整体托盘。"},{"id":"ProductShowcase","zhName":"产品展示","desc":"镜头依次聚焦界面上不同位置的功能。"},{"id":"ProportionBreakdown","zhName":"占比拆解","desc":"环图与进度条展示各项占比。"},{"id":"SpatialRelation","zhName":"空间关系","desc":"同心圆盘按圈层与角度定位区域。"},{"id":"StateChange","zhName":"状态切换","desc":"设备卡逐一切换并展开各阶段状态。"},{"id":"StepFlow","zhName":"步骤流程","desc":"步骤徽章归队后按执行顺序点亮。"},{"id":"TimelineCutPain","zhName":"时间轴手动粗剪痛点","desc":"冗长原始波形时间轴标出卡壳停顿、说错重录与语气词，慢速播放头逐刀手切并累积耗时痛点"},{"id":"TimelineEvolution","zhName":"时间演进","desc":"按年代展示多个阶段的变化。"},{"id":"TrendChange","zhName":"趋势变化","desc":"曲线沿数据点展示数值走势。"},{"id":"ValueComparison","zhName":"数值比较","desc":"通过柱体高度比较各项数值。"},{"id":"WorkloadHandover","zhName":"工作交接","desc":"将堆积的人工任务移交自动化处理。"}]);</script>
+</body></html>

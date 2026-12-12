@@ -1,0 +1,16 @@
+{
+  "name": "nmc-video",
+  "private": true,
+  "scripts": {
+    "storyboard:init": "node storyboard/cli.mjs init",
+    "storyboard:serve": "node storyboard/cli.mjs serve",
+    "storyboard:inspect": "node storyboard/cli.mjs inspect",
+    "storyboard:validate": "node storyboard/cli.mjs validate",
+    "storyboard:apply": "node storyboard/cli.mjs apply",
+    "storyboard:test": "node --test storyboard/test/storyboard.test.mjs",
+    "motion:check": "npm --prefix nmc-motion run check",
+    "motion:studio": "npm --prefix nmc-motion run studio",
+    "motion:preview": "npm --prefix nmc-motion run build:preview",
+    "motion:catalog": "npm --prefix nmc-motion run export:catalog"
+  }
+}
