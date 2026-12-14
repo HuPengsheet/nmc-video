@@ -110,8 +110,8 @@ export function startEditor(model, view, styles, templates = []) {
         ${online || window.showOpenFilePicker ? button('save', online ? '保存修改' : '选择原文件保存') : ''}</div>
       ${input('title', data.title, '视频标题')}
       ${area('summary', data.summary, '全片说明', '全片说明')}
-      <div class="flex meta"><label>全文风格：<input data-key="style" list="styles" value="${esc(data.style)}">
-        <datalist id="styles">${options(styles)}</datalist></label>
+      <div class="flex meta"><label>全文风格：<select data-key="style">
+        ${options([...new Set([data.style, ...styles])], data.style)}</select></label>
         <label>当前进度：<select data-key="stage">${model.stages.map((s,i) =>
           `<option value="${i+1}" ${data.stage === i+1 ? 'selected' : ''}>第 ${i+1} 步 · ${s}</option>`).join('')}</select></label>
         ${input('stageNote', data.stageNote, '进度括注')}</div>
@@ -602,6 +602,7 @@ export function startEditor(model, view, styles, templates = []) {
         list.splice(i+1, 0, model.row({ content: row.content.slice(at) }));
         row.content = row.content.slice(0, at);
         row.timestamp = '';
+        delete row.direction;
         break;
       }
       case 'up': case 'down': {

@@ -11,6 +11,10 @@
     "motion:check": "npm --prefix nmc-motion run check",
     "motion:studio": "npm --prefix nmc-motion run studio",
     "motion:preview": "npm --prefix nmc-motion run build:preview",
-    "motion:catalog": "npm --prefix nmc-motion run export:catalog"
+    "motion:catalog": "npm --prefix nmc-motion run export:catalog",
+    "video:qa": "node video-qa/check.mjs",
+    "video:qa:test": "node --test video-qa/check.test.mjs",
+    "motion:direct": "npm --prefix nmc-motion run direct --",
+    "check": "npm run storyboard:test && npm run video:qa:test && npm run motion:check"
   }
 }

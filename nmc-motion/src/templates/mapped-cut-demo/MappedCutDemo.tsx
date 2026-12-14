@@ -1,3 +1,4 @@
+import {Wave} from '../../primitives/Wave';
 import { SharedElement } from '../../lib/SharedElements';
 import type {CSSProperties} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
@@ -33,7 +34,7 @@ const progress = (frame: number, start: number, duration: number) =>
 const smooth = (v: number) => v * v * (3 - 2 * v);
 const fit = (s: string, width: number, cap: number) =>
   Math.min(cap, width / Math.max(1, Array.from(s).length));
-type Pair = MappedCutDemoProps['pairs'][number];
+
 
 function Glyph({
   type,
@@ -68,45 +69,6 @@ function Glyph({
           <path d="M4 12h24M10 7v5m7-5v5m7-5v5" />
         </>
       )}
-    </svg>
-  );
-}
-
-function Wave({kind, index}: {kind: Pair['kind']; index: number}) {
-  return (
-    <svg
-      width="100%"
-      height="52"
-      viewBox="0 0 240 52"
-      preserveAspectRatio="none"
-      style={{display: 'block'}}
-    >
-      <path
-        d="M0 26h240"
-        stroke={alpha(paper, 0.65)}
-        strokeWidth={kind === 'pause' ? 3 : 1}
-      />
-      {kind !== 'pause' &&
-        Array.from({length: 48}, (_, i) => {
-          const texture = Math.abs(
-            Math.cos(i * 1.28 + index) * Math.sin(i * 0.19 + index),
-          );
-          const h =
-            kind === 'keep'
-              ? 4 + 43 * texture
-              : 2 + 26 * texture * Math.exp(-Math.pow((i - 17) / 8, 2));
-          return (
-            <rect
-              key={i}
-              x={i * 5}
-              y={(52 - h) / 2}
-              width="3"
-              height={h}
-              rx="1.5"
-              fill={paper}
-            />
-          );
-        })}
     </svg>
   );
 }

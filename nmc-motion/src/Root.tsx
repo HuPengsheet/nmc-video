@@ -1,3 +1,5 @@
+import { DirectedVideo } from './sequences/DirectedVideo';
+import { direct, editingDemo, promptDemo } from './timeline/direct';
 import type { ComponentType } from 'react';
 import { Composition, Folder } from 'remotion';
 import { Ch3BriefShowcase } from './productions/ch3-brief-showcase/Ch3BriefShowcase';
@@ -68,6 +70,21 @@ const sharedTemplates = styledTemplates.filter(({ styleId }) => styleId === '*')
 
 export const RemotionRoot = () => (
   <>
+    <Folder name="连续镜头">
+      {Object.entries({ DirectedVideo: editingDemo, PromptSequence: promptDemo }).map(([id, shots]) => (
+        <Composition
+          key={id}
+          id={id}
+          component={DirectedVideo}
+          {...VIDEO}
+          defaultProps={{ shots }}
+          durationInFrames={direct(shots).durationInFrames}
+          calculateMetadata={({ props }) => ({
+            durationInFrames: direct(props.shots, props.style).durationInFrames,
+          })}
+        />
+      ))}
+    </Folder>
     <Folder name="00-完整成片">
       <Composition id="AiEditingV3" component={AiEditingV3} {...VIDEO} durationInFrames={RECORDING_FRAMES} />
       <Composition id="Ch3BriefShowcase" component={Ch3BriefShowcase} {...VIDEO} durationInFrames={810} />

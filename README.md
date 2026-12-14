@@ -2,20 +2,22 @@
 
 用本地 HTML 分镜表管理一支视频，从改口播稿、选画面到逐镜审片。`nmc-motion` 用 Remotion 渲染动效和成片。项目不依赖云文档，浏览器和命令行读写同一个 `storyboard.html`。
 
-## 四步工作流
+## 三步工作流
 
-| 步骤 | 人 | AI 与工具 |
+| 步骤 | 做什么 | 产出 |
 |---|---|---|
-| 1 内容 | 定稿，按镜头分行 | 协助改稿、整理分章 |
-| 2 画面与素材 | 确认画面形态、构图和素材 | 从 30 个模板中选型，写画面描述、参数和素材清单 |
-| 3 口播 | 按定稿录音、复听 | 词级对齐，回填时间戳，核对节奏与连续口播时长 |
-| 4 成片与修改 | 逐镜看片，写意见和备注 | 渲染、绑定视频，按意见修改并回读 |
+| 1 写稿子 | 定主题、核对事实、改稿并通读 | 定稿 |
+| 2 生成分镜 | 按定稿分章拆镜，设计连续动作、构图和衔接，按需选素材与模板 | 一镜一行的分镜表 |
+| 3 生成视频 | 录音对齐、渲染，先逐镜单独审，再合片逐对审过渡、完整看听并修改 | 成片和[验收记录](video-qa/README.md) |
 
 一步定下再进入下一步。改动文案或行结构后重新对齐。详见[视频分镜工作流](./视频分镜工作流.md)。
+
+当前只使用原有的 **tactile-canvas（无限画布 · 实体贴纸风）**。按[连续镜头设计](./director/README.md)先安排操作和视线，再决定构图。相邻分镜可共享同一工作台，单独预览也能接续前镜状态。
 
 ## 目录
 
 ```text
+director/            连续镜头设计、调度字段和审片命令
 storyboard/
   cli.mjs            建表、查看、校验、补丁、服务
   lib/               数据协议、HTML、编辑器、读写和 HTTP 服务
@@ -23,11 +25,17 @@ storyboard/
   test/              Node 内置测试
 nmc-motion/
   src/styles/        风格包与注册表
-  src/templates/     动效模板
+  src/primitives/    基础视觉组件
+  src/actions/       动作进度与缓动
+  src/scenes/        剪辑工作台和提问场景
+  src/sequences/     连续镜头编排
+  src/timeline/      动作与切点帧范围
+  src/templates/     原有动效模板
   src/productions/   整片与专题编排
   scripts/           渲染、评测、预览和目录导出
   docs/              公共规范、制作经验
 genre-templates/     固定结构整片模板（竖屏 GitHub 项目介绍 / 横屏 GitHub 周榜）
+video-qa/            成片技术检查、全片看听与复验记录
 out/<日期-视频项目名>/  本片 storyboard.html、clips/、audio/、qc/ 和成片
 ```
 
@@ -54,7 +62,7 @@ npm run storyboard:init -- "$B" --title "用 AI 剪辑视频" --style tactile-ca
 npm run storyboard:serve -- "$B" --port 4173
 ```
 
-项目头显示「全文风格」和「当前进度」。新风格 id 可手输，制作前先登记进风格包。工作目录 `out/` 默认不入 Git，请另做备份。
+项目头显示「全文风格」和「当前进度」。当前仅使用已注册的 tactile-canvas 风格。工作目录 `out/` 默认不入 Git，请另做备份。
 
 ### 预览和渲染模板
 
@@ -71,7 +79,7 @@ npm run motion:studio
 (cd nmc-motion && ./scripts/render-mp4.sh StepFlow "../$P/clips/01.mp4")
 ```
 
-第 4 步把 `clips/01.mp4` 填到「渲染后的视频」，保存后播放检查。
+第 3 步把 `clips/01.mp4` 填到「渲染后的视频」，保存后播放检查。
 
 ## 同一份分镜表如何协作
 
@@ -79,7 +87,7 @@ npm run motion:studio
 
 | 序号 | 时间戳 | 内容 | 画面描述 | 需要什么素材 | 素材 | 渲染后的视频 | 备注 |
 |---|---|---|---|---|---|---|---|
-| 全片自动编号 | 第 3 步对齐 | 一镜一行 | 画面形态、模板与自动预览 | 需要的素材清单 | 真实图片/视频/录屏 | 最新一条 | 人写待办 |
+| 全片自动编号 | 第 3 步对齐 | 一镜一行，同一画面可讲多句 | 画面形态、模板与自动预览 | 需要的素材清单 | 真实图片/视频/录屏 | 最新一条 | 人写待办 |
 
 「画面描述」里写上已注册模板 id（如 `[模板] StepFlow`）会自动内嵌该模板预览；「素材」列支持在本地服务模式下点击「＋ 添加素材」或拖入真实图片/视频/录屏并直接预览；「备注」由人写待办，AI 不覆盖备注，做完指定待办才清空。
 
@@ -104,7 +112,10 @@ node storyboard/cli.mjs validate "$B"
 | `npm run storyboard:inspect -- "$B" [--json]` | 查看阶段、版本、意见和告警 |
 | `npm run storyboard:apply -- "$B" --patch "$P/patch.json"` | 执行带 `expectedRevision` 的补丁 |
 | `npm run storyboard:validate -- "$B"` | 发现错误返回非零，提醒单列 |
+| `npm run check` | 依次运行分镜、视频验收、动效库检查 |
+| `npm run motion:direct -- plan "$B"` | 校验连续镜头调度并生成时间轴，详见[连续镜头设计](director/README.md) |
 | `npm run storyboard:test` | 分镜表自动化测试 |
+| `npm run video:qa -- "$P/final.mp4"` | 完整解码并在 qc/ 生成验收表 |
 | `npm run motion:check` | 类型、设计、核心测试与路由回归 |
 | `npm run motion:studio` | 打开 Remotion Studio |
 | `npm run motion:preview` | 生成 `nmc-motion/out/preview/index.html` |
