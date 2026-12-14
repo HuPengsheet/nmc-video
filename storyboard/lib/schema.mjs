@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 // Embed this factory verbatim in the HTML. Keep it independent of Node and the DOM.
 export function createModel() {
   const columns = ['序号', '时间戳', '内容', '画面描述', '需要什么素材', '素材', '渲染后的视频', '备注'];
-  const stages = ['内容', '画面与素材', '口播', '成片与修改'];
+  const stages = ['写稿子', '生成分镜', '生成视频'];
   const fields = ['timestamp', 'content', 'description', 'materials', 'assets', 'video', 'notes'];
 
   function record(obj, name) {
@@ -18,7 +18,18 @@ export function createModel() {
     }));
   }
   function row(input = {}, number = 1) {
-    return { number, ...strings(record(input, '分镜'), fields) };
+    const data = { number, ...strings(record(input, '分镜'), fields) };
+    data.shotId = input.shotId ?? crypto.randomUUID();
+    if (typeof data.shotId !== 'string' || !data.shotId.trim()) throw Error('无效 shotId');
+    if (input.direction != null) {
+      const d = record(input.direction, '镜头调度');
+      const { groupId, scene, action, text } = strings(d, ['groupId', 'scene', 'action', 'text']);
+      const cueFrame = d.cueFrame ?? 0;
+      if (!groupId.trim() || !scene.trim() || !action.trim() || !Number.isSafeInteger(cueFrame) || cueFrame < 0)
+        throw Error('镜头调度需要 groupId、scene、action 和有效的 cueFrame');
+      data.direction = { groupId, scene, action, text, cueFrame };
+    }
+    return data;
   }
   function renumber(data) {
     data.chapters.flatMap(c => c.rows).forEach((r, i) => { r.number = i + 1; });
@@ -34,11 +45,19 @@ export function createModel() {
     const meta = strings({ style: 'tactile-canvas', ...input },
       ['projectId', 'updatedAt', 'title', 'summary', 'style', 'stageNote']);
     if (meta.updatedAt && !Number.isFinite(Date.parse(meta.updatedAt))) throw Error('updatedAt 日期无效');
+    let index = 0;
+    const ids = new Set();
     return renumber({
       schemaVersion, revision, ...meta, stage,
       chapters: chapters.map(c => {
         if (!Array.isArray(record(c, '章节').rows)) throw Error('章节缺少 rows');
-        return { ...strings(c, ['title', 'range', 'opinion']), rows: c.rows.map(r => row(r)) };
+        return { ...strings(c, ['title', 'range', 'opinion']), rows: c.rows.map(r => {
+          index++;
+          const shot = row(record(r, '分镜').shotId == null ? { ...r, shotId: 'legacy-' + index } : r);
+          if (ids.has(shot.shotId)) throw Error('重复 shotId ' + shot.shotId);
+          ids.add(shot.shotId);
+          return shot;
+        }) };
       }),
     });
   }
@@ -49,7 +68,8 @@ export function createModel() {
         ['title', 'updatedAt', 'summary', 'style', 'stageNote'].some(k => typeof raw[k] !== 'string')) {
       throw Error('分镜表元信息不完整或版本不支持');
     }
-    const data = normalize(raw);
+    // 旧版第 3 步和第 4 步均归入生成视频。仅在读取旧快照时迁移。
+    const data = normalize(raw.stage === 4 ? { ...raw, stage: 3 } : raw);
     for (const c of raw.chapters) {
       if (['title', 'range', 'opinion'].some(k => typeof c[k] !== 'string')) {
         throw Error('章节信息不完整');
@@ -173,6 +193,7 @@ export function createModel() {
     const mergedAssets = [...new Set(list.flatMap(r => assetList(r.assets)))];
     return {
       row: row({
+        shotId: list[0].shotId,
         timestamp,
         content: joinContent(list.map(r => r.content)),
         description: unique('description').join('\n'),

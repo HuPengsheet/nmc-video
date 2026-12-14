@@ -229,7 +229,7 @@ test('apply by original numbers, clear only completed opinions, overwrite video,
   const { dir, file, cli } = fixture(t);
   const initial = writeStoryboard(file, sample());
   const patch = { expectedRevision: 1, ops: [
-    { op: 'header', fields: { stage: 4 } },
+    { op: 'header', fields: { stage: 3 } },
     { op: 'clearOpinion', chapter: 1 },
     { op: 'clearNotes', number: 1 },
     { op: 'splitRow', number: 1, at: 3 },
@@ -245,7 +245,7 @@ test('apply by original numbers, clear only completed opinions, overwrite video,
   assert.equal(result.status, 0, result.stderr);
   const data = readStoryboard(file);
   const [a,b,c,d] = data.chapters.flatMap(ch => ch.rows);
-  assert.equal(data.stage, 4);
+  assert.equal(data.stage, 3);
   assert.equal(a.notes, '');
   assert.equal(a.content, '一句。');
   assert.equal(b.content, '两句。');
@@ -322,4 +322,52 @@ test('HTTP document, API, concurrent save, range, suffix, HEAD and containment',
   writeFileSync(join(dir, 'previews', 'StepFlow.jpg'), 'JPGDATA');
   assert.equal((await request('/api/template-preview/StepFlow.jpg')).status, 200);
   assert.equal((await request('/api/template-preview/..%2Fsecret.jpg')).status, 404);
+});
+
+test('三步工作流兼容旧成片，打开旧表不会改写磁盘', async t => {
+  const { file, cli } = fixture(t);
+  assert.deepEqual(model.stages, ['写稿子', '生成分镜', '生成视频']);
+  const data = writeStoryboard(file, { ...sample(), stage: 3, stageNote: '逐镜复看' });
+  const old = readFileSync(file, 'utf8').replace('"stage": 3', '"stage": 4')
+    .replaceAll('生成视频', '成片与修改');
+  writeFileSync(file, old);
+  assert.deepEqual(readStoryboard(file), data);
+  assert.match(cli('inspect').stdout, /第 3 步 · 生成视频（逐镜复看）/);
+  assert.throws(() => applyPatch(data, { ops: [{ op: 'header', fields: { stage: 4 } }] }), /stage/);
+  const server = createStoryboardServer(file);
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  t.after(() => server.close());
+  const page = await (await fetch('http://127.0.0.1:' + server.address().port)).text();
+  assert.match(page, /第 3 步 · 生成视频/);
+  assert.doesNotMatch(page, /成片与修改/);
+  assert.equal(readFileSync(file, 'utf8'), old);
+});
+
+test('旧表可重复读取，插入后镜头调度随镜头保存，拆分和合并后需重新调度', () => {
+  const old = sample();
+  for (const c of old.chapters) for (const r of c.rows) delete r.shotId;
+  const data = model.snapshot(old);
+  assert.deepEqual(model.snapshot(old), data);
+  const first = data.chapters[0].rows[0];
+  const direction = {groupId:'mail',scene:'prompt',action:'append',cueFrame:8,text:'我是产品经理'};
+  const next = applyPatch(data, {ops:[
+    {op:'updateRow',number:1,fields:{direction}},
+    {op:'addRow',chapter:1,at:1,fields:{content:'新镜'}},
+  ]});
+  const saved = parseStoryboardHtml(renderStoryboardHtml(next));
+  const r = saved.chapters[0].rows[1];
+  assert.equal(r.shotId,first.shotId);
+  assert.deepEqual(r.direction,direction);
+  assert.equal(r.notes,first.notes);
+  const split = applyPatch(saved,{ops:[{op:'splitRow',number:2,at:3}]});
+  const [,a,b] = split.chapters[0].rows;
+  assert.equal(a.shotId,first.shotId);
+  assert.notEqual(a.shotId,b.shotId);
+  assert.equal(a.direction,undefined);
+  const merged = model.mergeRows([r,b]).row;
+  assert.equal(merged.shotId,r.shotId);
+  assert.equal(merged.direction,undefined);
+  assert.throws(()=>model.normalize({chapters:[{rows:[r,r]}]}),/重复 shotId/);
+  assert.throws(()=>applyPatch(data,{ops:[{op:'updateRow',number:1,
+    fields:{direction:{...direction,cueFrame:-1}}}]}),/cueFrame/);
 });

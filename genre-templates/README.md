@@ -20,15 +20,13 @@
 | GitHub 项目介绍（竖屏） | `GithubProjectIntro` | 37s | [SPEC.md](src/genres/github-project-intro/SPEC.md) |
 | GitHub 周榜合集（横屏） | `GithubWeeklyRoundup` | 音频驱动（约 3 分钟） | [SPEC.md](src/genres/github-weekly-roundup/SPEC.md) · [PRODUCTION_GUIDE.md](src/genres/github-weekly-roundup/PRODUCTION_GUIDE.md) |
 
-## 出片流程（固定五步）
+## 三步工作流
 
-完整流程与闸门见 [PIPELINE.md](PIPELINE.md)：
+详见 [PIPELINE.md](PIPELINE.md)。文件名前缀沿用已有归档编号。
 
-1. 定项目或期次 → 项目目录下的 `01-brief.md`
-2. 生成文案 → `02-script.md` + `content.json`
-3. 搜材料 + 造材料 → `03-materials/sources.md`
-4. 制作 + review → 按片种规范抽帧并写 `05-review.md`，横屏在抽帧前生成并校准音频
-5. 产出 → `06-out/final.mp4`
+1. **写稿子**。定项目或期次，核实事实，完成 `01-brief.md` 和 `02-script.md`。
+2. **生成分镜**。按片种结构分配画面和过渡，整理 `03-materials/sources.md`，填写 `content.json`。
+3. **生成视频**。按片种要求处理音频与时间轴，逐镜预览、抽帧并写 `05-review.md`。渲染 `06-out/final.mp4`，按[成片验收指南](../video-qa/README.md)逐对审过渡，再完整看听。
 
 每条片子的过程文件放在 `projects/`，模板目录不随项目改。
 
@@ -63,7 +61,7 @@ python3 scripts/generate-audio-bed.py
 
 ```
 genre-templates/
-├── PIPELINE.md                     # 固定五步流程
+├── PIPELINE.md                     # 三步工作流
 ├── projects/                       # 每条片子的纯文本归档（brief / 文案 / 来源 / review / audio-manifest.json）
 │   └── 2026-w50-github-weekly/
 ├── scripts/

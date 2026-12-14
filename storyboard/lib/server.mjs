@@ -4,6 +4,7 @@ import { basename, dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pipeline } from 'node:stream/promises';
 import { readStoryboard, writeStoryboard } from './io.mjs';
+import { renderStoryboardHtml } from './html.mjs';
 import { model } from './schema.mjs';
 
 const motionPreviewRoot = fileURLToPath(new URL('../../nmc-motion/out/preview', import.meta.url));
@@ -138,7 +139,12 @@ export function createStoryboardServer(filePath) {
         }
         return json(res, 404, { error: '模板预览尚未生成' });
       }
-      if (path === '/') return await stream(req, res, file, 'text/html; charset=utf-8');
+      if (path === '/') {
+        // 用当前编辑器展示旧表，直到用户保存才更新磁盘文件。
+        const html = renderStoryboardHtml(readStoryboard(file));
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html) });
+        return res.end(html);
+      }
       const type = mime[extname(path).toLowerCase()];
       if (type) {
         const resource = realpathSync(resolve(root, '.' + path));

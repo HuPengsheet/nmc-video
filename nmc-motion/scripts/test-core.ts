@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { progress } from '../src/actions/progress';
+import { direct, editingDemo, promptDemo } from '../src/timeline/direct';
 import { alpha } from '../src/lib/color';
 import { filterTemplates, TEMPLATE_REGISTRY } from '../src/registry';
 import { DEFAULT_STYLE, DEFAULT_STYLE_ID, getStyle, STYLE_LIST } from '../src/styles';
@@ -68,3 +70,23 @@ const allStyleMatches = filterTemplates({ style: '*', carrier: 'C1_fullscreen' }
 assert.equal(allStyleMatches.some((e) => e.manifest.id === 'CyberComparison'), true);
 
 console.log(`Core tests PASSED (${STYLE_LIST.length} style packs, alpha / getStyle / filterTemplates verified).`);
+
+assert.deepEqual(STYLE_LIST.map(s => s.id), ['tactile-canvas']);
+const film = direct([...editingDemo, ...promptDemo.map(b=>({...b,number:b.number+4}))]);
+assert.equal(film.groups.length,2);
+assert.equal(film.cuts.length,film.beats.length-1);
+assert.equal(film.groups[1].start,315);
+assert.equal(film.cuts[3].frame,315);
+assert.equal(film.cuts[3].end-film.cuts[3].start,120);
+for (const [i,beat] of film.beats.entries()) {
+  assert.equal(beat.start,i ? film.beats[i-1].end : 0);
+  assert.equal(progress(beat.start,beat),0);
+  assert.equal(progress(beat.end-1,beat),1);
+}
+assert.throws(()=>direct(editingDemo,'other'),/当前仅支持/);
+assert.throws(()=>direct([editingDemo[1]]),/剪辑动作顺序/);
+assert.throws(()=>direct([{...editingDemo[0],frames:66}]),/时间不足/);
+assert.throws(()=>direct([editingDemo[0],promptDemo[0],editingDemo[1]]),/必须连续/);
+assert.throws(()=>direct([editingDemo[0],{...promptDemo[0],groupId:'editing'}]),/切换场景/);
+assert.throws(()=>direct([promptDemo[0],promptDemo[0]]),/重复/);
+console.log('Continuous shot timing and scene validation passed.');

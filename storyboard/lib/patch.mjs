@@ -13,7 +13,7 @@ export function applyPatch(input, patch) {
   const data = model.normalize(input);
   const chapters = data.chapters.slice();
   const rows = chapters.flatMap(c => c.rows);
-  const editable = ['timestamp', 'content', 'description', 'materials', 'assets', 'video'];
+  const editable = ['timestamp', 'content', 'description', 'materials', 'assets', 'video', 'direction'];
   if (!Array.isArray(patch.ops) || !patch.ops.length) throw Error('需要非空 ops 数组');
   for (const { op, chapter, number, numbers, fields, path, at } of patch.ops) {
     if (op === 'header') {
@@ -72,6 +72,7 @@ export function applyPatch(input, patch) {
         const next = model.row({ content: row.content.slice(at) });
         row.content = row.content.slice(0, at);
         row.timestamp = '';
+        delete row.direction;
         list.splice(list.indexOf(row) + 1, 0, next);
         break;
       }

@@ -1,6 +1,8 @@
 # nmc-motion
 
-基于 Remotion 4 的**多风格动效模板库与口播成片编排系统**，面向口播讲解视频与 AI 自动配片管线。
+基于 Remotion 4 的**连续镜头、动效模板与口播成片编排系统**，面向口播讲解视频与 AI 自动配片管线。
+
+新片优先按[连续镜头设计](../director/README.md)组织动作。当前只注册原有的 `tactile-canvas`，原模板可独立使用。
 
 仓库采用 **「公共能力层 + 私有风格包（Style Packs）」** 双层架构（完整目录结构与边界说明见 [docs/COMMON_SPEC.md](./docs/COMMON_SPEC.md)）：
 - **跨风格公共规范**：[docs/COMMON_SPEC.md](./docs/COMMON_SPEC.md)（信息传递原则、四维 `(R, C, D, T)` + 风格归属契约、安全区约束、Remotion 确定性红线与验收闸门）

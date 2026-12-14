@@ -118,7 +118,7 @@ dialog::backdrop { background: #101420cd }
 }
 </style></head>
 <body><main><header><h1>用 AI 剪辑视频</h1><p>一段口播的粗剪实演。第 3 镜可播放，其他镜头待渲染。</p>
-全文风格：tactile-canvas<br>当前进度：第 4 步 · 成片与修改（首轮审片）</header>
+全文风格：tactile-canvas<br>当前进度：第 3 步 · 生成视频（首轮审片）</header>
 <section><h2>一、开场 · 00:00–00:12</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
 <tbody><tr><td colspan="8"><b>本章总体意见（一、开场 · 00:00–00:12）</b><p>开头先让观众听到卡壳，再亮出时间线。</p></td></tr>
@@ -147,7 +147,7 @@ dialog::backdrop { background: #101420cd }
   "summary": "一段口播的粗剪实演。第 3 镜可播放，其他镜头待渲染。",
   "style": "tactile-canvas",
   "stageNote": "首轮审片",
-  "stage": 4,
+  "stage": 3,
   "chapters": [
     {
       "title": "一、开场",
@@ -162,7 +162,8 @@ dialog::backdrop { background: #101420cd }
           "materials": "口播原声",
           "assets": "",
           "video": "",
-          "notes": "保留第一处停顿。"
+          "notes": "保留第一处停顿。",
+          "shotId": "legacy-1"
         },
         {
           "number": 2,
@@ -172,7 +173,8 @@ dialog::backdrop { background: #101420cd }
           "materials": "剪辑台录屏、波形",
           "assets": "assets/timeline-screen.jpg",
           "video": "",
-          "notes": ""
+          "notes": "",
+          "shotId": "legacy-2"
         }
       ]
     },
@@ -189,7 +191,8 @@ dialog::backdrop { background: #101420cd }
           "materials": "无",
           "assets": "",
           "video": "clips/step-flow.mp4",
-          "notes": "第二步点亮时对齐「删去」。"
+          "notes": "第二步点亮时对齐「删去」。",
+          "shotId": "legacy-3"
         },
         {
           "number": 4,
@@ -199,7 +202,8 @@ dialog::backdrop { background: #101420cd }
           "materials": "删句操作录屏",
           "assets": "assets/desk-recording-frame.jpg",
           "video": "",
-          "notes": ""
+          "notes": "",
+          "shotId": "legacy-4"
         },
         {
           "number": 5,
@@ -209,7 +213,8 @@ dialog::backdrop { background: #101420cd }
           "materials": "两版音轨",
           "assets": "",
           "video": "",
-          "notes": ""
+          "notes": "",
+          "shotId": "legacy-5"
         }
       ]
     },
@@ -226,7 +231,8 @@ dialog::backdrop { background: #101420cd }
           "materials": "对照音轨",
           "assets": "",
           "video": "",
-          "notes": "补右侧波形的刻度。"
+          "notes": "补右侧波形的刻度。",
+          "shotId": "legacy-6"
         },
         {
           "number": 7,
@@ -236,7 +242,8 @@ dialog::backdrop { background: #101420cd }
           "materials": "正面口播",
           "assets": "",
           "video": "",
-          "notes": ""
+          "notes": "",
+          "shotId": "legacy-7"
         }
       ]
     }
@@ -245,7 +252,7 @@ dialog::backdrop { background: #101420cd }
 <script id="editor">'use strict';
 const model = (function createModel() {
   const columns = ['序号', '时间戳', '内容', '画面描述', '需要什么素材', '素材', '渲染后的视频', '备注'];
-  const stages = ['内容', '画面与素材', '口播', '成片与修改'];
+  const stages = ['写稿子', '生成分镜', '生成视频'];
   const fields = ['timestamp', 'content', 'description', 'materials', 'assets', 'video', 'notes'];
 
   function record(obj, name) {
@@ -260,7 +267,18 @@ const model = (function createModel() {
     }));
   }
   function row(input = {}, number = 1) {
-    return { number, ...strings(record(input, '分镜'), fields) };
+    const data = { number, ...strings(record(input, '分镜'), fields) };
+    data.shotId = input.shotId ?? crypto.randomUUID();
+    if (typeof data.shotId !== 'string' || !data.shotId.trim()) throw Error('无效 shotId');
+    if (input.direction != null) {
+      const d = record(input.direction, '镜头调度');
+      const { groupId, scene, action, text } = strings(d, ['groupId', 'scene', 'action', 'text']);
+      const cueFrame = d.cueFrame ?? 0;
+      if (!groupId.trim() || !scene.trim() || !action.trim() || !Number.isSafeInteger(cueFrame) || cueFrame < 0)
+        throw Error('镜头调度需要 groupId、scene、action 和有效的 cueFrame');
+      data.direction = { groupId, scene, action, text, cueFrame };
+    }
+    return data;
   }
   function renumber(data) {
     data.chapters.flatMap(c => c.rows).forEach((r, i) => { r.number = i + 1; });
@@ -276,11 +294,19 @@ const model = (function createModel() {
     const meta = strings({ style: 'tactile-canvas', ...input },
       ['projectId', 'updatedAt', 'title', 'summary', 'style', 'stageNote']);
     if (meta.updatedAt && !Number.isFinite(Date.parse(meta.updatedAt))) throw Error('updatedAt 日期无效');
+    let index = 0;
+    const ids = new Set();
     return renumber({
       schemaVersion, revision, ...meta, stage,
       chapters: chapters.map(c => {
         if (!Array.isArray(record(c, '章节').rows)) throw Error('章节缺少 rows');
-        return { ...strings(c, ['title', 'range', 'opinion']), rows: c.rows.map(r => row(r)) };
+        return { ...strings(c, ['title', 'range', 'opinion']), rows: c.rows.map(r => {
+          index++;
+          const shot = row(record(r, '分镜').shotId == null ? { ...r, shotId: 'legacy-' + index } : r);
+          if (ids.has(shot.shotId)) throw Error('重复 shotId ' + shot.shotId);
+          ids.add(shot.shotId);
+          return shot;
+        }) };
       }),
     });
   }
@@ -291,7 +317,8 @@ const model = (function createModel() {
         ['title', 'updatedAt', 'summary', 'style', 'stageNote'].some(k => typeof raw[k] !== 'string')) {
       throw Error('分镜表元信息不完整或版本不支持');
     }
-    const data = normalize(raw);
+    // 旧版第 3 步和第 4 步均归入生成视频。仅在读取旧快照时迁移。
+    const data = normalize(raw.stage === 4 ? { ...raw, stage: 3 } : raw);
     for (const c of raw.chapters) {
       if (['title', 'range', 'opinion'].some(k => typeof c[k] !== 'string')) {
         throw Error('章节信息不完整');
@@ -415,6 +442,7 @@ const model = (function createModel() {
     const mergedAssets = [...new Set(list.flatMap(r => assetList(r.assets)))];
     return {
       row: row({
+        shotId: list[0].shotId,
         timestamp,
         content: joinContent(list.map(r => r.content)),
         description: unique('description').join('\n'),
@@ -541,8 +569,8 @@ const model = (function createModel() {
         ${online || window.showOpenFilePicker ? button('save', online ? '保存修改' : '选择原文件保存') : ''}</div>
       ${input('title', data.title, '视频标题')}
       ${area('summary', data.summary, '全片说明', '全片说明')}
-      <div class="flex meta"><label>全文风格：<input data-key="style" list="styles" value="${esc(data.style)}">
-        <datalist id="styles">${options(styles)}</datalist></label>
+      <div class="flex meta"><label>全文风格：<select data-key="style">
+        ${options([...new Set([data.style, ...styles])], data.style)}</select></label>
         <label>当前进度：<select data-key="stage">${model.stages.map((s,i) =>
           `<option value="${i+1}" ${data.stage === i+1 ? 'selected' : ''}>第 ${i+1} 步 · ${s}</option>`).join('')}</select></label>
         ${input('stageNote', data.stageNote, '进度括注')}</div>
@@ -1033,6 +1061,7 @@ const model = (function createModel() {
         list.splice(i+1, 0, model.row({ content: row.content.slice(at) }));
         row.content = row.content.slice(0, at);
         row.timestamp = '';
+        delete row.direction;
         break;
       }
       case 'up': case 'down': {
