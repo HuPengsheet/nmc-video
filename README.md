@@ -34,7 +34,7 @@ nmc-motion/
   src/productions/   整片与专题编排
   scripts/           渲染、评测、预览和目录导出
   docs/              公共规范、制作经验
-genre-templates/     固定结构整片模板（竖屏 GitHub 项目介绍 / 横屏 GitHub 周榜）
+genre-templates/     固定结构整片模板（竖屏 GitHub 项目介绍 / 横屏 GitHub 周榜 / 3:4 技术原理可视化）
 video-qa/            成片技术检查、全片看听与复验记录
 out/<日期-视频项目名>/  本片 storyboard.html、clips/、audio/、qc/ 和成片
 ```
@@ -130,4 +130,4 @@ node storyboard/cli.mjs validate "$B"
 - [nmc-motion](./nmc-motion/README.md) · 模板与渲染命令
 - [动效公共规范](./nmc-motion/docs/COMMON_SPEC.md) · 模板契约、风格包和安全区
 - [成片制作经验](./nmc-motion/docs/PRODUCTION_NOTES.md) · 运镜、转场、声音和抽帧验收
-- [片种模板](./genre-templates/README.md) · 竖屏项目介绍与横屏周榜合集固定结构出片流程
+- [片种模板](./genre-templates/README.md) · 竖屏项目介绍、横屏周榜与[技术原理可视化](./genre-templates/src/genres/tech-explainer/SPEC.md)

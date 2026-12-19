@@ -51,6 +51,19 @@ export const githubProjectIntroSchema = z.object({
     headline: z.string().min(2).max(12),
     subline: z.string().min(2).max(24),
   }),
+  /** 可选：自定义各分镜帧数（30fps），不限制单镜和总时长；未填写的分镜沿用默认帧数 */
+  sceneFrames: z
+    .object({
+      hook: z.number().int().positive().optional(),
+      positioning: z.number().int().positive().optional(),
+      tiers: z.number().int().positive().optional(),
+      kernel: z.number().int().positive().optional(),
+      agents: z.number().int().positive().optional(),
+      stats: z.number().int().positive().optional(),
+      install: z.number().int().positive().optional(),
+      cta: z.number().int().positive().optional(),
+    })
+    .optional(),
 });
 
 export type GithubProjectIntroProps = z.infer<typeof githubProjectIntroSchema>;

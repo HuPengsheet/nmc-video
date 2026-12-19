@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Normalize the weekly roundup voice tracks while preserving their sample counts."""
+import argparse
 import json
 import math
 from pathlib import Path
@@ -8,11 +9,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ROOT.parent / "out" / "public"
-ISSUE = "2026-w50-github-weekly"
-AUDIO = PUBLIC / "audio" / ISSUE
-MANIFEST = AUDIO / "manifest.json"
-PROJECT_MANIFEST = ROOT / "projects" / ISSUE / "audio-manifest.json"
+OUT_ROOT = ROOT.parent / "out"
+PUBLIC = OUT_ROOT / "public"
 
 
 def measure(path):
@@ -51,11 +49,18 @@ def encode(source, target, gain, ceiling):
 
 
 def main():
-    manifest = json.loads(MANIFEST.read_text())
-    if json.loads(PROJECT_MANIFEST.read_text()) != manifest:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project", required=True, help="project directory name under ../out/")
+    args = parser.parse_args()
+    audio_dir = PUBLIC / "audio" / args.project
+    manifest_path = audio_dir / "manifest.json"
+    project_manifest_path = OUT_ROOT / args.project / "audio-manifest.json"
+
+    manifest = json.loads(manifest_path.read_text())
+    if project_manifest_path.exists() and json.loads(project_manifest_path.read_text()) != manifest:
         raise ValueError("The public and project manifests differ")
     print("clip,mean_before,mean_after,peak_before,peak_after,true_peak_before,true_peak_after,samples,seconds_before,seconds_after")
-    with tempfile.TemporaryDirectory(dir=AUDIO) as work:
+    with tempfile.TemporaryDirectory(dir=audio_dir) as work:
         staged = []
         for segment in manifest["segments"]:
             source = PUBLIC / segment["path"]
@@ -100,8 +105,8 @@ def main():
         # Validate all clips before publishing any replacement.
         for target, source in staged:
             target.replace(source)
-        for path in (MANIFEST, PROJECT_MANIFEST):
-            if updated != path.read_text():
+        for path in (manifest_path, project_manifest_path):
+            if path.exists() and updated != path.read_text():
                 path.write_text(updated)
 
 

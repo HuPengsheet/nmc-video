@@ -24,14 +24,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = ROOT.parent
-DEFAULT_OUTPUT = REPO_ROOT / "out/public/media/2026-w50-github-weekly/official"
 RAW_GITHUB = "https://raw.githubusercontent.com"
 FPS = 30
-ORCA = "stablyai/orca"
-ORCA_FEATURES = "docs/assets/readme-features"
-STRATA = "Niko1221/Strata"
-OPENUI = "thesysdev/openui"
-ARCHIFY = "tt-a1i/archify"
 
 
 @dataclass(frozen=True)
@@ -50,43 +44,11 @@ class Asset:
         return f"{RAW_GITHUB}/{self.repository}/HEAD/{self.source}"
 
 
-ASSETS = (
-    Asset(ORCA, "docs/assets/readme-hero.jpg", "orca-hero.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/orchestration.poster.jpg", "orca-orchestration.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/orchestration.webp", "orca-orchestration.mp4",
-          poster="orca-orchestration.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/bots.poster.jpg", "orca-bots.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/bots.webp", "orca-bots.mp4", poster="orca-bots.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/github-linear-tasks.poster.jpg", "orca-linear-pr.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/github-linear-tasks.webp", "orca-linear-pr.mp4",
-          poster="orca-linear-pr.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/annotate-ai-diffs.poster.jpg", "orca-diffs.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/mobile-companion.poster.jpg", "orca-mobile.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/mobile-companion.webp", "orca-mobile.mp4",
-          poster="orca-mobile.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/chat-or-terminal.poster.jpg", "orca-chat-terminal.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/orca-cli.poster.jpg", "orca-cli.jpg"),
-    Asset(ORCA, f"{ORCA_FEATURES}/remote.poster.jpg", "orca-remote.jpg", optional=True),
-    Asset(ORCA, f"{ORCA_FEATURES}/remote.webp", "orca-remote.mp4", optional=True,
-          poster="orca-remote.jpg"),
-    Asset(STRATA, "docs/media/app-chat.png", "strata-app-chat.png"),
-    Asset(STRATA, "docs/media/terminal-monitor.png", "strata-terminal-monitor.png"),
-    Asset(STRATA, "docs/media/runpagoda.png", "strata-runpagoda.png"),
-    Asset(STRATA, "docs/media/pagoda-preview.webp", "strata-preview.mp4",
-          limit_seconds=8, frame="strata-preview.png", frame_at_ms=6000),
-    Asset(OPENUI, "assets/banner.png", "openui-banner.png"),
-    Asset(OPENUI, "assets/demo.gif", "openui-demo.mp4",
-          frame="openui-demo-frame.png", frame_at_ms=12000),
-    Asset(ARCHIFY, "docs/assets/archify-readme-hero.png", "archify-hero.png"),
-    Asset(ARCHIFY, "docs/assets/archify-architecture.png", "archify-architecture.png"),
-    Asset(ARCHIFY, "docs/assets/archify-dataflow.png", "archify-dataflow.png"),
-    Asset(ARCHIFY, "docs/assets/archify-sequence.png", "archify-sequence.png"),
-    Asset(ARCHIFY, "docs/assets/archify-erd.png", "archify-erd.png"),
-    Asset(ARCHIFY, "docs/assets/archify-class.png", "archify-class.png"),
-    Asset(ARCHIFY, "docs/assets/archify-lifecycle.png", "archify-lifecycle.png"),
-    Asset(ARCHIFY, "docs/assets/archify-demo-lens.png", "archify-demo-lens.png"),
-    Asset(ARCHIFY, "docs/assets/archify-live-proof.gif", "archify-live-proof.mp4"),
-)
+def load_assets(config_path: Path):
+    raw = json.loads(config_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, list) or not raw:
+        raise ValueError(f"{config_path} must be a non-empty JSON array of asset definitions")
+    return tuple(Asset(**entry) for entry in raw)
 
 IMAGE_CODECS = {".jpg": "mjpeg", ".png": "png"}
 ANIMATION_FORMATS = {".webp": "WEBP", ".gif": "GIF"}
@@ -265,12 +227,14 @@ def main():
         "Run with uv run scripts/fetch-repo-media.py or with Python and Pillow installed. "
         "ffmpeg with libx264 and ffprobe must be on PATH."
     ))
-    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--config", type=Path, required=True, help="JSON array of { repository, source, output, ... }")
+    parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     for executable in ("ffmpeg", "ffprobe"):
         if shutil.which(executable) is None:
             parser.error(f"{executable} is required on PATH")
 
+    assets = load_assets(args.config.resolve())
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     files = []
@@ -279,7 +243,7 @@ def main():
         scratch = Path(directory)
         (scratch / "verified").mkdir()
         with ThreadPoolExecutor(max_workers=4) as pool:
-            pending = [(asset, pool.submit(fetch, asset, scratch)) for asset in ASSETS]
+            pending = [(asset, pool.submit(fetch, asset, scratch)) for asset in assets]
             for asset, future in pending:
                 try:
                     entries = future.result()

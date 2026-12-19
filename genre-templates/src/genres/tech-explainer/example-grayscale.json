@@ -1,0 +1,15 @@
+{
+  "voice": "",
+  "hook": {
+    "topic":"灰度量化","question":"猫毛为什么连成一片？","context":"同一张图 · 不压缩 · 只算像素",
+    "left":{"layers":8,"value":"640 KB","label":"8 位灰度"},
+    "right":{"layers":2,"value":"160 KB","label":"2 位灰度"},
+    "badge":"省下 75%","coverNote":"800 × 800 像素，按位紧密存储"
+  },
+  "shots":[
+    {"kind":"hook","frames":150,"cues":[{"at":80,"text":"分辨率没动，两张图都是 800 × 800"}]},
+    {"kind":"grid","frames":180,"overline":"同一位置 · 每一行代表一个像素","title":"每个像素少存了 6 位","before":8,"after":2,"unit":"位","note":"亮度等级从 256 种变成 4 种","cues":[{"at":0,"text":"原来每个像素有 8 位记录亮度"},{"at":88,"text":"现在只有 2 位，能表示 4 种亮度"}]},
+    {"kind":"ruler","frames":240,"overline":"亮度从 0 到 255 · 均匀取 4 级","title":"两根猫毛变成同一种灰","origin":0,"step":85,"intervals":3,"values":[72,99],"note":"都离 85 最近","cues":[{"at":0,"text":"假设两根猫毛的亮度是 72 和 99"},{"at":107,"text":"取最近一档，它们都会变成 85"}]},
+    {"kind":"merge","frames":150,"overline":"分辨率相同 · 灰度级数不同","title":"丢掉的是明暗差别","inputs":["72","99"],"output":"85","cues":[{"at":0,"text":"同一个灰色，还能看出原来的差别吗？"},{"at":75,"text":"相邻的毛发就这样连成了一片"}]}
+  ]
+}

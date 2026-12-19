@@ -1,342 +1,187 @@
 {
-  "issue": "2026-W50",
-  "snapshotDate": "2026-12-10",
-  "media": {
-    "trendingScreenshot": "media/2026-w50-github-weekly/web/trending-weekly.png",
-    "trendingSize": {
-      "width": 2880,
-      "height": 2000
-    }
-  },
+  "issue": "2026-W00 · 示例期次",
+  "snapshotDate": "2026-01-01",
   "projects": [
     {
-      "id": "orca",
+      "id": "project-one",
       "rank": 1,
       "featured": true,
-      "name": "Orca",
-      "repo": "stablyai/orca",
-      "stars": 171731,
-      "gain": 17969,
-      "forks": 11019,
+      "name": "AlphaDeck",
+      "repo": "example-org/alpha-deck",
+      "icon": "board",
+      "stars": 18400,
+      "gain": 6200,
+      "forks": 1420,
       "language": "TypeScript",
       "license": "MIT",
-      "summary": "多助手并行开发",
-      "home": "orca.dev",
-      "about": "开源 Agent IDE，连接现有订阅，协同多个编程助手。",
-      "media": {
-        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-orca.png",
-        "repoSize": {
-          "width": 2880,
-          "height": 2300
-        },
-        "starsFocus": {
-          "left": 72,
-          "top": 75.1,
-          "width": 10.1,
-          "height": 3.2
-        },
-        "thumbnail": "media/2026-w50-github-weekly/official/orca-hero.jpg",
-        "images": {
-          "hero": "media/2026-w50-github-weekly/official/orca-hero.jpg",
-          "orchestration": "media/2026-w50-github-weekly/official/orca-orchestration.jpg",
-          "bots": "media/2026-w50-github-weekly/official/orca-bots.jpg",
-          "linearPr": "media/2026-w50-github-weekly/official/orca-linear-pr.jpg",
-          "diffs": "media/2026-w50-github-weekly/official/orca-diffs.jpg",
-          "mobile": "media/2026-w50-github-weekly/official/orca-mobile.jpg",
-          "chatTerminal": "media/2026-w50-github-weekly/official/orca-chat-terminal.jpg",
-          "cli": "media/2026-w50-github-weekly/official/orca-cli.jpg",
-          "remote": "media/2026-w50-github-weekly/official/orca-remote.jpg",
-          "site": "media/2026-w50-github-weekly/web/site-orca.png"
-        },
-        "videos": {
-          "orchestration": {
-            "src": "media/2026-w50-github-weekly/official/orca-orchestration.mp4",
-            "durationInFrames": 375,
-            "sourceFps": 30
-          },
-          "bots": {
-            "src": "media/2026-w50-github-weekly/official/orca-bots.mp4",
-            "durationInFrames": 508,
-            "sourceFps": 30
-          },
-          "linearPr": {
-            "src": "media/2026-w50-github-weekly/official/orca-linear-pr.mp4",
-            "durationInFrames": 345,
-            "sourceFps": 30
-          },
-          "mobile": {
-            "src": "media/2026-w50-github-weekly/official/orca-mobile.mp4",
-            "durationInFrames": 315,
-            "sourceFps": 30
-          },
-          "remote": {
-            "src": "media/2026-w50-github-weekly/official/orca-remote.mp4",
-            "durationInFrames": 357,
-            "sourceFps": 30
-          }
-        }
-      }
+      "summary": "多任务编排工作台，把多个本地代理收进同一视图",
+      "home": "example.dev/alpha-deck",
+      "install": "npx alpha-deck@latest",
+      "tags": ["macOS", "Linux", "Windows"]
     },
     {
-      "id": "strata",
+      "id": "project-two",
       "rank": 2,
       "featured": false,
-      "name": "Strata",
-      "repo": "Niko1221/Strata",
-      "stars": 59486,
-      "gain": 8593,
-      "forks": 6869,
-      "language": "C++",
-      "license": "MIT",
-      "summary": "在自己电脑跑模型",
-      "home": "github.com/Niko1221/Strata",
-      "about": "在 Windows、Linux 与 macOS 本地运行大语言模型。",
-      "media": {
-        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-strata.png",
-        "repoSize": {
-          "width": 2880,
-          "height": 2300
-        },
-        "starsFocus": {
-          "left": 72,
-          "top": 49.3,
-          "width": 10.1,
-          "height": 3.2
-        },
-        "thumbnail": "media/2026-w50-github-weekly/official/strata-app-chat.png",
-        "images": {
-          "appChat": "media/2026-w50-github-weekly/official/strata-app-chat.png",
-          "terminalMonitor": "media/2026-w50-github-weekly/official/strata-terminal-monitor.png",
-          "runpagoda": "media/2026-w50-github-weekly/official/strata-runpagoda.png",
-          "preview": "media/2026-w50-github-weekly/official/strata-preview.png"
-        },
-        "videos": {
-          "preview": {
-            "src": "media/2026-w50-github-weekly/official/strata-preview.mp4",
-            "durationInFrames": 240,
-            "sourceFps": 30
-          }
-        }
-      }
+      "name": "LocalRun",
+      "repo": "example-org/local-run",
+      "icon": "chip",
+      "stars": 11200,
+      "gain": 3950,
+      "forks": 860,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "summary": "轻量本地模型运行器，低显存设备也能直接启动",
+      "home": "example.dev/local-run",
+      "install": "brew install local-run",
+      "tags": ["Apple", "NVIDIA", "AMD"]
     },
     {
-      "id": "design",
+      "id": "project-three",
       "rank": 3,
       "featured": false,
-      "name": "Awesome Design MD",
-      "repo": "VoltAgent/awesome-design-md",
-      "stars": 138517,
-      "gain": 7360,
-      "forks": 15107,
-      "language": null,
-      "license": "MIT",
-      "summary": "让助手按设计规范写 UI",
-      "home": "getdesign.md/design-md-pro",
-      "about": "给编程助手使用的纯文本设计规范库。",
-      "media": {
-        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-design-md.png",
-        "repoSize": {
-          "width": 2880,
-          "height": 2300
-        },
-        "starsFocus": {
-          "left": 72,
-          "top": 63.8,
-          "width": 10.1,
-          "height": 3.2
-        },
-        "thumbnail": "media/2026-w50-github-weekly/web/site-getdesign-gallery.png",
-        "images": {
-          "site": "media/2026-w50-github-weekly/web/site-getdesign.png",
-          "anthropic": "media/2026-w50-github-weekly/web/site-getdesign-anthropic.png",
-          "claude": "media/2026-w50-github-weekly/web/site-getdesign-claude.png",
-          "gallery": "media/2026-w50-github-weekly/web/site-getdesign-gallery.png"
-        },
-        "videos": {}
-      }
-    },
-    {
-      "id": "openui",
-      "rank": 4,
-      "featured": false,
-      "name": "OpenUI",
-      "repo": "thesysdev/openui",
-      "stars": 22332,
-      "gain": 6157,
-      "forks": 1742,
+      "name": "ChartKit",
+      "repo": "example-org/chart-kit",
+      "icon": "chart",
+      "stars": 8600,
+      "gain": 2740,
+      "forks": 610,
       "language": "TypeScript",
       "license": "MIT",
-      "summary": "让 AI 回复变成交互界面",
-      "home": "openui.com",
-      "about": "流式生成图表、表单与可操作的消息卡片。",
-      "media": {
-        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-openui.png",
-        "repoSize": {
-          "width": 2880,
-          "height": 2300
-        },
-        "starsFocus": {
-          "left": 72,
-          "top": 57.5,
-          "width": 10.1,
-          "height": 3.2
-        },
-        "thumbnail": "media/2026-w50-github-weekly/official/openui-demo-frame.png",
-        "images": {
-          "banner": "media/2026-w50-github-weekly/official/openui-banner.png",
-          "demoFrame": "media/2026-w50-github-weekly/official/openui-demo-frame.png",
-          "site": "media/2026-w50-github-weekly/web/site-openui.png"
-        },
-        "videos": {
-          "demo": {
-            "src": "media/2026-w50-github-weekly/official/openui-demo.mp4",
-            "durationInFrames": 598,
-            "sourceFps": 30
-          }
-        }
-      }
-    },
-    {
-      "id": "archify",
-      "rank": 5,
-      "featured": false,
-      "name": "Archify",
-      "repo": "tt-a1i/archify",
-      "stars": 107252,
-      "gain": 4378,
-      "forks": 7423,
-      "language": "JavaScript",
-      "license": "Apache-2.0",
-      "summary": "把代码库画成图",
-      "home": "archify.si",
-      "about": "把代码库、方案和架构变成交互图与单页说明。",
-      "media": {
-        "repoScreenshot": "media/2026-w50-github-weekly/web/repo-archify.png",
-        "repoSize": {
-          "width": 2880,
-          "height": 2300
-        },
-        "starsFocus": {
-          "left": 72,
-          "top": 85.6,
-          "width": 10.1,
-          "height": 3.2
-        },
-        "thumbnail": "media/2026-w50-github-weekly/official/archify-hero.png",
-        "images": {
-          "hero": "media/2026-w50-github-weekly/official/archify-hero.png",
-          "architecture": "media/2026-w50-github-weekly/official/archify-architecture.png",
-          "dataflow": "media/2026-w50-github-weekly/official/archify-dataflow.png",
-          "sequence": "media/2026-w50-github-weekly/official/archify-sequence.png",
-          "erd": "media/2026-w50-github-weekly/official/archify-erd.png",
-          "class": "media/2026-w50-github-weekly/official/archify-class.png",
-          "lifecycle": "media/2026-w50-github-weekly/official/archify-lifecycle.png",
-          "demoLens": "media/2026-w50-github-weekly/official/archify-demo-lens.png",
-          "gallery": "media/2026-w50-github-weekly/web/site-archify-gallery.png"
-        },
-        "videos": {
-          "liveProof": {
-            "src": "media/2026-w50-github-weekly/official/archify-live-proof.mp4",
-            "durationInFrames": 162,
-            "sourceFps": 30
-          }
-        }
-      }
+      "summary": "根据代码库自动生成架构图和数据流图",
+      "home": "example.dev/chart-kit",
+      "install": "npm i -g chart-kit",
+      "tags": ["CLI", "MCP", "SVG"]
     }
   ],
-  "orca": {
-    "assistants": [
-      "Claude Code",
-      "Codex",
-      "Grok",
-      "Antigravity",
-      "OpenCode"
-    ],
-    "channels": [
-      "Slack",
-      "Linear",
-      "GitHub"
-    ],
-    "platforms": [
-      "macOS",
-      "Windows",
-      "Linux"
-    ],
-    "download": "orca.dev/download"
-  },
-  "strata": {
-    "qwen": "Qwen4-35B-A3B",
-    "qwenVram": 6,
-    "qwenMacMemory": 16,
-    "inkling": "Inkling 2 Mini",
-    "inklingVram": 4,
-    "packs": [
-      {
-        "name": "SQ-10",
-        "size": "10.47 GB",
-        "recommended": 12
-      },
-      {
-        "name": "SQ-15",
-        "size": "14.35 GB",
-        "recommended": 16
-      },
-      {
-        "name": "SQ-20",
-        "size": "19.37 GB",
-        "recommended": 24
-      }
-    ],
-    "hardware": [
-      "Intel",
-      "AMD",
-      "NVIDIA",
-      "Apple"
-    ],
-    "platforms": [
-      "Windows",
-      "Linux",
-      "macOS"
-    ]
-  },
-  "design": {
-    "count": 134,
-    "brands": [
-      "Anthropic",
-      "Claude",
-      "DeepSeek",
-      "Midjourney",
-      "ElevenLabs",
-      "Hugging Face"
-    ],
-    "file": "DESIGN.md",
-    "buildFile": "AGENTS.md"
-  },
-  "openui": {
-    "maxTokenSavings": 67,
-    "language": "OpenUI Lang",
-    "frameworks": [
-      "React",
-      "Vue",
-      "Svelte",
-      "Angular",
-      "SwiftUI",
-      "Jetpack Compose"
-    ],
-    "command": "npx @openuidev/cli@latest create --name genui-chat-app"
-  },
-  "archify": {
-    "diagramCount": 10,
-    "styleCount": 4,
-    "installs": "200K+",
-    "resolution": "1080p",
-    "assistants": [
-      "Claude Code",
-      "Codex",
-      "Cursor",
-      "OpenCode",
-      "Copilot"
-    ],
-    "installPrompt": "请阅读 https://github.com/tt-a1i/archify 的安装说明，为当前助手安装 Archify。"
-  }
+  "shots": [
+    {
+      "id": "01-hook",
+      "chapter": "intro",
+      "kind": "hook",
+      "frames": 120,
+      "kicker": "GITHUB WEEKLY",
+      "headline": "本周开源热榜速览",
+      "detail": "从榜单中挑选值得上手的开源项目",
+      "highlightNumber": "+6,200",
+      "highlightLabel": "榜首一周新增 Star",
+      "subtitles": [
+        { "text": "本周 GitHub 热榜里，榜首一周涨了六千多星", "startFrame": 10, "endFrame": 108 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "02-overview",
+      "chapter": "intro",
+      "kind": "overview",
+      "frames": 135,
+      "title": "本期挑选的开源项目",
+      "detail": "按周增星排序，先重点看榜首，再速览其余项目",
+      "subtitles": [
+        { "text": "本期按周增星顺序，依次看这几个开源项目", "startFrame": 10, "endFrame": 122 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "03-p1-rank",
+      "chapter": "project-one",
+      "kind": "project-rank",
+      "projectId": "project-one",
+      "frames": 135,
+      "title": "多任务编排工作台",
+      "detail": "把多个本地代理收进同一视图",
+      "badge": "本期重点",
+      "subtitles": [
+        { "text": "第一个重点看 AlphaDeck，解决多终端切换混乱的问题", "startFrame": 14, "endFrame": 122 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "04-p1-feature",
+      "chapter": "project-one",
+      "kind": "project-feature",
+      "projectId": "project-one",
+      "frames": 150,
+      "title": "隔离工作树，并行推进任务",
+      "detail": "每个代理独立分支，互不覆盖改动",
+      "metricValue": "3x",
+      "metricLabel": "并行任务切换效率",
+      "bullets": [
+        "自动创建独立工作树，任务之间不串改",
+        "统一汇总 Diff 审查与测试状态",
+        "支持本地终端与远程节点协同"
+      ],
+      "tags": ["macOS", "Linux", "Windows"],
+      "subtitles": [
+        { "text": "它把任务拆到独立工作树里并行跑，改完统一看 Diff", "startFrame": 8, "endFrame": 138 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "05-p1-install",
+      "chapter": "project-one",
+      "kind": "project-install",
+      "projectId": "project-one",
+      "frames": 135,
+      "title": "一行命令即可上手",
+      "detail": "开源免费，直接复用本地环境",
+      "command": "npx alpha-deck@latest",
+      "terminal": true,
+      "tags": ["MIT", "TypeScript", "CLI"],
+      "subtitles": [
+        { "text": "直接用 npx 就能跑起来，MIT 协议开源", "startFrame": 8, "endFrame": 122 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "06-p2-rank",
+      "chapter": "project-two",
+      "kind": "project-rank",
+      "projectId": "project-two",
+      "frames": 120,
+      "title": "轻量本地模型运行器",
+      "detail": "低显存设备也能直接启动",
+      "subtitles": [
+        { "text": "第二个项目 LocalRun，主打低门槛本地运行模型", "startFrame": 14, "endFrame": 108 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "07-p3-rank",
+      "chapter": "project-three",
+      "kind": "project-rank",
+      "projectId": "project-three",
+      "frames": 120,
+      "title": "代码库自动出架构图",
+      "detail": "把目录和调用关系直接画成矢量图",
+      "subtitles": [
+        { "text": "第三个项目 ChartKit，直接扫代码库生成架构图", "startFrame": 14, "endFrame": 108 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "08-recap",
+      "chapter": "outro",
+      "kind": "recap",
+      "frames": 120,
+      "title": "本期项目一句话回顾",
+      "detail": "按需选一个直接试试",
+      "subtitles": [
+        { "text": "这几个项目各有侧重，挑你当下最用得上的试试", "startFrame": 12, "endFrame": 108 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "09-signoff",
+      "chapter": "outro",
+      "kind": "signoff",
+      "frames": 105,
+      "title": "GitHub 本周热榜",
+      "subtitle": "所有项目数据以仓库实时页面为准",
+      "subtitles": [
+        { "text": "这期热榜就聊到这里，我们下期见", "startFrame": 8, "endFrame": 84 }
+      ],
+      "sfx": []
+    }
+  ]
 }

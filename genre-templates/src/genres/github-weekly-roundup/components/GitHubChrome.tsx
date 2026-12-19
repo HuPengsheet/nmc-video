@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { clamp01, enter } from '../engine/springs';
-import { content } from '../schema';
 import { StarIcon, numberLabel } from '../styles/tactile-canvas/icons';
 import { StickerTag } from '../styles/tactile-canvas/primitives';
 import { COLORS } from '../styles/tactile-canvas/tokens';
@@ -12,7 +11,7 @@ const FRAME_INSET = MEDIA_FRAME_BORDER * 2;
 const GITHUB_SOURCE = '来源：GitHub';
 
 export type TrendingBoardCardProps = {
-  screenshot?: string;
+  screenshot: string;
   screenshotSize?: ScreenshotSize;
   width?: number;
   height?: number;
@@ -26,8 +25,8 @@ export type TrendingBoardCardProps = {
 };
 
 export const TrendingBoardCard = ({
-  screenshot = content.media.trendingScreenshot,
-  screenshotSize = content.media.trendingSize,
+  screenshot,
+  screenshotSize = { width: 2880, height: 2000 },
   width = 1150,
   height = 568,
   style,
@@ -67,9 +66,8 @@ export const RepoDetailShowcase = ({
 }: RepoDetailShowcaseProps) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames: sequenceDuration } = useVideoConfig();
-  const knownCapture = content.projects.find(({media}) => media.repoScreenshot === screenshot)?.media;
-  const sourceSize = screenshotSize ?? knownCapture?.repoSize ?? {width: 2880, height: 2300};
-  const focus = starsFocus ?? knownCapture?.starsFocus ?? {left: 72, top: 64, width: 10, height: 4};
+  const sourceSize = screenshotSize ?? {width: 2880, height: 2300};
+  const focus = starsFocus ?? {left: 72, top: 64, width: 10, height: 4};
   const duration = durationInFrames ?? Math.min(sequenceDuration, fps * 6);
   const push = interpolate(frame, [duration * 0.36, duration * 0.68], [0, 1], {
     easing: Easing.inOut(Easing.cubic), extrapolateLeft: 'clamp', extrapolateRight: 'clamp',

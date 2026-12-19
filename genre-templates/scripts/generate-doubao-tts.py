@@ -21,7 +21,6 @@ from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EPISODE = "2026-w50-github-weekly"
 API_URL = "https://voice.cn-beijing.volces.com/api/v3/text-to-speech/{voice_id}/streaming"
 DEFAULT_VOICE_ID = "multi_male_kuailexiaodong_v3_uranus_bigtts"
 MODEL_ID = "doubao-seed-tts-3.0"
@@ -349,7 +348,8 @@ def write_atomic(path, content):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project", default=EPISODE, help="directory name under projects/")
+    parser.add_argument("--project", required=True, help="project directory name under ../out/")
+    parser.add_argument("--script", type=Path, help="override path to segmented Markdown script (default: ../out/<project>/02-script.md)")
     parser.add_argument("--workers", type=int, default=2, choices=(1, 2, 3))
     parser.add_argument("--force", action="store_true", help="regenerate valid audio too")
     parser.add_argument("--segment", action="append", default=[],
@@ -368,12 +368,12 @@ def main():
     if not all(shutil.which(command) for command in ("ffprobe", "ffmpeg")):
         parser.error("ffprobe and ffmpeg are required")
 
-    project = ROOT / "projects" / args.project
     out_root = ROOT.parent / "out"
     output = out_root / "public" / "audio" / args.project
     episode_out = out_root / args.project
     alignment_dir = episode_out / "doubao-tts-3.0-align"
-    segments = read_segments(project / "02-script.md")
+    script_path = args.script if args.script else episode_out / "02-script.md"
+    segments = read_segments(script_path)
     reruns = set(args.segment)
     if reruns - {segment["id"] for segment in segments}:
         parser.error("Unknown --segment ID")
@@ -405,7 +405,7 @@ def main():
             target_dir = output if path.suffix == ".mp3" else alignment_dir
             path.replace(target_dir / path.name)
         write_atomic(episode_out / "captions.srt", srt)
-        write_atomic(project / "audio-manifest.json", manifest)
+        write_atomic(episode_out / "audio-manifest.json", manifest)
         write_atomic(output / "manifest.json", manifest)
 
     durations = [duration for duration, _ in takes]

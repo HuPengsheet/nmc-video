@@ -1,6 +1,6 @@
 /**
- * 片种时间轴：分镜顺序与时长全部写死。
- * 竖屏节奏：8 个切点，单镜不超过 6 秒，前 3.5 秒完成钩子。
+ * 片种时间轴：分镜顺序固定，总时长与单镜时长不限。
+ * 默认帧数仅作参考，可通过 content.json 的 sceneFrames 按内容或配音自由调整。
  */
 export const SCENE_ORDER = [
   'hook',
@@ -14,9 +14,10 @@ export const SCENE_ORDER = [
 ] as const;
 
 export type SceneId = (typeof SCENE_ORDER)[number];
+export type SceneFramesOverride = Partial<Record<SceneId, number>>;
 
-/** 每个分镜的固定帧数（30fps）。合计 1110 帧 = 37 秒。 */
-export const SCENE_FRAMES: Readonly<Record<SceneId, number>> = {
+/** 每个分镜的默认帧数（30fps）。可通过 sceneFrames 覆盖，不限时长。 */
+export const DEFAULT_SCENE_FRAMES: Readonly<Record<SceneId, number>> = {
   hook: 105,
   positioning: 150,
   tiers: 135,
@@ -26,6 +27,8 @@ export const SCENE_FRAMES: Readonly<Record<SceneId, number>> = {
   install: 180,
   cta: 150,
 };
+
+export const SCENE_FRAMES: Readonly<Record<SceneId, number>> = DEFAULT_SCENE_FRAMES;
 
 export const SCENE_LABELS: Readonly<Record<SceneId, string>> = {
   hook: '开场',
@@ -38,20 +41,38 @@ export const SCENE_LABELS: Readonly<Record<SceneId, string>> = {
   cta: '结尾',
 };
 
-export const SCENE_START: Readonly<Record<SceneId, number>> = SCENE_ORDER.reduce(
-  (acc, id, i) => {
-    acc[id] = i === 0 ? 0 : acc[SCENE_ORDER[i - 1]] + SCENE_FRAMES[SCENE_ORDER[i - 1]];
-    return acc;
-  },
-  {} as Record<SceneId, number>,
-);
+export const buildTimeline = (overrides?: SceneFramesOverride) => {
+  const frames = {} as Record<SceneId, number>;
+  const start = {} as Record<SceneId, number>;
+  let cursor = 0;
 
-export const TOTAL_FRAMES = SCENE_ORDER.reduce((sum, id) => sum + SCENE_FRAMES[id], 0);
+  for (const id of SCENE_ORDER) {
+    const duration = overrides?.[id] ?? DEFAULT_SCENE_FRAMES[id];
+    frames[id] = duration;
+    start[id] = cursor;
+    cursor += duration;
+  }
 
-export const sceneAt = (frame: number): SceneId => {
+  return {
+    frames: frames as Readonly<Record<SceneId, number>>,
+    start: start as Readonly<Record<SceneId, number>>,
+    totalFrames: cursor,
+  };
+};
+
+const defaultTimeline = buildTimeline();
+
+export const SCENE_START: Readonly<Record<SceneId, number>> = defaultTimeline.start;
+
+export const TOTAL_FRAMES = defaultTimeline.totalFrames;
+
+export const sceneAt = (
+  frame: number,
+  start: Readonly<Record<SceneId, number>> = SCENE_START,
+): SceneId => {
   let current: SceneId = SCENE_ORDER[0];
   for (const id of SCENE_ORDER) {
-    if (frame >= SCENE_START[id]) current = id;
+    if (frame >= start[id]) current = id;
   }
   return current;
 };

@@ -2,39 +2,38 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
+const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
 const chromePath = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const outputPath = 'out/public/media/2026-w50-github-weekly/web';
-const outputDir = fileURLToPath(new URL(`../../${outputPath}/`, import.meta.url));
 const viewport = { width: 1440, height: 1000, deviceScaleFactor: 2, mobile: false };
 const idleMilliseconds = 2300;
 
-const pages = [
-  { name: 'trending-weekly', url: 'https://github.com/trending?since=weekly', kind: 'trending' },
-  { name: 'repo-orca', url: 'https://github.com/stablyai/orca', kind: 'repository' },
-  { name: 'repo-strata', url: 'https://github.com/Niko1221/Strata', kind: 'repository' },
-  { name: 'repo-design-md', url: 'https://github.com/VoltAgent/awesome-design-md', kind: 'repository' },
-  { name: 'repo-openui', url: 'https://github.com/thesysdev/openui', kind: 'repository' },
-  { name: 'repo-archify', url: 'https://github.com/tt-a1i/archify', kind: 'repository' },
-  { name: 'site-orca', url: 'https://orca.dev' },
-  { name: 'site-getdesign', url: 'https://getdesign.md' },
-  // The homepage lists designs in rows. Its Website catalog contains the visual cards.
-  { name: 'site-getdesign-gallery', url: 'https://getdesign.md/design-md', scroll: 420 },
-  { name: 'site-getdesign-anthropic', url: 'https://getdesign.md/anthropic/design-md' },
-  {
-    name: 'site-getdesign-claude',
-    url: 'https://getdesign.md/claude/design-md',
-    fallback: { name: 'site-getdesign-deepseek', url: 'https://getdesign.md/deepseek/design-md' },
-  },
-  { name: 'site-openui', url: 'https://www.openui.com' },
-  { name: 'site-archify-gallery', url: 'https://archify.si/gallery.html', scroll: 760 },
-];
+function parseArgs(argv) {
+  let configPath;
+  let outputDir;
+  const names = [];
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--config') configPath = argv[++i];
+    else if (argv[i] === '--output') outputDir = argv[++i];
+    else names.push(argv[i]);
+  }
+  if (!configPath || !outputDir) {
+    throw new Error('Usage: node scripts/capture-web-screens.mjs --config <pages.json> --output <dir> [name ...]');
+  }
+  return { configPath: resolve(configPath), outputDir: resolve(outputDir), requested: new Set(names) };
+}
+
+const { configPath, outputDir, requested } = parseArgs(process.argv.slice(2));
+const outputPath = relative(repoRoot, outputDir).replaceAll('\\', '/');
+const pages = JSON.parse(await readFile(configPath, 'utf8'));
+if (!Array.isArray(pages) || pages.length === 0) {
+  throw new Error(`${configPath} must be a non-empty JSON array of { name, url, kind?, scroll?, fallback? }`);
+}
 
 // Pass screenshot names without .png to refresh just those entries.
-const requested = new Set(process.argv.slice(2));
 const selectedPages = pages.filter(({ name }) => requested.size === 0 || requested.has(name));
 if (requested.size && selectedPages.length !== requested.size) {
   throw new Error(`Unknown screenshot name. Available names: ${pages.map(({ name }) => name).join(', ')}`);

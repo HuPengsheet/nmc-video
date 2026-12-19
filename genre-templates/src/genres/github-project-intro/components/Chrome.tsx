@@ -1,6 +1,12 @@
-import { interpolate, useCurrentFrame } from 'remotion';
+import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { alpha } from '../engine/color';
-import { SCENE_LABELS, SCENE_ORDER, TOTAL_FRAMES, sceneAt } from '../timeline';
+import {
+  SCENE_LABELS,
+  SCENE_ORDER,
+  SCENE_START,
+  sceneAt,
+  type SceneId,
+} from '../timeline';
 import { COLORS, MONO_FONT_STACK } from '../styles/tactile-canvas/tokens';
 import { StarIcon, formatCount } from '../styles/tactile-canvas/icons';
 
@@ -8,20 +14,37 @@ type ChromeProps = {
   owner: string;
   name: string;
   stars: number;
+  start?: Readonly<Record<SceneId, number>>;
+  totalFrames?: number;
 };
 
 /** 竖屏固定外围：仓库身份、章节序号、右侧竖向进度线。开场后淡入。 */
-export const Chrome = ({ owner, name, stars }: ChromeProps) => {
+export const Chrome = ({
+  owner,
+  name,
+  stars,
+  start = SCENE_START,
+  totalFrames,
+}: ChromeProps) => {
   const frame = useCurrentFrame();
-  const visible = interpolate(frame, [60, 84], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const { durationInFrames } = useVideoConfig();
+  const total = Math.max(1, totalFrames ?? durationInFrames);
+  const fadeEnd = Math.min(84, start.positioning);
+  const fadeStart = Math.max(0, fadeEnd - 24);
+  const visible =
+    fadeEnd <= fadeStart
+      ? frame >= fadeEnd
+        ? 1
+        : 0
+      : interpolate(frame, [fadeStart, fadeEnd], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
   if (visible <= 0) return null;
 
-  const scene = sceneAt(frame);
+  const scene = sceneAt(frame, start);
   const index = SCENE_ORDER.indexOf(scene) + 1;
-  const progress = Math.min(1, frame / TOTAL_FRAMES);
+  const progress = Math.min(1, frame / total);
 
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: visible, pointerEvents: 'none' }}>

@@ -1,0 +1,15 @@
+export const STYLE_LOCK = 'technical-diagrams' as const;
+export const ink = '#20242c';
+export const sans = 'Helvetica Neue, PingFang SC, Noto Sans CJK SC, sans-serif';
+export const ms = 'Menlo, monospace';
+export const V = '#603bfa',
+  G = '#ffbf39',
+  C = '#62ead6',
+  N = '#11121c',
+  W = '#ffffff',
+  R = '#f26545',
+  paper = '#f9f9f6',
+  teal = '#077e72',
+  slate = '#525568',
+  border = '#d9d6e6',
+  wash = '#f1eff8';

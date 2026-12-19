@@ -5,9 +5,9 @@ import { CheckPill, Panel } from '../styles/tactile-canvas/primitives';
 import { COLORS, MONO_FONT_STACK } from '../styles/tactile-canvas/tokens';
 import { WindowBar, ramp, row } from '../scenes/SceneKit';
 
-export const AgentPromptBox = ({ text, start, finish, confirm, terminal = false, width = 1230, response }: {
+export const AgentPromptBox = ({ text, start, finish, confirm, terminal = false, width = 1230, response, responseIcon = 'chip' }: {
   text: string; start: number; finish: number; confirm: number;
-  terminal?: boolean; width?: number; response?: string;
+  terminal?: boolean; width?: number; response?: string; responseIcon?: string;
 }) => {
   const frame = useCurrentFrame();
   const letters = [...text];
@@ -46,7 +46,7 @@ export const AgentPromptBox = ({ text, start, finish, confirm, terminal = false,
           background: alpha(ink, 0.035), opacity: ramp(frame, confirm + 10, 14),
           fontSize: 23, fontWeight: 780,
         }}>
-          <BrandLogo name="archify" size={27} />
+          <BrandLogo name={responseIcon} size={27} />
           {response}
           <CheckIcon size={24} />
         </div>
