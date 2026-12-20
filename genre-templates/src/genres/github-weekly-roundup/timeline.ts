@@ -8,6 +8,7 @@ import type { PacedSegmentBase } from './scenes/SceneKit';
 
 export type PacedSegment = PacedSegmentBase & {
   shot: WeeklyShot;
+  seamlessToNext: boolean;
 };
 
 export type ProjectChapter = {
@@ -18,7 +19,7 @@ export type ProjectChapter = {
 
 const sounds = {
   whoosh: { volume: 0.25, duration: 9 },
-  pop: { volume: 0.20, duration: 5 },
+  pop: { volume: 0.2, duration: 5 },
   tick: { volume: 0.18, duration: 4 },
   chime: { volume: 0.24, duration: 12 },
 } as const;
@@ -55,6 +56,7 @@ export const buildTimeline = (props: GithubWeeklyRoundupProps) => {
       isChapterStart,
       localSubtitles: shot.subtitles,
       shot,
+      seamlessToNext: Boolean(props.shots[index + 1]?.seamlessFromPrev),
     };
   });
 
@@ -63,7 +65,11 @@ export const buildTimeline = (props: GithubWeeklyRoundupProps) => {
     const project = projectMap.get(segment.chapter);
     if (!project) continue;
     const last = projectChapters[projectChapters.length - 1];
-    if (last && last.project.id === project.id) {
+    if (
+      last &&
+      last.project.id === project.id &&
+      last.startFrame + last.durationFrames === segment.startFrame
+    ) {
       last.durationFrames += segment.durationFrames;
     } else {
       projectChapters.push({

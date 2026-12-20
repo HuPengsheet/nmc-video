@@ -1,7 +1,14 @@
-import { AbsoluteFill, Html5Audio as Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import {
+  AbsoluteFill,
+  Html5Audio as Audio,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
 import { ProjectCornerPill } from './components/ProjectCornerPill';
 import { SubtitleBar } from './components/SubtitleBar';
-import { EASE_CAMERA, EASE_SETTLE, sampleCamera } from './engine/camera';
+import { EASE_CAMERA, EASE_SETTLE } from './engine/camera';
 import { Stage } from './engine/Stage';
 import { clamp01 } from './engine/springs';
 import type { GithubWeeklyRoundupProps, Project } from './schema';
@@ -25,37 +32,18 @@ const Shot = ({
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const rank = segment.shot.kind === 'project-rank';
-  const camera = sampleCamera(frame, [
-    { at: 0, focusX: width / 2 - 6, focusY: height / 2 + 1, zoom: 0.994 },
-    {
-      at: Math.max(1, segment.durationFrames - 1),
-      focusX: width / 2 + (rank ? 13 : 5),
-      focusY: height / 2 - 4,
-      zoom: rank ? 1.025 : 1.012,
-      ease: EASE_CAMERA,
-    },
-  ]);
-  const enter = EASE_SETTLE(clamp01(frame / (segment.isChapterStart ? 10 : 8)));
-  const exit = isLast
+  const enter = segment.shot.seamlessFromPrev
     ? 1
-    : EASE_CAMERA(clamp01((segment.durationFrames - 1 - frame) / 7));
+    : EASE_SETTLE(clamp01(frame / (segment.isChapterStart ? 8 : 6)));
+  const exit =
+    isLast || segment.seamlessToNext ? 1 : EASE_CAMERA(clamp01((segment.durationFrames - 1 - frame) / 6));
 
   return (
     <CurrentSegmentContext.Provider value={segment}>
-      <AbsoluteFill
-        style={{
-          opacity: enter * exit,
-          translate: `0 ${14 * (1 - enter)}px`,
-          scale: (0.988 + 0.012 * enter) * (0.992 + 0.008 * exit),
-        }}
-      >
+      <AbsoluteFill style={{ opacity: enter * exit }}>
         <Stage
-          camera={{
-            x: camera.x + Math.sin(frame / 44) * 4,
-            y: camera.y + Math.cos(frame / 45) * 4,
-            zoom: camera.zoom,
-          }}
+          camera={{ x: width / 2, y: height / 2, zoom: 1 }}
+          roll={0}
           palette={foregroundPalette}
           dotPattern={false}
         >
@@ -93,10 +81,7 @@ export const GithubWeeklyRoundup = (props: GithubWeeklyRoundupProps) => {
           loopVolumeCurveBehavior="extend"
           volume={(frame) =>
             bgmVolume *
-            Math.min(
-              clamp01(frame / (0.5 * fps)),
-              clamp01((durationInFrames - 1 - frame) / (1.5 * fps)),
-            )
+            Math.min(clamp01(frame / (0.5 * fps)), clamp01((durationInFrames - 1 - frame) / (1.5 * fps)))
           }
         />
       )}

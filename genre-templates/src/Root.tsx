@@ -49,11 +49,10 @@ export const RemotionRoot = () => (
       height={1080}
       fps={30}
       durationInFrames={WEEKLY_FRAMES}
-      calculateMetadata={({ props }) => ({
-        durationInFrames: buildWeeklyTimeline(
-          githubWeeklyRoundupSchema.parse(props),
-        ).totalFrames,
-      })}
+      calculateMetadata={({ props }) => {
+        const parsed = githubWeeklyRoundupSchema.parse(props);
+        return {props: parsed, durationInFrames: buildWeeklyTimeline(parsed).totalFrames};
+      }}
     />
     <Composition
       id="TechExplainer"
