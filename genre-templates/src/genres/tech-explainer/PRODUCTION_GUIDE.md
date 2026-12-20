@@ -1,21 +1,21 @@
 # 用技术原理模板做下一期（完整制作流程）
 
-从 `genre-templates/` 执行命令。第一次使用先运行 `npm ci`，并创建 `../out/public`。具体项目的文案、设计稿、JSON 配置、音频和成片统一放在仓库根目录 `out/<项目名>/` 下，不写入 `genre-templates/`。
+从 `genre-templates/` 执行命令。首次使用先运行 `npm ci` 并创建 `../out/public`。具体项目的文案、设计稿、配置、音频与成片统一存放在仓库根目录 `out/<项目名>/`，不写入 `genre-templates/`。
 
 ## 制作流程总览（6 步）
 
-| 步骤 | 做什么 | 核心产物（位于 `../out/<项目名>/`） | 过关门槛 |
+| 步骤 | 做什么 | 核心产物（`../out/<项目名>/`） | 过关门槛 |
 | --- | --- | --- | --- |
-| 1 写稿与核实 | 按[视频文案风格规范](../../../../视频文案风格规范.md)定题、算例复核、写口播稿并建分镜表 | `storyboard.html`（第 1 步） | 逐句读顺、数字可手算复核，人工确认定稿 |
-| 2 连续视觉设计 | 先写连续镜头设计稿，规划持久化主角世界、跨章物理交接与极简锚点（**先不写代码不渲染**） | `continuity-design.md` | 全片无整屏擦除式卡片堆砌，交接路径清晰，确认后开工 |
-| 3 配音与对齐 | 用 TTS 合成人声并获取字词级时间戳（按需调整原生语速、裁剪长停顿），按需混入克制环境音与微音效 | `../out/public/audio/<项目名>/{voice,ambience,mix}.wav`、`captions.srt`、`storyboard.html` | 口语读法自然、字幕 100% 首词对齐且空格规范、响度达标、密钥不落盘 |
-| 4 样段试渲染 | 将设计稿与实测时间轴编译为 `04-content.json`，先只渲染首尾及跨章交接样段 | `04-content.json`、`samples/`、`qc/bridges.jpg` | 跨章交接投影偏差 ≤ 1 px、0 进度条、0 底部双行字、标签无碰撞 |
-| 5 全片与封面渲染 | 样段通过后渲染完整视频与 3:4 封面，并跑自动化回归与技术检测 | `final.mp4`、`cover.png`、`qc/overview.jpg`、`05-review.md` | `npm run check`、`storyboard validate`、`video:qa`、全帧字幕/纸白/黑场冻结与密钥扫描全通过 |
-| 6 看听签收与归档 | 人工正常速度完整看听确认后导出成品目录 | `YYYY-MM-DD-<视频标题>/`（含 `<标题>.mp4`、`<标题>.srt`、`<标题>-<比例>.png`） | 音画同步与整体节奏确认通过 |
+| 1 写稿与核实 | 按[视频文案风格规范](../../../../视频文案风格规范.md)定题、复算例、写口播稿并建分镜表 | `01-brief.md`、`02-script.md`、`storyboard.html` | 逐句读顺、数字可手算、单句字幕 ≤ 21 字符，定稿确认 |
+| 2 选型与视觉设计 | 选视觉路线（可混合），写 `continuity-design.md` 标清句号/重音、物件动作与镜界/交接（**先不写代码不渲染**） | `continuity-design.md`、`storyboard.html` | 通过“遮标自检”与数据一致核对，无空方框或 PPT 堆砌 |
+| 3 配音与对齐 | 录音/TTS 合成并对齐实测时间戳，回填绝对帧（句首/重音/镜界分列），按需混音 | `../out/public/audio/<项目名>/{voice,ambience,mix}.wav`、`captions.srt`、`03-alignment.json` | 读法自然、字幕首帧对齐、响度约 −16 LUFS、密钥不落盘 |
+| 4 样段与多帧预检 | 编译舞台或编写 `video/` 组件，先在独立预检目录跑数学预检 + 难镜/灰度/镜界样段目检 | 预检目录 `qc/preview.jpg`、`qc/hero-grayscale.jpg`、`qc/bridges.jpg`、`samples/`、`cover.png` | 无越界/遮挡/双影/进度条/双行字幕；交接窗投影差 ≤ 1 px |
+| 5 全片与封面渲染 | 预检通过后渲染母版、封面与分镜切片，跑全帧防静止、可见性、QA 与凭据扫描 | `final.mp4`、`cover.png`、`clips/`、`qc/overview.jpg`、`05-review.md` | `typecheck`/`tsc`、`storyboard validate`、`video:qa`、防静止与凭据复扫全通过 |
+| 6 看听签收与归档 | 区分“技术打包”与“真人正常速度完整看听签收”，核对 SHA-256 后交付 | `YYYY-MM-DD-<视频标题>/`（`.mp4` / `.srt` / `<标题>-<比例>.png`） | 音画同步、术语读法、音效与节奏由真人确认 |
 
 ## 一、写稿子
 
-口播稿严格遵守仓库根文档 [视频文案风格规范](../../../../视频文案风格规范.md)（说话直接、平铺直叙、短句 15–30 字、最多 1–2 个逗号、语气平实、中英文与数字前后加空格、禁用文艺腔和营销套话）。先定好贯穿全片的核心问题与可复算样本，再起稿：
+遵守 [视频文案风格规范](../../../../视频文案风格规范.md)（直白、短句 15–30 字、最多 1–2 个逗号、中英文与数字加空格、禁用文艺腔和营销套话）。起稿前先定好 6 件事：
 
 | 要先定好的 6 件事 | 作用 |
 | --- | --- |
@@ -24,26 +24,49 @@
 | 哪组具体数字可手算复核 | 观众能心算验证推导与误差来源 |
 | 改哪一个条件看反例 | 展示边界条件、失效场景或不同方案取舍 |
 | 怎么把开头和结尾闭环 | 回到开场同一对象，落回实际部署或使用代价 |
-| 哪些缩写/数字要口语展开 | 提前核对配音读法（量词前数字、英文缩写、小数与负数），避免生硬直读 |
+| 哪些缩写/数字要口语展开 | 提前核对配音读法，避免生硬直读 |
 
-复核时把所有式子代回去算。删掉无法用具体动作说明的空词。术语第一次出现时用日常说法解释，随后统一叫法。
+## 二、选型与视觉设计（先审设计再编码）
 
-## 二、先设计连续镜头，再写配置
+### 1. 按表达需求选渲染路线（允许同片混合）
 
-> **核心避坑**：不要把一支 3–6 分钟的技术科普做成几十张独立 `diagram` 卡片靠羽化淡入淡出切来切去——即便加了过渡动画，每 5 秒整屏擦除依然割裂。正式长片优先走 **`continuity` 连续舞台模式**。
+| 观众需要看清什么 | 推荐路线 | 落地位置与渲染方式 |
+| --- | --- | --- |
+| **追踪空间量变与因果机构**（量化、矩阵乘、数轴、显存带宽、芯片架构、流水线） | **`continuity` 连续几何舞台** | `out/<项目名>/04-content.json`，用注册模板 `TechExplainer` / `TechExplainerCover` 渲染 |
+| **读出具体字段、文本与界面变化**（对话窗、Prompt、工具 JSON、代码报错、双列比对） | **项目专属立体 UI 入口**（React/SVG + `spring()`，复用 `STYLE.md` 规范） | `out/<项目名>/video/index.ts` 与唯一渲染脚本 `video/render.sh`，**零修改 `genre-templates/`** |
+| **30–60 秒轻量快排** | **`shots` JSON 模板** | `out/<项目名>/04-content.json`，直接传入 `TechExplainer` |
 
-### 1. 先写 `../out/<项目名>/continuity-design.md`（评审通过再写代码）
+### 2. 先写 `../out/<项目名>/continuity-design.md`
 
-1. **划分连续视觉世界**：按章节逻辑确定每个阶段的持久化视觉主角，章内全程不离场、不擦屏，通过相机推拉平移与物体原地变形推进。
-2. **设计跨章物理交接**：明确相邻世界通过哪个共享边、入口槽或探针交接，以及交接帧前后相机如何推拉平移，确保同一实物在交接帧投影重合（偏差 ≤ 1 px）。
-3. **坚持纸白极简文字层级**：
-   - 全片统一纸白底 `#F9F9F6`（避免深浅底频繁跳切）；
-   - **0 条底部进度条**、**0 条底部第二行 `note`**、**0 条顶部 `overline`**；
-   - 每帧最多 **0–1 个**左上极简锚点（核心数字、变量或单条公式），图内只留 1–4 字短标签，严禁写重复口播的解释长句；
-   - 底部 `y = 1245` 静态 1 px 分隔线下方，永远只有唯一一行口播字幕。
-4. **先渲局部交接样段再渲全片**：获批后优先试渲染首尾及 4 处跨章交接前后各 2 秒样段，抽 `b-18, b-6, b-1, b, b+1, b+6, b+18` 帧核查投影连续性、标签无碰撞与单行字幕净空，通过后再渲整片。
+1. **遮标自检与真实一致**：遮掉画外 2 字标签仍能认出物件与字段含义。软件题写清每镜可读微缩内容（注明模拟）并保持文件名/行号/参数前后一致；硬件/机构题保证隐喻忠实底层机制（片外延迟不变时不折短总线、常驻调度用外置指针、正交维度分开画、峰值算力不与端到端耗时混轴）。复杂长片建议编码前做 1–2 轮独立评审。
+2. **先标句号与重音，配音后再锁帧**：逐拍写明固定量、运动对象、前后状态与触发词；拿到实测音频后再回填绝对帧，**句首、重音、镜界三者分列**，按跨镜 90 帧（3 秒）滑窗排查停滞（证明或长读数停留须预先标起止与理由）。
+3. **按路线落实防坑约束**：
+   - **`continuity` 路线**：空间题优先用斜俯正交 3D 机位，提前复算包围盒落入安全区 `x = 76–1004, y = 245–1135`；显式声明每个交接窗的独立槽口中心与非共线特征点，按实际交接数逐窗校验 37 帧 `[b−18..b+18]`（引擎底层边界见文末附录）。
+   - **独立 React/SVG 入口**：网格断言「卡片数 = 数据长度 = 行列容量」；内嵌 SVG 设 `display: block`、检查 `scrollWidth` 与 `spring()` 最大过冲；用镜界表逐处声明「延续 / 过渡 / 有意直切」并断言全覆盖，优先外壳常驻、旧字先退新字再入。
+4. **分阶段预检**：
+   - **渲染全片前（第 4 步）**：`continuity` 跑全时轴数学预检（槽口与角标投影、字框碰撞与实体遮挡、几何静止滑窗）；两路线均在独立预检目录渲染 2–3 处最难机理样段（含去色对照 `qc/hero-grayscale.jpg`）、全镜预检拼图与全部镜界/交接 `[b−60, b+60)` 样段，目检零瑕疵后再渲母版。
+   - **渲染母版后（第 5 步）**：对 `final.mp4` 跑全帧像素级静止探测（扣除前后帧文字框）、追踪标可见性检测、切换帧与尾帧差分核查、分镜切片与封面独立验收。
 
-### 2. 快速试排（轻量短片可用 `shots` JSON）
+### 3. 独立 React/SVG 入口的最小工程命令（`out/<项目名>/video/`）
+
+在 `genre-templates/` 目录操作，设 `O=../out/<项目名>`：
+
+1. **依赖解析与类型检查**：Node/Remotion 从入口向上找模块，须将 `$O/video/node_modules` 软链到 `../../../genre-templates/node_modules`（或独立锁同版依赖），并配 `$O/video/tsconfig.json` `extends` 模板配置、重新 `include` 项目源码。项目代码与模板分别做类型检查：
+   ```bash
+   O=../out/<项目名>
+   ./node_modules/.bin/tsc -p "$O/video" --noEmit
+   npm run typecheck
+   ```
+2. **唯一音频挂载**：音频放 `../out/public/audio/<项目名>/mix.wav`；正文根组件仅挂载一次 `<Audio src={staticFile('audio/<项目名>/mix.wav')} />`（不叠加 `voice`、不随镜重启），封面不挂音频。
+3. **预览、封面与渲染**：项目内只保留唯一渲染脚本（如 `$O/video/render.sh`），正式渲染显式传无损帧参数：
+   ```bash
+   npx remotion studio "$O/video/index.ts"
+   npx remotion still "$O/video/index.ts" <CoverCompId> "$O/cover.png" --image-format=png
+   npx remotion render "$O/video/index.ts" <VideoCompId> "$O/final.mp4" \
+     --image-format=png --crf=16 --audio-bitrate=192k
+   ```
+
+### 4. 快速试排（轻量短片可用传统 `shots` JSON）
 
 ```bash
 mkdir -p ../out/my-experiment/03-materials ../out/public
@@ -51,119 +74,80 @@ cp src/genres/tech-explainer/content.json ../out/my-experiment/04-content.json
 npm run studio
 ```
 
-在项目副本里改内容。Studio 默认展示样例，可以用命令行的 `--props` 加载新项目。另有 [一份灰度量化示例](example-grayscale.json)，只保留四镜，演示删去柱图和替换数值。
+另有 [灰度量化示例](example-grayscale.json)（四镜轻量演示）。
 
 | 字段 | 怎么填 |
 | --- | --- |
-| voice | 空串为无声试排。正式人声存入 `../out/public/audio/my-experiment/voice.wav`，填 `audio/my-experiment/voice.wav` |
-| hook | topic、question、context、badge 和 coverNote。左右的 layers 各 1–16 层，value 为显示值，label 给单位与条件。自行核对层数比例和百分比 |
-| shots | 依次播放至少 3 段（不限段数上限与总时长）。首段 hook，末段 merge 或 diagram。frames 为每段正整数帧数，不限时长。cues 内 at 为该段本地帧，从 0 开始递增，后句替换前句 |
-| grid | before、after 各 1–16 格，unit 为单位。note 给一行算式或结论。六行代表六个样本 |
-| ruler | origin 为左端，step 为正间距，intervals 为 2–8 段。values 给两个范围内的数，按最近格舍入，半格向右，建议最多三位小数 |
-| bars | prompt 是待补的句子。三个 options 各填 label、before、after，前后各有一个最高分。stages 标注两个阶段。分数语义与来源写入 overline |
-| merge | 两个短 inputs 指向同一 output。只在两个样本确实有相同结果时使用 |
+| voice | 空串为无声试排；正式音频存入 `../out/public/audio/<项目名>/mix.wav`，填 `audio/<项目名>/mix.wav` |
+| hook | `topic`、`question`、`context`、`badge`、`coverNote`；左右 `layers` 各 1–16 层，自行核对比例 |
+| shots | 至少 3 段（不限上限与总时长），首段 `hook`，末段 `merge` 或 `diagram`；`cues[].at` 为段内递增帧 |
+| grid | `before`、`after` 各 1–16 格，`unit` 为单位，六行代表六个样本 |
+| ruler | `origin` 左端、`step` 正间距、`intervals` 2–8 段，`values` 按最近格舍入（半格向右） |
+| bars | `prompt` 待补句，三个 `options` 各填 `label`、`before`、`after`，前后各一最高分 |
+| merge | 两个短 `inputs` 指向同一 `output`，仅在两样本结果确实相同时使用 |
 
-每段内部的动效按总帧数缩放。调时后重新对照字幕落点。尺子、柱图、字节计算的精确条件由创作者复核，字段校验无法判断口播中的事实。
+## 三、渲染与校验命令
 
-## 三、生成视频
-
-配音可使用真人录音或支持词级时间戳的 TTS 服务，以实测时间戳确定镜头和字幕边界。音色、语速和响度约定见 [STYLE.md](styles/technical-diagrams/STYLE.md)。密钥不进入模板或输出目录。模板只读取完成的人声文件，不会自动请求配音服务。可用以下换算把全局时间戳转成镜内帧。
+全局时间戳转镜内帧：
 
 ```text
-镜内起点 = round(句首毫秒 × 30 / 1000) − 本镜全局起始帧
+镜内起点 = floor(句首样本 × fps / sampleRate + 0.5) − 本镜全局起始帧
 本镜帧数 = 下一镜全局起始帧 − 本镜全局起始帧
 ```
 
 ```bash
+# 在 genre-templates/ 执行通用模板类型检查与渲染
 O=../out/my-experiment
 P="$O/04-content.json"
 npm run typecheck
 npm run still -- TechExplainerCover "$O/cover.png" --props="$P"
 npm run still -- TechExplainer "$O/check.png" --props="$P" --frame=90
 npm run render -- TechExplainer "$O/final.mp4" --props="$P" --image-format=png --crf=16 --audio-bitrate=192k
+
+# 回到仓库根目录执行分镜校验与成片技术检测
+cd ..
+node storyboard/cli.mjs validate out/my-experiment/storyboard.html
+npm run video:qa -- out/my-experiment/final.mp4 --size 1080x1440 --fps 30
 ```
 
-按 [SPEC.md](SPEC.md) 抽帧，检验字幕、转场、对比条件。用手机尺寸静音看前三秒，再只听口播，最后完整回看带声成片。
+### 连续模式（`continuity`）数据结构
 
-### 可选的连续图解镜头
-
-当一镜内要配合多句解说切换视图时，可选用 `kind: "diagram"`。沿用正文的 `overline`、`title`、`frames` 和 `cues`，另设 `dark` 布尔值和 `beats` 数组。每项填入 `cue`（从零起的字幕索引）、`equation`（主读数或等式）、`note`（底部结论）和 `chart`（视图）。第一项索引为 0，后续严格递增。每个视图持续到下一项字幕触发或本镜结束。结尾可使用 diagram 或原有 merge。
-
-| chart.type | 参数 |
-| --- | --- |
-| tracks | rows 中每行的 name、cells、value，focus 指定当前行。各行共用同一格宽 |
-| axis | ticks、labels、from、to 和可选 range 均用 0–1 相对位置。labels 为位置与文字二元组列表，source、target 指示起止读数 |
-| transfer | left、right、bus 标注两端和总线，layers 指定塔高，lanes 指定并行通路数 |
-| fields | parts 为位段名称与长度的二元组列表，focus 指向位段或用超出位段数的索引点亮全部，ticks 为归一化刻度，ends 标注左右端 |
-| blocks | columns、rows、groups、legend 为列数、行数、分组数与组名。分组等分列，可用 special 指定行优先的特殊单元 |
-| signal | names 给两条序列命名。upper 和 lower 等长且取值为 0–1，超过 threshold 的值会高亮 |
-| chain | nodes 为节点名称和读数的二元组列表，focus 指定高亮节点 |
-
-索引从 0 开始。值域见 [diagram-schema.ts](diagram-schema.ts)。缩放后的轴标签、分组比例、图中读数及算式由作者核对。按镜内触发首帧、动作中段、结果停稳三个位置检查标题、图形、注脚和字幕。
-
-### 连续镜头与专用图解
-
-相邻镜头在前镜末 8 帧和后镜首 10 帧共用一段衔接时间。背景同色时保持不动，跨底色时用渐变遮罩。前后景使用互补的羽化遮罩、轻微缩放和位移，字幕仍取当前镜的时间点。各镜无需为过渡额外加长。建议同章使用固定底色，每镜围绕一个知识点，连续两镜选择不同的视觉结构。
-
-同一镜头内，优先让各拍使用相同 `chart.type`、相同对象数量与顺序。对应节点的几何和高亮由字幕起点触发插值。不同图型切换使用 12 帧淡变和位移。为每次运动及读数留出足够的时间。轴位置、柱高和面积比例都应由数据计算，避免把不同尺度当成同一基准。图解区和注脚之间保留空白。
-
-| 图型 | 数据与用途 |
-|---|---|
-| capacity-fit | name、unit、limit、max、amount 表示设备名、单位、容量上限、图示量程和实际装填量 |
-| formula-step | steps 为 2–4 行推导，按 focus 逐行展开。跨拍保持完整 steps，只改变焦点 |
-| bandwidth-pipe | pool、bus、core、status 命名端点与状态，packets 控制数据包数，busy 控制核心占用示意。可选 comparisons 在三条相同带宽的总线上比较名称、包数和发送时间 |
-| mma-matrix | operands 为四个矩阵标签，copies 为单位时间处理的相对份数（1、2 或 4），focus 指定当前矩阵 |
-| mapping / fork | mapping 使用 titles、pairs 放置左右表头和值对。fork 使用 source 和两项 paths 连接分支，focus 选中一行或一支 |
-| layer-cascade | layers 存放层名和相对高度，focus 指定传播到的层，accent 可标出特殊层 |
-| ranking | scores 给出两组名称和分数，step 标明假设或结果。max 定义上界，min 默认零，非零时标明纵轴起点 |
-| tradeoff | axes 定义三个维度，choices 提供三组名称与特点，focus 指定当前关注项。三角只表示决策维度，不表示实际性能 |
-| signal / blocks | signal 的 marker 指向同一索引的上下两根柱中心。若互逆缩放且端点乘积相同，启用 conserveProduct 以几何插值保持正数乘积。blocks 的 bits 控制每格内画几道短线 |
-
-同一时间点的字幕只出现一条。比较两个或多个短样本时，建议抽取操作前、运动中段与结果停稳帧，并保留带声音的实时片段。
-
-### 用实物动作解释数值变化
-
-全片统一深底时将所有 diagram 的 dark 设为 true。可选 hook.compression 让两座塔之间出现由宽变窄的分层通道，封面仍保留箭头。主读数 equation 可以填写一句观察提示，把算例结果留到动作结束。实际项目的数字和文案均由内容文件提供。
-
-| 图型 | 数据与动作 |
-|---|---|
-| sorter | inputs 三个样本依次入槽，前两项进入 bins 的第一槽，第三项进入第二槽。为落稳和对比留出至少 6 秒 |
-| snap | steps 为等距间隔数，position 为归一化位置，captions 标注上下两尺和动作。focus 依次取 0、1、2 表示定位、落下和吸附。reverse 为真时先落格，再于第二拍返回 |
-| graduations | divisions 指定分割份数，extent、unit 标注量程和一格的宽度，focus 依次为展开、分割和放大 |
-| assembly | rows、columns 构成实物阵列，item、total 标明单元和总量。focus 依次为排布、拼接和强调总量 |
-| offset | origin 和 point 是上方两端点的归一化位置。labels 为上下尺名称与说明，第二拍示意改变格宽 |
-| expander | counts 指定变换前后层数，names 为输入、展开结果和接收端标签。focus 依次为存储、展开和传送 |
-| apportion | units 为完整单位数，shares 为一个共享单位的等分数。labels 介绍原始总量、分摊量和最终总量 |
-| loupe | left、right 给出两点相对位置，labels 给出两个值和差值。focus 依次为移入、局部放大和标注差值，镜内为示意刻度 |
-
-### 纸白极简版式
-
-在 hook 和每个 diagram 上同时指定 `dark: false`、`minimal: true`。默认版式与旧内容兼容。极简模式的封面展示主题、问句及两组读数，播放时只保留主题和图解。省略 context、badge 和 coverNote 即可。
-
-- 图解可省略 overline、title、equation 和 note。若需要一个顶部锚点，整镜不变的短词用 title，逐拍变化的数字或公式用各拍的 equation。若两者并存，只显示 title。
-- 图内直接标注比较对象、数值和单位。把解释句放进 cues。主体可用区域约为 y=140 至 1200，留出分隔线上方的空白。y=1245 的细线固定不动，下方只显示当前一条字幕。
-- 验收时要检查最大读数、最长字幕、插值中间帧和跨镜羽化帧。确认新旧前景都不进入字幕区域。
-
-### 连续模式
-
-在原内容对象上增加可选的 `continuity`。不提供此字段时，视频和封面使用原有路径。连续模式下 `shots` 定义音轨、时长和字幕索引。所有图形常驻同一个画布，采样绝对帧，镜号不控制装卸或转场。封面从同一舞台取指定帧并使用独立标题。
+在 `04-content.json` 增加可选 `continuity` 字段启用连续舞台。顶层 `voice` 指向最终音频，`shots` 定义总帧数（`sum(shots.frames)`）与镜内 `cues`，所有图形常驻同一画布并采样绝对帧，封面从同一舞台指定帧生成。
 
 | 字段 | 约定 |
 | --- | --- |
-| version / worlds | 当前版本 1。世界按 from、end 连续覆盖时间轴，含首帧、不含尾帧。世界只是时间索引。 |
-| tracks | 名称映射到严格递增的 [绝对帧, 数值] 键列。曲线采用共享切线的单调三次插值，首尾钳位。静止段首尾填同值，连续运动跨镜时不重复插入停止键。 |
-| camera | [目标 x, y, z, 缩放, 水平角, 俯角]，距离单位为画布像素，角度用度。缩放必须为正，采样时在对数域插值。俯角为零时正视平面，z 朝观察者。 |
-| groups | 每个节点含 pose [x, y, z, 等比缩放]，可选 parent、alpha。节点的位置、大小、透明度可用数值或轨道名。层级无环。 |
-| anchors | 交接帧 at、原父 group、目标父 target、原局部点 point。使用零起算的 dock 索引把子节点委托到该锚点。编译时求目标局部坐标和缩放补偿，交接时保持同一世界位置。父级速度不同的段落需另校对应切线。 |
-| objects | 按绘制顺序指定 group、kind、points、外观和轨道。line / face 使用三维点序列，rect 用 [x,y,z,宽,高]，dot 与 label 的第 4 项分别是半径与字号。screen 固定到画布，适合不随透视变形的标注。 |
-| headlines / cover | 前者为互不重叠的 [起帧, 尾帧, 短文字]。后者指定 frame 与 lines。分隔线、当前字幕独立于相机。 |
+| version / worlds | 版本 `1`；`worlds` 按 `[from, end)` 覆盖时间轴，仅作时间索引，不自动装卸或排序 |
+| tracks | 严格递增的 `[绝对帧, 数值]` 键列，共享切线单调三次插值、首尾钳位；开关/计数跳变用 `f−1 / f` 阶跃键 |
+| camera | `[目标 x, y, z, 缩放, yaw, pitch]`，目标投向 `(540, 690)`，缩放对数域插值，`pitch = 0` 正视 XY 平面 |
+| groups | 含 `pose [x, y, z, 等比缩放]`，可选 `parent`、`alpha`，层级无环 |
+| anchors | 交接帧 `at`、`group`、`target`、`point`；子节点通过 `dock` 索引挂接 |
+| objects | 按数组顺序绘制；`line`/`face` 为三维点列，`rect` 为 `[x, y, z, 宽, 高]`，`dot`/`label` 第 4 项为半径/字号，`screen: true` 固定画布 |
+| headlines / cover | `headlines` 为互不重叠的 `[起帧, 尾帧, 短文字]`；`cover` 指定 `frame` 与 `lines` |
 
-项目内按已核实的口播时序编译轨道。全片和抽片使用同一份数据，通过绝对帧范围取样。按世界边界前后各取数帧，分别求出两个父节点下同一锚点的投影，另外检查实际编码画面和文字净空。
+### 传统 `shots` / `diagram` 轻量模式参考
 
-## 四、配音、环境音与交付归档经验
+> 仅适用传统 `shots` 路径；长片走 **`continuity`** 或 **独立 React/SVG 入口** 时，不要照抄 `overline`、`note`、前 8 后 10 帧羽化或 `y = 140` 等旧布局。
 
-1. **按需在配音阶段原生调速**：若当期需要调整语速，优先在录音或 TTS 合成阶段通过原生语速参数生成，避免后期强拉音频导致变调或伪影；同步裁剪冗余长停顿，按实测词级时间戳重编译连续舞台与 `captions.srt`。
-2. **自然口语发音展开**：送 TTS 前按中文口语习惯预处理量词前数字、英文缩写、小数与负数；屏幕字幕仍保持标准书写与中英文/数字空格。
-3. **极克制环境音与微音效分轨混音**：在 `../out/public/audio/<项目名>/` 分别保存等长 `voice.wav`（人声）、`ambience.wav`（低存在感空间环境铺底 + 关键动作轻微音效，整体低于人声约 `24–28 dB`，避开人声中频）与 `mix.wav`（48 kHz 立体声，目标约 `−16 LUFS`、真峰值 `≤ −1.5 dBTP`），便于按听感独立调音量。
-4. **密钥零泄露红线**：外部服务 API Key 仅在运行时从外部路径或进程环境变量读取，绝不写入仓库、`out/`、脚本或日志；每次成片交付前对仓库及 `out/` 做精确字节扫描确认 0 命中。
-5. **成品归档命名规范**：验收通过后，交付目录命名为 `YYYY-MM-DD-<视频标题>/`，内部放置同名 `<视频标题>.mp4`、`<视频标题>.srt` 与 `<视频标题>-<画幅比例>.png`（如 `3x4`、`16x9`、`9x16`，避免在文件名中使用 `:`）。
+- **单镜多拍（`kind: "diagram"`）**：配 `dark` 与 `beats`（含递增 `cue`、`equation`、`note`、`chart`），值域见 [diagram-schema.ts](diagram-schema.ts)。常用 `chart.type`：`tracks`、`axis`、`transfer`、`fields`、`blocks`、`signal`（可设 `conserveProduct`）、`chain`、`capacity-fit`、`formula-step`、`bandwidth-pipe`、`mma-matrix`、`mapping`、`fork`、`layer-cascade`、`ranking`、`tradeoff`，以及实物动作图型 `sorter`、`snap`、`graduations`、`assembly`、`offset`、`expander`、`apportion`、`loupe`。
+- **纸白极简 `shots`**：在 `hook` 与 `diagram` 上同时设 `dark: false`、`minimal: true`，省略 `context`、`badge`、`coverNote`、`overline`、`note`，顶部最多留一个短词 `title` 或 `equation`。
+- **过渡**：相邻 `shots` 默认前 8 后 10 帧互补羽化；同镜内尽量保持同 `chart.type` 与节点数，跨图型用 12 帧淡变。
+
+## 四、配音、QA 与交付归档
+
+1. **配音与时间轴**：优先原生定速；逐句合成（如本机语音）须按帧整数样本对齐补齐，让 SRT 与画面共用同一绝对帧表（离线 DTW/声谱推算的词点须注明“估计”），并抽听英文、数字与重音。
+2. **分轨与混音**：在 `../out/public/audio/<项目名>/` 保留等长 48 kHz PCM 三分轨 `voice.wav`、`ambience.wav`、`mix.wav`；成片 48 kHz 立体声 AAC（约 −16 LUFS、真峰值 ≤ −1.5 dBTP）。重拍画面节奏后须同步重对或移除锚定在旧帧上的微音效。
+3. **QA 能力边界**：
+   - `video:qa` 负责解码、封装与响度，**不验画面文字、冻结与听感**；须另抽逐句中点与全部镜界帧核查切换帧、净空、尾帧差分、分镜切片音轨与帧数。
+   - `storyboard validate` 要求 0 错误；对预期提醒（如未注册样式名 `technical-diagrams`、连续长镜超 12 秒）逐类如实解释，**勿为消警强行拆镜或改坏风格**。
+4. **密钥扫描与归档**：API Key 仅运行时读取，全仓（含 `out/`）扫描确认 0 命中。明确区分“技术验收打包”与“真人目标设备正常速度完整看听签收”；归档目录命名为 `YYYY-MM-DD-<视频标题>/`，放置同名 `.mp4`、`.srt` 与 `<视频标题>-<画幅比例>.png`（文件名不含 `:`），核对母版与归档三件 SHA-256 一致。
+
+## 附录：引擎边界与工程排错
+
+集中记录 `ContinuousStage` 与工具链的底层边界，编码或排错时查阅：
+
+- **正交 3D 与绘序边界**：`ContinuousStage` 为正交投影 + 画家顺序（无 Z-buffer、无局部旋转、无自动受光/软影）。观察方向为 `(sin yaw·sin pitch, cos yaw·sin pitch, cos pitch)`（转弧度），在 `−90° < yaw < 0°, 0° < pitch < 90°` 内轴对齐盒固定可见 `+Z/+Y/−X`，斜切面按外法线点乘观察方向判可见；旋转件须预烘顶点、剔背面并拆前后层；`dot`/`label` 恒面向屏幕，不可贴斜面。空间类可参考五层绘序：`底座与柔影 → 后架 → 工作面 → 可动件与追踪通道 → 前横梁与前景读数`。
+- **高模型居中、缩放与性能**：高模型取 `cz = (zMin + zMax) / 2` 防止冲破标题区；拉高实体用共享 `zTop` 轨而非等比 `pose.k`；穿门物料用邻帧开关互斥切换。对象即使隐藏也会逐帧求姿态，优先共用托盘父组与共享轨道以控峰值开销；`screen: true` 忽略相机但仍受 `alpha` 和 `k <= 0` 门控。
+- **`dock` 交接与封面/标题边界**：`sample.ts` 在 `at` 帧自动反求目标局部点与缩放，且 `dock` 合成父的 `alpha` 恒重置为 `1`（隐藏旧支架不会隐藏子件）；**切勿拿自动补偿点 `0 px` 冒充槽口对齐**，必须另验独立建模槽口中心与非共线特征点。`headlines` 区间 `[a, b)` 末 6 帧按 `min(1, (b−f)/7)` 淡出，总帧数 `N` 时末标题延至 `N + 7` 可保尾帧满不透明度。连续舞台封面裁至 `1440` 并整体下移 `142 px`（`cover.lines` 不移），须单独抽帧核查裁切。
+- **时间量化与半帧**：全局样点统一用 `floor(sample × fps / sampleRate + 0.5)` 一次量化后再减镜起点（48 kHz / 30 fps 等价 `(sample + 800) // 1600`，避免 Python `round` 银行家舍入）；相邻动作段按左闭右开归属事件；渲染 `[b−60, b+60)` 样段时 CLI 末帧填 `b + 59`。
+- **FFmpeg 抽帧与静止探测**：制作多帧联系表时，超长 `select` 表达式可每约 16 个条件加括号分组或分批抽取并断言帧数；扣除文字框的像素级静止探测须校准阈值并结合最长停顿窗目视复核。
+- **凭据扫描与临时浏览器缓存**：全仓扫描同时比对已知密钥值与常见凭据格式，先记录初扫路径与分类；若命中 Remotion 临时下载浏览器中的 DevTools CrUX 等公共标识，先核实来源，待渲染退出后**仅迁移/清理本次临时下载的可重建缓存**（勿删系统共享缓存，勿粗暴排除依赖目录），复扫分列外部密钥样本数、精确匹配数与格式命中数确认 0 命中。
