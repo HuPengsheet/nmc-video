@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
-<title>如何用 AI 从零制作一条视频 · 分镜表</title><style>:root {
+<title>大模型的工具调用（Tool Use）是怎么回事 · 分镜表</title><style>:root {
   --ink: #1A1F2E;
   --signal: #F14627;
   --paper: #FFFFFF;
@@ -116,85 +116,84 @@ dialog::backdrop { background: #101420cd }
   header { padding: 12px }
   .meta label { width: 100% }
 }
+
+.tools button.dirty { background: #ac321c; color: #fff; border-color: #ac321c; font-weight: 600 }
 </style></head>
-<body><main><header><h1>如何用 AI 从零制作一条视频</h1><p>从没有素材开始，用咖啡渣的三种用法做题目，走完写脚本、拆分镜、生成画面、配音配乐、合成和加字幕的全流程。</p>
-全文风格：tactile-canvas<br>当前进度：第 1 步 · 写稿子（初稿待审）</header>
-<section><h2>一、开场 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<body><main><header><h1>大模型的工具调用（Tool Use）是怎么回事</h1><p>以查询北京明天的天气为例，讲清模型如何选择工具、程序如何执行请求，以及工具调用和 Agent 的关系。</p>
+全文风格：tactile-canvas<br>当前进度：第 1 步 · 写稿子（原稿待审）</header>
+<section><h2>第一章：开场 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（一、开场 · 待对齐）</b><p></p></td></tr>
-<tr><td>1</td><td></td><td>手上没有素材，也能做出一条完整的视频。脚本、画面、配音，都可以由 AI 参与完成。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>2</td><td></td><td>这里用一个具体题目走一遍：咖啡渣的三种用法。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第一章：开场 · 待对齐）</b><p></p></td></tr>
+<tr><td>1</td><td></td><td>现在的 AI 不只会聊天，还能帮你搜索网页、读取文件、运行代码。但大模型本身只能读文字、写文字，这些事情它是怎么做到的？</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td>靠的是工具调用，英文叫 Tool Use。这期视频讲三件事：工具调用是什么，它是怎么一步步完成的，以及使用时要注意什么。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>二、先定题目和结构 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第二章：模型自己能做什么 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（二、先定题目和结构 · 待对齐）</b><p></p></td></tr>
-<tr><td>3</td><td></td><td>第一步，把题目收窄。“咖啡渣的三种用法”比“咖啡知识”好做，因为结构清楚。题目太大，脚本就会变成一堆泛泛的介绍。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>4</td><td></td><td>让它先写一版六十秒的脚本，分三段，每段讲一种用法。脚本要口语，一句一个意思，方便后面配音。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>5</td><td></td><td>拿到脚本后自己改一遍，把不准确的说法删掉。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第二章：模型自己能做什么 · 待对齐）</b><p></p></td></tr>
+<tr><td>3</td><td></td><td>先说大模型自己能做什么。大模型做的事情只有一件：读入一段文字，再输出一段文字。它没办法自己去外面获取信息。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td>它知道的东西，都来自训练时学过的数据。训练数据有截止时间，所以今天的天气、最新的新闻、你公司数据库里的数据，它都不知道。要让它处理这些事情，就需要给它接上工具。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>三、拆分镜 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第三章：工具调用的完整过程 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（三、拆分镜 · 待对齐）</b><p></p></td></tr>
-<tr><td>6</td><td></td><td>第二步，把脚本拆成分镜。几句话能用一个画面讲清，就放在同一镜里。再标清全景还是近景。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>7</td><td></td><td>比如“把咖啡渣晒干”这一句，画面是窗台上的托盘。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>8</td><td></td><td>分镜不用很专业，能让你知道每个镜头要什么就够了。整条片子控制在十二个镜头以内，做起来不容易乱。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第三章：工具调用的完整过程 · 待对齐）</b><p></p></td></tr>
+<tr><td>5</td><td></td><td>那工具调用具体是怎么进行的？我们用一个例子从头走一遍：你问 AI，北京明天会不会下雨。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td></td><td>第一步，开发者要先告诉模型有哪些工具可以用。每个工具都要写清楚三样东西：工具的名字，比如&quot;查询天气&quot;；工具的用途，比如&quot;查询某个城市某一天的天气预报&quot;；以及需要哪些参数，比如&quot;城市&quot;和&quot;日期&quot;。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td></td><td>这些说明会和你的问题一起，放进模型的上下文里。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td></td><td>第二步，模型读到你的问题，判断要不要用工具。它发现这个问题需要实时的天气数据，自己回答不了，而工具列表里正好有&quot;查询天气&quot;。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>9</td><td></td><td>于是它不会直接回答，而是输出一段固定格式的内容，写明：要调用&quot;查询天气&quot;，城市是北京，日期是明天。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>10</td><td></td><td>这里要注意，模型只是写出了一个请求，它自己并没有去查天气。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>11</td><td></td><td>第三步，运行模型的程序收到这个请求，去真正执行。程序会调用天气服务的接口，拿到结果，比如&quot;北京明天晴，气温 5 到 15 度&quot;。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>12</td><td></td><td>第四步，程序把这个结果交回给模型，放进上下文。模型读到结果后，再用自然的语言回答你：&quot;北京明天是晴天，不会下雨，气温 5 到 15 度。&quot;</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>13</td><td></td><td>如果一个工具的结果还不够，模型可以继续调用别的工具，直到能给出回答为止。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>四、生成画面 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第四章：模型怎么知道该用哪个工具 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（四、生成画面 · 待对齐）</b><p></p></td></tr>
-<tr><td>9</td><td></td><td>第三步，生成画面。每条提示词写清主体、环境、光线和风格。风格词只写一次，后面每条都带上，画面才统一。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>10</td><td></td><td>同一个物件用参考图固定住，别每张都重新描述。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>11</td><td></td><td>提示词里别写具体品牌名，容易生成奇怪的标志。生成十张挑一张，剩下的不用纠结。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>12</td><td></td><td>需要动的镜头，再用能把图片变成视频的功能，让它动两三秒。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第四章：模型怎么知道该用哪个工具 · 待对齐）</b><p></p></td></tr>
+<tr><td>14</td><td></td><td>接下来说一说，模型是怎么判断什么时候该用工具、该用哪个工具的。主要靠两点。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>15</td><td></td><td>第一是训练。模型在训练时学过大量工具调用的例子，学会了按固定格式发出请求，也学会了判断什么问题需要用工具。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>16</td><td></td><td>第二是工具说明。模型选哪个工具、参数怎么填，主要依据开发者写的名字和用途说明。说明写得清楚，模型就选得准；说明写得模糊，模型就容易选错，或者参数填错。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>五、配音和音乐 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第五章：工具调用和 Agent 的关系 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（五、配音和音乐 · 待对齐）</b><p></p></td></tr>
-<tr><td>13</td><td></td><td>第四步，配音。把改好的脚本交给语音合成，选一个语速适中的声音。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>14</td><td></td><td>一段一段生成，方便后面按句对齐。语速别太快，科普类的内容需要留出反应时间。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>15</td><td></td><td>人声和音乐的比例，按手机外放听一遍再定。背景音乐用平台曲库或无版权音乐，音量压到人声下面。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第五章：工具调用和 Agent 的关系 · 待对齐）</b><p></p></td></tr>
+<tr><td>17</td><td></td><td>工具调用也是 Agent 的基础。一次工具调用，就是模型发出请求、程序执行、结果返回。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>18</td><td></td><td>Agent 就是把这个过程重复很多次：读文件是一个工具，运行代码是一个工具，搜索网页也是一个工具。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>19</td><td></td><td>模型每一轮决定下一步调用什么，程序执行后把结果交回来，模型再决定下一步。这样一轮一轮下去，就能完成改代码、查资料这类需要很多步骤的任务。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>六、合成 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第六章：需要注意的地方 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（六、合成 · 待对齐）</b><p></p></td></tr>
-<tr><td>16</td><td></td><td>第五步，把所有东西放进剪辑软件。先铺配音，再把画面对准旁白里讲到的动作。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>17</td><td></td><td>镜头不够长就放慢一点，或者补一个没有人的画面。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>18</td><td></td><td>转场尽量简单，硬切最不容易出错。同一个动作不要连着用两次，节奏会显得重复。每个镜头的停留时间，跟着旁白的节奏走。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第六章：需要注意的地方 · 待对齐）</b><p></p></td></tr>
+<tr><td>20</td><td></td><td>工具调用让模型能做的事情多了很多，但也有几点需要注意。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>21</td><td></td><td>第一，模型会出错。它可能选错工具，也可能填错参数。所以程序要检查模型发来的请求，参数不对时要能报错，而不是直接执行。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>22</td><td></td><td>第二，执行权在程序手里。模型只发请求，真正执行的是程序。所以删除文件、付款这类有风险的操作，可以设置成先让人确认，再执行。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>23</td><td></td><td>第三，工具会占用上下文。每个工具的说明都要放进上下文，工具返回的结果也要放进上下文。工具太多、返回内容太长，都会占用空间，也会让模型更难做出正确判断。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>七、字幕和封面 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第七章：总结 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（七、字幕和封面 · 待对齐）</b><p></p></td></tr>
-<tr><td>19</td><td></td><td>第六步，加字幕。用配音的转写生成字幕，再逐句核对。字幕放在画面中间偏下的位置，别贴着边。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>20</td><td></td><td>封面单独做一张，把题目写清楚。导出按平台要求选分辨率和码率。</td><td></td><td></td><td></td><td></td><td></td></tr>
-</tbody></table></div></section>
-<section><h2>八、要注意的地方 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
-<thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（八、要注意的地方 · 待对齐）</b><p></p></td></tr>
-<tr><td>21</td><td></td><td>这样做一条片子，快的话一个下午能完成。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>22</td><td></td><td>生成画面容易失真，人物和文字尤其明显。涉及真实人物和品牌，不要随便生成。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>23</td><td></td><td>画面和旁白对不上的时候，改旁白比改画面省事。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>24</td><td></td><td>先做完一版，再统一调整，比一边做一边改快。想做得更好，还是要在脚本和节奏上多花时间。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第七章：总结 · 待对齐）</b><p></p></td></tr>
+<tr><td>24</td><td></td><td>最后总结一下。大模型自己只能读文字、写文字。工具调用的做法是：模型写出要调用的工具和参数，程序去执行，再把结果交回给模型。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>25</td><td></td><td>模型负责判断该做什么，程序负责实际去做。Agent 能完成复杂任务，靠的就是这种配合。这期就讲到这里。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section></main>
 <script type="application/json" id="storyboard-data">{
   "schemaVersion": 1,
-  "revision": 6,
-  "projectId": "4abe18e7-ff95-42b7-9f9c-e025f443a189",
-  "updatedAt": "2026-12-14T06:50:57.088Z",
-  "title": "如何用 AI 从零制作一条视频",
-  "summary": "从没有素材开始，用咖啡渣的三种用法做题目，走完写脚本、拆分镜、生成画面、配音配乐、合成和加字幕的全流程。",
+  "revision": 1,
+  "projectId": "72c44d4e-629b-4b86-ac7f-1aa2a5b5266b",
+  "updatedAt": "2026-12-22T09:03:56.043Z",
+  "title": "大模型的工具调用（Tool Use）是怎么回事",
+  "summary": "以查询北京明天的天气为例，讲清模型如何选择工具、程序如何执行请求，以及工具调用和 Agent 的关系。",
   "style": "tactile-canvas",
-  "stageNote": "初稿待审",
+  "stageNote": "原稿待审",
   "stage": 1,
   "chapters": [
     {
-      "title": "一、开场",
+      "title": "第一章：开场",
       "range": "",
       "opinion": "",
       "rows": [
         {
           "number": 1,
           "timestamp": "",
-          "content": "手上没有素材，也能做出一条完整的视频。脚本、画面、配音，都可以由 AI 参与完成。",
+          "content": "现在的 AI 不只会聊天，还能帮你搜索网页、读取文件、运行代码。但大模型本身只能读文字、写文字，这些事情它是怎么做到的？",
           "description": "",
           "materials": "",
           "assets": "",
@@ -205,7 +204,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 2,
           "timestamp": "",
-          "content": "这里用一个具体题目走一遍：咖啡渣的三种用法。",
+          "content": "靠的是工具调用，英文叫 Tool Use。这期视频讲三件事：工具调用是什么，它是怎么一步步完成的，以及使用时要注意什么。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -216,14 +215,14 @@ dialog::backdrop { background: #101420cd }
       ]
     },
     {
-      "title": "二、先定题目和结构",
+      "title": "第二章：模型自己能做什么",
       "range": "",
       "opinion": "",
       "rows": [
         {
           "number": 3,
           "timestamp": "",
-          "content": "第一步，把题目收窄。“咖啡渣的三种用法”比“咖啡知识”好做，因为结构清楚。题目太大，脚本就会变成一堆泛泛的介绍。",
+          "content": "先说大模型自己能做什么。大模型做的事情只有一件：读入一段文字，再输出一段文字。它没办法自己去外面获取信息。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -234,36 +233,36 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 4,
           "timestamp": "",
-          "content": "让它先写一版六十秒的脚本，分三段，每段讲一种用法。脚本要口语，一句一个意思，方便后面配音。",
+          "content": "它知道的东西，都来自训练时学过的数据。训练数据有截止时间，所以今天的天气、最新的新闻、你公司数据库里的数据，它都不知道。要让它处理这些事情，就需要给它接上工具。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-4"
-        },
+        }
+      ]
+    },
+    {
+      "title": "第三章：工具调用的完整过程",
+      "range": "",
+      "opinion": "",
+      "rows": [
         {
           "number": 5,
           "timestamp": "",
-          "content": "拿到脚本后自己改一遍，把不准确的说法删掉。",
+          "content": "那工具调用具体是怎么进行的？我们用一个例子从头走一遍：你问 AI，北京明天会不会下雨。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-5"
-        }
-      ]
-    },
-    {
-      "title": "三、拆分镜",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 6,
           "timestamp": "",
-          "content": "第二步，把脚本拆成分镜。几句话能用一个画面讲清，就放在同一镜里。再标清全景还是近景。",
+          "content": "第一步，开发者要先告诉模型有哪些工具可以用。每个工具都要写清楚三样东西：工具的名字，比如\"查询天气\"；工具的用途，比如\"查询某个城市某一天的天气预报\"；以及需要哪些参数，比如\"城市\"和\"日期\"。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -274,7 +273,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 7,
           "timestamp": "",
-          "content": "比如“把咖啡渣晒干”这一句，画面是窗台上的托盘。",
+          "content": "这些说明会和你的问题一起，放进模型的上下文里。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -285,25 +284,18 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 8,
           "timestamp": "",
-          "content": "分镜不用很专业，能让你知道每个镜头要什么就够了。整条片子控制在十二个镜头以内，做起来不容易乱。",
+          "content": "第二步，模型读到你的问题，判断要不要用工具。它发现这个问题需要实时的天气数据，自己回答不了，而工具列表里正好有\"查询天气\"。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-8"
-        }
-      ]
-    },
-    {
-      "title": "四、生成画面",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 9,
           "timestamp": "",
-          "content": "第三步，生成画面。每条提示词写清主体、环境、光线和风格。风格词只写一次，后面每条都带上，画面才统一。",
+          "content": "于是它不会直接回答，而是输出一段固定格式的内容，写明：要调用\"查询天气\"，城市是北京，日期是明天。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -314,7 +306,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 10,
           "timestamp": "",
-          "content": "同一个物件用参考图固定住，别每张都重新描述。",
+          "content": "这里要注意，模型只是写出了一个请求，它自己并没有去查天气。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -325,7 +317,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 11,
           "timestamp": "",
-          "content": "提示词里别写具体品牌名，容易生成奇怪的标志。生成十张挑一张，剩下的不用纠结。",
+          "content": "第三步，运行模型的程序收到这个请求，去真正执行。程序会调用天气服务的接口，拿到结果，比如\"北京明天晴，气温 5 到 15 度\"。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -336,36 +328,36 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 12,
           "timestamp": "",
-          "content": "需要动的镜头，再用能把图片变成视频的功能，让它动两三秒。",
+          "content": "第四步，程序把这个结果交回给模型，放进上下文。模型读到结果后，再用自然的语言回答你：\"北京明天是晴天，不会下雨，气温 5 到 15 度。\"",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-12"
-        }
-      ]
-    },
-    {
-      "title": "五、配音和音乐",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 13,
           "timestamp": "",
-          "content": "第四步，配音。把改好的脚本交给语音合成，选一个语速适中的声音。",
+          "content": "如果一个工具的结果还不够，模型可以继续调用别的工具，直到能给出回答为止。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-13"
-        },
+        }
+      ]
+    },
+    {
+      "title": "第四章：模型怎么知道该用哪个工具",
+      "range": "",
+      "opinion": "",
+      "rows": [
         {
           "number": 14,
           "timestamp": "",
-          "content": "一段一段生成，方便后面按句对齐。语速别太快，科普类的内容需要留出反应时间。",
+          "content": "接下来说一说，模型是怎么判断什么时候该用工具、该用哪个工具的。主要靠两点。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -376,36 +368,36 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 15,
           "timestamp": "",
-          "content": "人声和音乐的比例，按手机外放听一遍再定。背景音乐用平台曲库或无版权音乐，音量压到人声下面。",
+          "content": "第一是训练。模型在训练时学过大量工具调用的例子，学会了按固定格式发出请求，也学会了判断什么问题需要用工具。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-15"
-        }
-      ]
-    },
-    {
-      "title": "六、合成",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 16,
           "timestamp": "",
-          "content": "第五步，把所有东西放进剪辑软件。先铺配音，再把画面对准旁白里讲到的动作。",
+          "content": "第二是工具说明。模型选哪个工具、参数怎么填，主要依据开发者写的名字和用途说明。说明写得清楚，模型就选得准；说明写得模糊，模型就容易选错，或者参数填错。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-16"
-        },
+        }
+      ]
+    },
+    {
+      "title": "第五章：工具调用和 Agent 的关系",
+      "range": "",
+      "opinion": "",
+      "rows": [
         {
           "number": 17,
           "timestamp": "",
-          "content": "镜头不够长就放慢一点，或者补一个没有人的画面。",
+          "content": "工具调用也是 Agent 的基础。一次工具调用，就是模型发出请求、程序执行、结果返回。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -416,54 +408,47 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 18,
           "timestamp": "",
-          "content": "转场尽量简单，硬切最不容易出错。同一个动作不要连着用两次，节奏会显得重复。每个镜头的停留时间，跟着旁白的节奏走。",
+          "content": "Agent 就是把这个过程重复很多次：读文件是一个工具，运行代码是一个工具，搜索网页也是一个工具。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-18"
-        }
-      ]
-    },
-    {
-      "title": "七、字幕和封面",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 19,
           "timestamp": "",
-          "content": "第六步，加字幕。用配音的转写生成字幕，再逐句核对。字幕放在画面中间偏下的位置，别贴着边。",
+          "content": "模型每一轮决定下一步调用什么，程序执行后把结果交回来，模型再决定下一步。这样一轮一轮下去，就能完成改代码、查资料这类需要很多步骤的任务。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-19"
-        },
+        }
+      ]
+    },
+    {
+      "title": "第六章：需要注意的地方",
+      "range": "",
+      "opinion": "",
+      "rows": [
         {
           "number": 20,
           "timestamp": "",
-          "content": "封面单独做一张，把题目写清楚。导出按平台要求选分辨率和码率。",
+          "content": "工具调用让模型能做的事情多了很多，但也有几点需要注意。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-20"
-        }
-      ]
-    },
-    {
-      "title": "八、要注意的地方",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 21,
           "timestamp": "",
-          "content": "这样做一条片子，快的话一个下午能完成。",
+          "content": "第一，模型会出错。它可能选错工具，也可能填错参数。所以程序要检查模型发来的请求，参数不对时要能报错，而不是直接执行。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -474,7 +459,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 22,
           "timestamp": "",
-          "content": "生成画面容易失真，人物和文字尤其明显。涉及真实人物和品牌，不要随便生成。",
+          "content": "第二，执行权在程序手里。模型只发请求，真正执行的是程序。所以删除文件、付款这类有风险的操作，可以设置成先让人确认，再执行。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -485,24 +470,42 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 23,
           "timestamp": "",
-          "content": "画面和旁白对不上的时候，改旁白比改画面省事。",
+          "content": "第三，工具会占用上下文。每个工具的说明都要放进上下文，工具返回的结果也要放进上下文。工具太多、返回内容太长，都会占用空间，也会让模型更难做出正确判断。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-23"
-        },
+        }
+      ]
+    },
+    {
+      "title": "第七章：总结",
+      "range": "",
+      "opinion": "",
+      "rows": [
         {
           "number": 24,
           "timestamp": "",
-          "content": "先做完一版，再统一调整，比一边做一边改快。想做得更好，还是要在脚本和节奏上多花时间。",
+          "content": "最后总结一下。大模型自己只能读文字、写文字。工具调用的做法是：模型写出要调用的工具和参数，程序去执行，再把结果交回给模型。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-24"
+        },
+        {
+          "number": 25,
+          "timestamp": "",
+          "content": "模型负责判断该做什么，程序负责实际去做。Agent 能完成复杂任务，靠的就是这种配合。这期就讲到这里。",
+          "description": "",
+          "materials": "",
+          "assets": "",
+          "video": "",
+          "notes": "",
+          "shotId": "legacy-25"
         }
       ]
     }
@@ -840,7 +843,7 @@ const model = (function createModel() {
       <label><input type="checkbox" id="todo">仅看有备注/待办</label>
       <label><input type="checkbox" id="video">仅看有视频</label>
       <label><input type="checkbox" id="issues">仅看规则告警</label>
-      ${button('reset','重置')}${button('merge','合并所选', true)}${button('clearPick','取消勾选', true)}<span class="grow"></span>${button('copy','复制审片意见给 AI')}
+      ${button('reset','重置')}${button('merge','合并所选', true)}${button('clearPick','取消勾选', true)}<span class="grow"></span>${online || window.showOpenFilePicker ? button('save', online ? '保存修改' : '选择原文件保存') : button('download','下载更新后的 HTML')}${button('copy','复制审片意见给 AI')}
       ${button('new','＋ 新增章节')}
     </div>
     <div id="report"></div><p id="empty" hidden>没有匹配的分镜，可重置筛选或新增章节。</p>
@@ -864,6 +867,9 @@ const model = (function createModel() {
     $('#status').textContent = (online ? '本地服务' : '离线') + ' · revision ' + data.revision +
       ' · ' + (saving ? '保存中…' : dirty ? '有未保存修改' : '已保存');
     $('#status').classList.toggle('dirty', dirty);
+    main.querySelectorAll('.tools [data-action=save], .tools [data-action=download]').forEach(x => {
+      x.classList.toggle('dirty', dirty); x.disabled = saving;
+    });
   }
   function notice(message) { $('#notice').textContent = message; }
   function changed() {

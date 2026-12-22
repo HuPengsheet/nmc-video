@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
-<title>AI 是如何生成图片和视频的 · 分镜表</title><style>:root {
+<title>为什么 AI Agent 会有 Context 限制？ · 分镜表</title><style>:root {
   --ink: #1A1F2E;
   --signal: #F14627;
   --paper: #FFFFFF;
@@ -116,73 +116,81 @@ dialog::backdrop { background: #101420cd }
   header { padding: 12px }
   .meta label { width: 100% }
 }
+
+.tools button.dirty { background: #ac321c; color: #fff; border-color: #ac321c; font-weight: 600 }
 </style></head>
-<body><main><header><h1>AI 是如何生成图片和视频的</h1><p>解释扩散模型怎么从噪声生成图片，提示词和几个参数分别在控制什么，以及视频模型多出来的时间维度为什么更容易出错。</p>
-全文风格：tactile-canvas<br>当前进度：第 1 步 · 写稿子（初稿待审）</header>
-<section><h2>一、开场 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<body><main><header><h1>为什么 AI Agent 会有 Context 限制？</h1><p>从桌面比喻讲起，解释上下文上限的四个原因，以及 Agent 管理长任务的五种方法。</p>
+全文风格：tactile-canvas<br>当前进度：第 1 步 · 写稿子（原稿待审）</header>
+<section><h2>第一章：开场 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（一、开场 · 待对齐）</b><p></p></td></tr>
-<tr><td>1</td><td></td><td>输入一句话，几秒后得到一张图，这中间发生了什么。它不是在素材库里找一张最像的，而是从噪声里一步步画出来。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>2</td><td></td><td>视频的思路一样，只是多了时间这一维。理解这一点，很多使用上的疑问就有答案了。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第一章：开场 · 待对齐）</b><p></p></td></tr>
+<tr><td>1</td><td></td><td>用 AI Agent 干活久了，你可能会发现：任务做到一半，它忘了你最开始的要求，或者直接报错&quot;上下文超出限制&quot;。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td>这期视频讲三件事：Context 是什么，为什么它有上限，以及 Agent 是怎么在这个上限内完成长任务的。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>二、图片是怎么来的 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第二章：什么是 Context · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（二、图片是怎么来的 · 待对齐）</b><p></p></td></tr>
-<tr><td>3</td><td></td><td>现在主流的图片模型，大多属于扩散模型。训练时先教它一件事：给清晰的图不断加噪声，直到变成雪花点。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>4</td><td></td><td>再把这个过程反过来学，从雪花点一步步还原出清晰的图。学会之后，给它一张纯噪声，它就能一路去噪，生成新图。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>5</td><td></td><td>训练数据里的图，和文字描述是配对的。模型同时学会两件事：图长什么样，以及这句话通常对应什么图。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>6</td><td></td><td>文字提示的作用，是给这个过程指方向。提示词先被编码成一串数字，再在每一步去噪时参与计算。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>7</td><td></td><td>提示词写得越具体，方向上被约束得越清楚。所以同一个随机种子，换一句提示词，出来的图完全不同。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第二章：什么是 Context · 待对齐）</b><p></p></td></tr>
+<tr><td>3</td><td></td><td>先说 Context 是什么。大模型本身不会记住任何东西。它每次回答，都要把需要的信息从头读一遍。这次读到的全部内容，就是 Context，也叫上下文。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td>上下文里有：系统指令、工具说明、之前的对话，以及它读过的文件、执行过的命令结果、搜到的网页。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td></td><td>可以把它理解成一张桌子。模型只能看到桌上的东西，桌子之外的它看不到。这张桌子的大小是固定的。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>三、参数都在控制什么 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第三章：为什么上下文有上限 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（三、参数都在控制什么 · 待对齐）</b><p></p></td></tr>
-<tr><td>8</td><td></td><td>生成工具里那些参数，对应的就是上面这个过程。步数是去噪迭代多少次，太少会糊，太多收益很小。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>9</td><td></td><td>采样器是每一步的算法，不同选择风格会有差别。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>10</td><td></td><td>随机种子决定起点，同一个种子加同一句提示，结果能复现。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>11</td><td></td><td>还有一个参数控制提示词的约束强度，太高僵硬，太低跑题。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>12</td><td></td><td>尺寸也有影响，训练时常见的比例，生成效果更稳。这些参数不用一次全懂，改一个看一个的变化。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第三章：为什么上下文有上限 · 待对齐）</b><p></p></td></tr>
+<tr><td>6</td><td></td><td>那这张桌子为什么不能做得更大？主要有四个原因。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td></td><td>第一个原因是计算量。大模型用的是 Transformer 架构，核心是&quot;注意力&quot;机制：每个词都要和前面所有的词计算一次关系。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td></td><td>所以文本长度增加一倍，这部分计算量大约增加到四倍。长度越长，计算成本增长越快。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>9</td><td></td><td>第二个原因是显存。模型会把已经读过的内容缓存下来，避免重复计算，这个缓存叫 KV Cache。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>10</td><td></td><td>上下文越长，缓存越大，占用的 GPU 显存也越多。显存是有限的，一个请求占得多，同一张显卡能同时处理的请求就少。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>11</td><td></td><td>第三个原因是训练长度。模型在训练时处理过多长的文本，决定了它能稳定处理多长的文本。超过这个长度，模型对词语位置的判断会出错，输出质量会下降。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>12</td><td></td><td>长文本的训练数据少，训练成本也高。所以每个模型都有一个标明的上下文上限。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>13</td><td></td><td>第四个原因是，内容多了，效果会变差。即使没超过上限，上下文太长也会影响效果。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>14</td><td></td><td>研究发现，模型对开头和结尾的内容利用得比较好，对中间部分的内容容易忽略。上下文里无关的信息越多，模型越难找到关键信息。所以上下文的限制不只是能不能放下，还有放进去之后能不能用好。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>四、手和字为什么容易坏 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第四章：为什么 Agent 更容易碰到上限 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（四、手和字为什么容易坏 · 待对齐）</b><p></p></td></tr>
-<tr><td>13</td><td></td><td>手的结构复杂，关节多，训练数据里的姿势又杂。模型学到的是大概的形状，细的地方容易糊在一起。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>14</td><td></td><td>文字更难，它需要精确的笔画和排列，而不是“看着像字”。这两点现在进步很快，但复杂场景仍然会出错。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第四章：为什么 Agent 更容易碰到上限 · 待对齐）</b><p></p></td></tr>
+<tr><td>15</td><td></td><td>这些限制对所有大模型都存在，但 Agent 比普通对话更容易碰到上限。普通对话一问一答，上下文增长得比较慢。Agent 不一样。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>16</td><td></td><td>Agent 的工作是一个循环：思考，调用工具，把工具返回的结果加进上下文，再继续思考。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>17</td><td></td><td>读一个文件，加进来几千字；跑一次测试，加进来一段日志；搜一次网页，加进来一页内容。一个复杂任务可能要循环几十次甚至上百次。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>18</td><td></td><td>而且每一轮，模型都要把整个上下文重新读一遍。上下文越长，每一轮的成本也越高。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>五、视频多出来的部分 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第五章：Agent 怎么应对 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（五、视频多出来的部分 · 待对齐）</b><p></p></td></tr>
-<tr><td>15</td><td></td><td>视频模型在图片模型的基础上，多了时间这一维。它不只看单帧，还要让相邻帧之间保持连贯。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>16</td><td></td><td>常见做法是把视频切成很多小块，连同时间位置一起处理。也有先出关键帧，再让另一部分补中间帧的做法。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>17</td><td></td><td>镜头越长，要保持一致的地方就越多。所以视频更贵，也更容易出现人物变形、物体突然消失。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第五章：Agent 怎么应对 · 待对齐）</b><p></p></td></tr>
+<tr><td>19</td><td></td><td>那 Agent 怎么在有限的上下文里完成长任务？常用的方法有五种。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>20</td><td></td><td>第一，压缩总结。上下文快满时，把前面的内容总结成一段摘要，释放空间。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>21</td><td></td><td>第二，按需读取。不把所有资料一次放进来，需要哪部分再读哪部分。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>22</td><td></td><td>第三，外部记忆。把重要的结论和进度写到文件里，需要时再读回来。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>23</td><td></td><td>第四，使用子 Agent。把大任务拆成小任务，交给子 Agent 各自完成，只把结果返回给主 Agent。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>24</td><td></td><td>第五，精简工具输出。日志只保留关键部分，搜索结果只保留摘要，减少进入上下文的内容。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section>
-<section><h2>六、这对使用有什么用 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
+<section><h2>第六章：总结 · 待对齐</h2><div class="scroll"><table class="storyboard-table">
 <thead><tr><th scope="col">序号</th><th scope="col">时间戳</th><th scope="col">内容</th><th scope="col">画面描述</th><th scope="col">需要什么素材</th><th scope="col">素材</th><th scope="col">渲染后的视频</th><th scope="col">备注</th></tr></thead>
-<tbody><tr><td colspan="8"><b>本章总体意见（六、这对使用有什么用 · 待对齐）</b><p></p></td></tr>
-<tr><td>18</td><td></td><td>知道它在猜最可能的画面，就不会指望它画出精确图纸。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>19</td><td></td><td>知道每个参数在管什么，调起来才有方向。同一句提示多生成几张，挑一张，比反复改词快。</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td>20</td><td></td><td>需要文字准确的图，最好后期再加字。需要精确结果时，用它找灵感，用别的工具做定稿。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tbody><tr><td colspan="8"><b>本章总体意见（第六章：总结 · 待对齐）</b><p></p></td></tr>
+<tr><td>25</td><td></td><td>最后总结一下。上下文有上限，是由计算量、显存、训练方式和模型本身的注意力机制共同决定的。</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>26</td><td></td><td>以后模型的上下文窗口会继续变大，但上限一直会存在。所以 Agent 需要做的，是管理好放进上下文里的内容：需要的放进来，用不到的及时清理。这期就讲到这里。</td><td></td><td></td><td></td><td></td><td></td></tr>
 </tbody></table></div></section></main>
 <script type="application/json" id="storyboard-data">{
   "schemaVersion": 1,
-  "revision": 6,
-  "projectId": "cbf70517-82e6-4cfb-86e6-5e5d4285cf4c",
-  "updatedAt": "2026-12-14T06:50:57.085Z",
-  "title": "AI 是如何生成图片和视频的",
-  "summary": "解释扩散模型怎么从噪声生成图片，提示词和几个参数分别在控制什么，以及视频模型多出来的时间维度为什么更容易出错。",
+  "revision": 1,
+  "projectId": "1311480f-1638-4858-b3b3-afa1f9e620fb",
+  "updatedAt": "2026-12-22T09:03:56.041Z",
+  "title": "为什么 AI Agent 会有 Context 限制？",
+  "summary": "从桌面比喻讲起，解释上下文上限的四个原因，以及 Agent 管理长任务的五种方法。",
   "style": "tactile-canvas",
-  "stageNote": "初稿待审",
+  "stageNote": "原稿待审",
   "stage": 1,
   "chapters": [
     {
-      "title": "一、开场",
+      "title": "第一章：开场",
       "range": "",
       "opinion": "",
       "rows": [
         {
           "number": 1,
           "timestamp": "",
-          "content": "输入一句话，几秒后得到一张图，这中间发生了什么。它不是在素材库里找一张最像的，而是从噪声里一步步画出来。",
+          "content": "用 AI Agent 干活久了，你可能会发现：任务做到一半，它忘了你最开始的要求，或者直接报错\"上下文超出限制\"。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -193,7 +201,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 2,
           "timestamp": "",
-          "content": "视频的思路一样，只是多了时间这一维。理解这一点，很多使用上的疑问就有答案了。",
+          "content": "这期视频讲三件事：Context 是什么，为什么它有上限，以及 Agent 是怎么在这个上限内完成长任务的。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -204,14 +212,14 @@ dialog::backdrop { background: #101420cd }
       ]
     },
     {
-      "title": "二、图片是怎么来的",
+      "title": "第二章：什么是 Context",
       "range": "",
       "opinion": "",
       "rows": [
         {
           "number": 3,
           "timestamp": "",
-          "content": "现在主流的图片模型，大多属于扩散模型。训练时先教它一件事：给清晰的图不断加噪声，直到变成雪花点。",
+          "content": "先说 Context 是什么。大模型本身不会记住任何东西。它每次回答，都要把需要的信息从头读一遍。这次读到的全部内容，就是 Context，也叫上下文。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -222,7 +230,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 4,
           "timestamp": "",
-          "content": "再把这个过程反过来学，从雪花点一步步还原出清晰的图。学会之后，给它一张纯噪声，它就能一路去噪，生成新图。",
+          "content": "上下文里有：系统指令、工具说明、之前的对话，以及它读过的文件、执行过的命令结果、搜到的网页。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -233,18 +241,25 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 5,
           "timestamp": "",
-          "content": "训练数据里的图，和文字描述是配对的。模型同时学会两件事：图长什么样，以及这句话通常对应什么图。",
+          "content": "可以把它理解成一张桌子。模型只能看到桌上的东西，桌子之外的它看不到。这张桌子的大小是固定的。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-5"
-        },
+        }
+      ]
+    },
+    {
+      "title": "第三章：为什么上下文有上限",
+      "range": "",
+      "opinion": "",
+      "rows": [
         {
           "number": 6,
           "timestamp": "",
-          "content": "文字提示的作用，是给这个过程指方向。提示词先被编码成一串数字，再在每一步去噪时参与计算。",
+          "content": "那这张桌子为什么不能做得更大？主要有四个原因。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -255,25 +270,18 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 7,
           "timestamp": "",
-          "content": "提示词写得越具体，方向上被约束得越清楚。所以同一个随机种子，换一句提示词，出来的图完全不同。",
+          "content": "第一个原因是计算量。大模型用的是 Transformer 架构，核心是\"注意力\"机制：每个词都要和前面所有的词计算一次关系。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-7"
-        }
-      ]
-    },
-    {
-      "title": "三、参数都在控制什么",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 8,
           "timestamp": "",
-          "content": "生成工具里那些参数，对应的就是上面这个过程。步数是去噪迭代多少次，太少会糊，太多收益很小。",
+          "content": "所以文本长度增加一倍，这部分计算量大约增加到四倍。长度越长，计算成本增长越快。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -284,7 +292,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 9,
           "timestamp": "",
-          "content": "采样器是每一步的算法，不同选择风格会有差别。",
+          "content": "第二个原因是显存。模型会把已经读过的内容缓存下来，避免重复计算，这个缓存叫 KV Cache。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -295,7 +303,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 10,
           "timestamp": "",
-          "content": "随机种子决定起点，同一个种子加同一句提示，结果能复现。",
+          "content": "上下文越长，缓存越大，占用的 GPU 显存也越多。显存是有限的，一个请求占得多，同一张显卡能同时处理的请求就少。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -306,7 +314,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 11,
           "timestamp": "",
-          "content": "还有一个参数控制提示词的约束强度，太高僵硬，太低跑题。",
+          "content": "第三个原因是训练长度。模型在训练时处理过多长的文本，决定了它能稳定处理多长的文本。超过这个长度，模型对词语位置的判断会出错，输出质量会下降。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -317,25 +325,18 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 12,
           "timestamp": "",
-          "content": "尺寸也有影响，训练时常见的比例，生成效果更稳。这些参数不用一次全懂，改一个看一个的变化。",
+          "content": "长文本的训练数据少，训练成本也高。所以每个模型都有一个标明的上下文上限。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-12"
-        }
-      ]
-    },
-    {
-      "title": "四、手和字为什么容易坏",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 13,
           "timestamp": "",
-          "content": "手的结构复杂，关节多，训练数据里的姿势又杂。模型学到的是大概的形状，细的地方容易糊在一起。",
+          "content": "第四个原因是，内容多了，效果会变差。即使没超过上限，上下文太长也会影响效果。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -346,7 +347,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 14,
           "timestamp": "",
-          "content": "文字更难，它需要精确的笔画和排列，而不是“看着像字”。这两点现在进步很快，但复杂场景仍然会出错。",
+          "content": "研究发现，模型对开头和结尾的内容利用得比较好，对中间部分的内容容易忽略。上下文里无关的信息越多，模型越难找到关键信息。所以上下文的限制不只是能不能放下，还有放进去之后能不能用好。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -357,14 +358,14 @@ dialog::backdrop { background: #101420cd }
       ]
     },
     {
-      "title": "五、视频多出来的部分",
+      "title": "第四章：为什么 Agent 更容易碰到上限",
       "range": "",
       "opinion": "",
       "rows": [
         {
           "number": 15,
           "timestamp": "",
-          "content": "视频模型在图片模型的基础上，多了时间这一维。它不只看单帧，还要让相邻帧之间保持连贯。",
+          "content": "这些限制对所有大模型都存在，但 Agent 比普通对话更容易碰到上限。普通对话一问一答，上下文增长得比较慢。Agent 不一样。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -375,7 +376,7 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 16,
           "timestamp": "",
-          "content": "常见做法是把视频切成很多小块，连同时间位置一起处理。也有先出关键帧，再让另一部分补中间帧的做法。",
+          "content": "Agent 的工作是一个循环：思考，调用工具，把工具返回的结果加进上下文，再继续思考。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -386,36 +387,36 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 17,
           "timestamp": "",
-          "content": "镜头越长，要保持一致的地方就越多。所以视频更贵，也更容易出现人物变形、物体突然消失。",
+          "content": "读一个文件，加进来几千字；跑一次测试，加进来一段日志；搜一次网页，加进来一页内容。一个复杂任务可能要循环几十次甚至上百次。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-17"
-        }
-      ]
-    },
-    {
-      "title": "六、这对使用有什么用",
-      "range": "",
-      "opinion": "",
-      "rows": [
+        },
         {
           "number": 18,
           "timestamp": "",
-          "content": "知道它在猜最可能的画面，就不会指望它画出精确图纸。",
+          "content": "而且每一轮，模型都要把整个上下文重新读一遍。上下文越长，每一轮的成本也越高。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-18"
-        },
+        }
+      ]
+    },
+    {
+      "title": "第五章：Agent 怎么应对",
+      "range": "",
+      "opinion": "",
+      "rows": [
         {
           "number": 19,
           "timestamp": "",
-          "content": "知道每个参数在管什么，调起来才有方向。同一句提示多生成几张，挑一张，比反复改词快。",
+          "content": "那 Agent 怎么在有限的上下文里完成长任务？常用的方法有五种。",
           "description": "",
           "materials": "",
           "assets": "",
@@ -426,13 +427,86 @@ dialog::backdrop { background: #101420cd }
         {
           "number": 20,
           "timestamp": "",
-          "content": "需要文字准确的图，最好后期再加字。需要精确结果时，用它找灵感，用别的工具做定稿。",
+          "content": "第一，压缩总结。上下文快满时，把前面的内容总结成一段摘要，释放空间。",
           "description": "",
           "materials": "",
           "assets": "",
           "video": "",
           "notes": "",
           "shotId": "legacy-20"
+        },
+        {
+          "number": 21,
+          "timestamp": "",
+          "content": "第二，按需读取。不把所有资料一次放进来，需要哪部分再读哪部分。",
+          "description": "",
+          "materials": "",
+          "assets": "",
+          "video": "",
+          "notes": "",
+          "shotId": "legacy-21"
+        },
+        {
+          "number": 22,
+          "timestamp": "",
+          "content": "第三，外部记忆。把重要的结论和进度写到文件里，需要时再读回来。",
+          "description": "",
+          "materials": "",
+          "assets": "",
+          "video": "",
+          "notes": "",
+          "shotId": "legacy-22"
+        },
+        {
+          "number": 23,
+          "timestamp": "",
+          "content": "第四，使用子 Agent。把大任务拆成小任务，交给子 Agent 各自完成，只把结果返回给主 Agent。",
+          "description": "",
+          "materials": "",
+          "assets": "",
+          "video": "",
+          "notes": "",
+          "shotId": "legacy-23"
+        },
+        {
+          "number": 24,
+          "timestamp": "",
+          "content": "第五，精简工具输出。日志只保留关键部分，搜索结果只保留摘要，减少进入上下文的内容。",
+          "description": "",
+          "materials": "",
+          "assets": "",
+          "video": "",
+          "notes": "",
+          "shotId": "legacy-24"
+        }
+      ]
+    },
+    {
+      "title": "第六章：总结",
+      "range": "",
+      "opinion": "",
+      "rows": [
+        {
+          "number": 25,
+          "timestamp": "",
+          "content": "最后总结一下。上下文有上限，是由计算量、显存、训练方式和模型本身的注意力机制共同决定的。",
+          "description": "",
+          "materials": "",
+          "assets": "",
+          "video": "",
+          "notes": "",
+          "shotId": "legacy-25"
+        },
+        {
+          "number": 26,
+          "timestamp": "",
+          "content": "以后模型的上下文窗口会继续变大，但上限一直会存在。所以 Agent 需要做的，是管理好放进上下文里的内容：需要的放进来，用不到的及时清理。这期就讲到这里。",
+          "description": "",
+          "materials": "",
+          "assets": "",
+          "video": "",
+          "notes": "",
+          "shotId": "legacy-26"
         }
       ]
     }
@@ -770,7 +844,7 @@ const model = (function createModel() {
       <label><input type="checkbox" id="todo">仅看有备注/待办</label>
       <label><input type="checkbox" id="video">仅看有视频</label>
       <label><input type="checkbox" id="issues">仅看规则告警</label>
-      ${button('reset','重置')}${button('merge','合并所选', true)}${button('clearPick','取消勾选', true)}<span class="grow"></span>${button('copy','复制审片意见给 AI')}
+      ${button('reset','重置')}${button('merge','合并所选', true)}${button('clearPick','取消勾选', true)}<span class="grow"></span>${online || window.showOpenFilePicker ? button('save', online ? '保存修改' : '选择原文件保存') : button('download','下载更新后的 HTML')}${button('copy','复制审片意见给 AI')}
       ${button('new','＋ 新增章节')}
     </div>
     <div id="report"></div><p id="empty" hidden>没有匹配的分镜，可重置筛选或新增章节。</p>
@@ -794,6 +868,9 @@ const model = (function createModel() {
     $('#status').textContent = (online ? '本地服务' : '离线') + ' · revision ' + data.revision +
       ' · ' + (saving ? '保存中…' : dirty ? '有未保存修改' : '已保存');
     $('#status').classList.toggle('dirty', dirty);
+    main.querySelectorAll('.tools [data-action=save], .tools [data-action=download]').forEach(x => {
+      x.classList.toggle('dirty', dirty); x.disabled = saving;
+    });
   }
   function notice(message) { $('#notice').textContent = message; }
   function changed() {
